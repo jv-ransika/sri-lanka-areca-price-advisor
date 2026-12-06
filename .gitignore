@@ -21,3 +21,10 @@ report/*.fls
 report/*.fdb_latexmk
 report/*.synctex.gz
 report/build.log
+presentation/*.aux
+presentation/*.log
+presentation/*.nav
+presentation/*.out
+presentation/*.snm
+presentation/*.toc
+presentation/build.log

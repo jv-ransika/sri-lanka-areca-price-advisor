@@ -1,0 +1,246 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+\usepackage[T1]{fontenc}
+\usepackage{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{graphicx,booktabs,tikz,qrcode}
+\usetikzlibrary{positioning,arrows.meta}
+\graphicspath{{../reports/figures/}{../report/figures/}}
+
+% ---------------- theme colours (sage / forest green) ----------------
+\definecolor{sagebg}{HTML}{E1E9D2}
+\definecolor{dark}{HTML}{143A35}
+\definecolor{mid}{HTML}{4E7550}
+\definecolor{light}{HTML}{B7C79A}
+\definecolor{leafblue}{HTML}{8FA3C8}
+\setbeamercolor{normal text}{fg=dark}
+\setbeamercolor{background canvas}{bg=sagebg}
+\setbeamercolor{frametitle}{fg=dark}
+\setbeamercolor{itemize item}{fg=mid}
+\setbeamercolor{itemize subitem}{fg=mid}
+\setbeamerfont{frametitle}{size=\LARGE,series=\bfseries}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{itemize item}{\raisebox{1pt}{\tikz\fill[mid](0,0)circle(2.4pt);}}
+\setbeamertemplate{frametitle}{\vspace{6mm}\hspace*{2mm}\insertframetitle}
+\setbeamertemplate{footline}{\hfill{\color{white}\scriptsize\bfseries\insertframenumber\,/\,\inserttotalframenumber}\hspace*{4mm}\vspace*{2.5mm}}
+
+% leaf doodle: stem + leaves (outline only)
+\newcommand{\leaf}[4]{% x, y, rotation, scale
+  \begin{scope}[shift={(#1,#2)},rotate=#3,scale=#4,line width=0.5pt]
+    \draw[mid] (0,0) .. controls (0.2,1.2) and (0.1,2.2) .. (0.3,3.2);
+    \foreach \t/\s in {0.5/1,1.1/-1,1.7/1,2.3/-1,2.8/1}{
+      \draw[mid,fill=none] (0.12,\t) .. controls (0.12+0.55*\s,\t+0.15) and (0.12+0.75*\s,\t+0.55) .. (0.12+0.65*\s,\t+0.75)
+                               .. controls (0.12+0.3*\s,\t+0.6) and (0.12+0.1*\s,\t+0.3) .. cycle;}
+  \end{scope}}
+\newcommand{\blueleaf}[4]{%
+  \begin{scope}[shift={(#1,#2)},rotate=#3,scale=#4,line width=0.45pt]
+    \draw[leafblue] (0,0) -- (0,3);
+    \foreach \t in {0.4,0.9,1.4,1.9,2.4}{\draw[leafblue] (0,\t) .. controls (0.5,\t+0.2) .. (0.9,\t+0.6); \draw[leafblue] (0,\t) .. controls (-0.5,\t+0.2) .. (-0.9,\t+0.6);}
+  \end{scope}}
+
+% background for content slides: light corner blobs + a few leaves
+\newcommand{\contentbg}{%
+  \begin{tikzpicture}[remember picture,overlay]
+    \fill[light] (current page.north east) -- ++(-2.6,0) .. controls +(-0.1,-0.5) and +(-0.6,0.2) .. ++(0.6,-0.9) .. controls +(0.6,-0.2) and +(-0.4,0.3) .. ++(1.3,-0.4) .. controls +(0.4,-0.3) and +(0,-0.2) .. ++(0.7,-0.2) -- cycle;
+    \fill[mid] ([yshift=-1.25cm]current page.north east) .. controls +(-0.5,0) and +(0,0.3) .. ++(-0.55,-0.45) .. controls +(0,-0.3) and +(-0.3,0) .. ++(0.55,-0.4) -- cycle;
+    \fill[light,opacity=0.85] (current page.south west) -- ++(0,1.1) .. controls +(0.7,0.15) and +(-0.8,0.1) .. ++(2.0,-0.2) .. controls +(0.6,-0.05) and +(-0.3,0.5) .. ++(1.1,-0.9) -- cycle;
+    \fill[mid] (current page.south east) -- ++(-1.9,0) .. controls +(0.1,0.5) and +(-0.5,-0.2) .. ++(0.8,0.75) .. controls +(0.4,0.15) and +(-0.2,-0.4) .. ++(1.1,0.45) -- cycle;
+    \blueleaf{0.45}{-8.35}{-20}{0.22}
+    \leaf{15.55}{-0.3}{-155}{0.22}
+  \end{tikzpicture}}
+
+\newcommand{\titlebg}{%
+  \begin{tikzpicture}[remember picture,overlay]
+    \fill[bg] (current page.south west) rectangle (current page.north east);
+    % top-left blob + dots
+    \fill[light] (current page.north west) -- ++(3.6,0) .. controls +(0.4,-1.2) and +(0.6,0.6) .. ++(-0.2,-2.3) .. controls +(-0.6,-0.6) and +(1,0.2) .. ++(-2.0,-0.5) .. controls +(-0.8,-0.1) and +(0.3,0.6) .. ++(-1.4,-0.6) -- cycle;
+    \foreach \x/\y in {0.4/-3.0,0.7/-3.2,1.0/-2.9,0.55/-3.5,0.9/-3.6,1.25/-3.3}{\fill[white!90!light] ([xshift=\x cm,yshift=\y cm]current page.north west) circle(0.06);}
+    % top-right blobs
+    \fill[light] (current page.north east) -- ++(-3.2,0) .. controls +(-0.3,-1) and +(-1,0.4) .. ++(1.0,-2.0) .. controls +(1,-0.4) and +(-0.5,0.6) .. ++(2.2,-0.6) -- cycle;
+    \fill[mid] ([yshift=-2.2cm]current page.north east) .. controls +(-0.8,0) and +(0,0.6) .. ++(-1.0,-1.0) .. controls +(0,-0.7) and +(-0.5,0) .. ++(1.0,-0.9) -- cycle;
+    % bottom waves
+    \fill[mid] (current page.south west) -- ++(0,1.2) .. controls +(1.2,0.6) and +(-1.5,0.1) .. ++(4.0,0.3) .. controls +(1.4,0) and +(-0.6,0.8) .. ++(2.8,-1.5) -- cycle;
+    \fill[light] ([xshift=9cm]current page.south west) .. controls +(1,1.0) and +(-1.6,0.2) .. ++(4.2,0.9) .. controls +(1.2,0) and +(-0.8,0.6) .. ++(2.8,-0.9) -- cycle;
+    \fill[dark] (current page.south east) -- ++(-2.4,0) .. controls +(0,0.8) and +(-0.8,-0.2) .. ++(0.9,1.4) .. controls +(0.7,0.2) and +(-0.4,-0.6) .. ++(1.5,0.7) -- cycle;
+    \foreach \x/\y/\r in {0.3/1.3/30,0.65/1.15/30,0.45/0.95/30,0.85/1.35/30}{\fill[dark,rotate around={\r:([xshift=\x cm,yshift=\y cm]current page.south west)}] ([xshift=\x cm,yshift=\y cm]current page.south west) ellipse (0.16 and 0.06);}
+    % leaves
+    \leaf{2.6}{-4.6}{-20}{0.42}  \leaf{14.6}{-5.1}{15}{0.45}  \leaf{1.4}{-8.3}{-35}{0.32}  \leaf{13.8}{-1.2}{-150}{0.35}
+    \blueleaf{0.9}{-6.3}{-60}{0.42} \blueleaf{12.6}{-0.9}{-120}{0.4} \blueleaf{13.9}{-8.4}{25}{0.32}
+    % ring doodle
+    \foreach \r in {0.25,0.45,0.65,0.85,1.05}{\draw[leafblue,line width=0.4pt] ([xshift=5.2cm,yshift=-0.5cm]current page.north west) ellipse (\r cm and 0.8*\r cm);}
+  \end{tikzpicture}}
+
+\newcommand{\pill}[1]{\tikz[baseline=(p.base)]\node[fill=light,rounded corners=2pt,inner xsep=10pt,inner ysep=5pt](p){\color{dark}#1};}
+\newcommand{\bignum}[2]{{\color{mid}\fontsize{26}{28}\selectfont\bfseries #1}\\[-1pt]{\small #2}}
+
+\begin{document}
+
+% ---------------------------------------------------------------- 1 title
+{\setbeamertemplate{background}{\titlebg}\setbeamertemplate{footline}{}
+\begin{frame}
+\centering\vspace{6mm}
+{\color{dark}\fontsize{38}{40}\selectfont\bfseries Areca Price}\\[2mm]
+{\color{mid}\fontsize{38}{40}\selectfont\bfseries Advisor}\\[6mm]
+\pill{\large 4-week dried areca price outlook for Sri Lankan growers}\\[5mm]
+{\color{dark}\large\bfseries J.V. Ransika} {\color{mid}\large\,·\, 235532D \,·\, CM3720 Machine Learning}\\[3mm]
+{\color{mid}\scriptsize areca-price-advisor.streamlit.app \quad·\quad huggingface.co/datasets/jv-ransika/sri-lanka-areca-prices \quad·\quad github.com/jv-ransika/sri-lanka-areca-price-advisor}
+\end{frame}}
+
+\setbeamertemplate{background}{\contentbg}
+
+% ---------------------------------------------------------------- 2 problem
+\begin{frame}{The problem}
+\begin{columns}[T]
+\begin{column}{0.42\linewidth}
+\vspace{2mm}
+\begin{itemize}\setlength\itemsep{3mm}
+\item Major smallholder cash crop
+\item \textbf{96--99.9\%} of exports $\rightarrow$ India
+\item Price: \textbf{Rs 200 $\rightarrow$ 1,384 $\rightarrow$ 757} /kg
+\item Grower's decision:\\ \textbf{sell fresh now} or \textbf{dry \& sell later?}
+\item No price outlook exists
+\end{itemize}
+\end{column}
+\begin{column}{0.56\linewidth}
+\includegraphics[width=\linewidth]{areca_01_national_price.png}\\
+\centering{\scriptsize\color{mid} Weekly dried (Karunka) price, 2016--2026}
+\end{column}
+\end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------- 3 dataset
+\begin{frame}{Dataset: built from scratch}
+\begin{columns}[T]
+\begin{column}{0.45\linewidth}
+\vspace{1mm}
+\begin{itemize}\setlength\itemsep{2.5mm}
+\item \textbf{542} weekly reports scraped\\{\small Dept.\ of Export Agriculture}
+\item \textbf{14} districts · \textbf{539} weeks · \textbf{7,413} rows
+\item + Indian prices · FX · trade · weather · policy
+\item Published on \textbf{Hugging Face}
+\end{itemize}
+\vspace{3mm}
+\pill{\small 2016 -- 2026 \;·\; first public machine-readable history}
+\end{column}
+\begin{column}{0.53\linewidth}
+\includegraphics[width=\linewidth]{areca_03_sl_vs_india.png}\\
+\centering{\scriptsize\color{mid} Sri Lanka vs India price level}
+\end{column}
+\end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------- 4 preprocessing
+\begin{frame}{Pre-processing}
+\vspace{4mm}
+\begin{columns}[T]
+\begin{column}{0.24\linewidth}\centering
+\bignum{10}{wrong dates fixed}\\[5mm]\bignum{56}{duplicates removed}\\[5mm]\bignum{0}{values invented}
+\end{column}
+\begin{column}{0.72\linewidth}
+\begin{itemize}\setlength\itemsep{5mm}
+\item \textbf{Target:} 4-week \% price change $\rightarrow$ converted back to price
+\item \textbf{45 features:} price history \& volatility · Indian prices \& FX · weather · season · policy
+\item \textbf{No leakage:} every input known \emph{before} the forecast week
+\end{itemize}
+\end{column}
+\end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------- 5 model
+\begin{frame}{Model}
+\begin{columns}[T]
+\begin{column}{0.40\linewidth}
+\begin{itemize}\setlength\itemsep{2.5mm}
+\item \textbf{24} models tested
+\item Best horizon: \textbf{4 weeks}\\{\small = drying time}
+\item \textbf{Voting ensemble}\\{\small Extra Trees · Random Forest · CatBoost · LightGBM}
+\item Blended \textbf{50/50} with last price
+\item Tuned: time-series CV\\{\small 2016--2021 only}
+\end{itemize}
+\end{column}
+\begin{column}{0.58\linewidth}\centering\footnotesize
+\begin{tikzpicture}[node distance=4mm and 3mm, box/.style={draw=mid,rounded corners=3pt,align=center,fill=white!70!sagebg,minimum height=6.5mm,text=dark}, arr/.style={-{Stealth},thick,mid}]
+\node[box,fill=light] (in) {45 inputs (known before forecast week)};
+\node[box,below=8mm of in,xshift=-3.3cm] (et) {Extra\\Trees};
+\node[box,right=of et] (rf) {Random\\Forest};
+\node[box,right=of rf] (cb) {Cat-\\Boost};
+\node[box,right=of cb] (lg) {Light-\\GBM};
+\node[box,below=22mm of in] (avg) {average 4-week change};
+\node[box,below=of avg] (bl) {× 0.5 (tuned blend)};
+\node[box,below=of bl,fill=light] (out) {forecast + 80\% range};
+\foreach \m in {et,rf,cb,lg}{\draw[arr] (in) -- (\m); \draw[arr] (\m) -- (avg);}
+\draw[arr] (avg) -- (bl); \draw[arr] (bl) -- (out);
+\end{tikzpicture}
+\end{column}
+\end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------- 6 results
+\begin{frame}{Results on unseen data (2022--2026)}
+\begin{columns}[T]
+\begin{column}{0.46\linewidth}
+\vspace{1mm}
+{\footnotesize\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+& \textbf{Ensemble} & Same price & Lin.\ reg.\\\midrule
+MAE (Rs/kg) & \textbf{70.1} & 75.4 & 89.6\\
+MAPE & \textbf{8.5\%} & 9.1\% & 10.8\%\\
+Direction acc. & \textbf{66.5\%} & 48\% & 53\%\\
+\bottomrule
+\end{tabular}}
+\vspace{4mm}
+\begin{itemize}\setlength\itemsep{2mm}
+\item \textbf{22\%} better than linear regression
+\item \textbf{7\%} better than naive {\small (significant)}
+\item 80\% range $\rightarrow$ \textbf{84.7\%} coverage
+\end{itemize}
+\end{column}
+\begin{column}{0.52\linewidth}
+\includegraphics[width=\linewidth]{final_forecast_vs_actual.png}\\
+\centering{\scriptsize\color{mid} 4-week forecast vs actual, with 80\% range}
+\end{column}
+\end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------- 7 demo
+\begin{frame}{Live demo}
+\begin{columns}[c]
+\begin{column}{0.36\linewidth}\centering
+{\color{mid}\Large\bfseries areca-price-advisor\\.streamlit.app}\\[5mm]
+\colorbox{white}{\qrcode[height=3.1cm]{https://areca-price-advisor.streamlit.app/}}\\[4mm]
+\pill{\small district $\rightarrow$ forecast $\rightarrow$ fresh vs dry}
+\end{column}
+\begin{column}{0.62\linewidth}
+\includegraphics[height=0.80\textheight,width=\linewidth,keepaspectratio]{appmain.png}
+\end{column}
+\end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------- 8 conclusion
+\begin{frame}{Limitations \& conclusion}
+\begin{columns}[T]
+\begin{column}{0.48\linewidth}
+{\color{mid}\large\bfseries Limits}
+\begin{itemize}\setlength\itemsep{2mm}
+\item Sudden shocks unpredictable
+\item Indian data ends Apr 2026
+\item Drying yield = assumption
+\end{itemize}
+\vspace{3mm}
+{\color{mid}\large\bfseries Next}
+\begin{itemize}\setlength\itemsep{2mm}
+\item Live Indian prices \& volumes
+\item Automatic weekly retraining
+\end{itemize}
+\end{column}
+\begin{column}{0.48\linewidth}
+{\color{mid}\large\bfseries Delivered}\\[3mm]
+\pill{\textbf{New public dataset}}\\[3mm]
+\pill{\textbf{Tuned ensemble model}}\\[3mm]
+\pill{\textbf{Live web app}}\\[10mm]
+{\color{dark}\Huge\bfseries Thank you}
+\end{column}
+\end{columns}
+\end{frame}
+
+\end{document}
