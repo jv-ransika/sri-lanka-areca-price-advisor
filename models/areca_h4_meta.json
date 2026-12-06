@@ -1,0 +1,306 @@
+{
+ "target": "dried areca national average price 4 reports (~4 weeks) after the last known report, LKR/kg",
+ "prediction": "last_price * exp(w * mean(member predictions of log change))",
+ "members": [
+  "ExtraTrees",
+  "RandomForest",
+  "CatBoost",
+  "LightGBM"
+ ],
+ "w": 0.5,
+ "features": [
+  "dried_lag1",
+  "dried_lag2",
+  "dried_lag3",
+  "dried_lag4",
+  "dried_lag8",
+  "dried_chg1",
+  "dried_chg4",
+  "dried_roll4_mean",
+  "dried_roll8_std",
+  "dried_roll12_mean",
+  "dried_dev_from_roll12",
+  "district_spread_lag1",
+  "fresh_lag1",
+  "fresh_lag4_mean",
+  "fresh_per_dried_lag1",
+  "weeks_since_last_report",
+  "woy_sin",
+  "woy_cos",
+  "in_karnataka_modal_median",
+  "in_karnataka_chg1",
+  "in_karnataka_chg4",
+  "in_karnataka_dispersion_iqr_over_median",
+  "in_kerala_modal_median",
+  "in_kerala_chg1",
+  "in_all_modal_median",
+  "in_all_chg4",
+  "in_karnataka_chali_modal_median",
+  "in_karnataka_rashi_modal_median",
+  "fx_inr_lkr_prevwk",
+  "fx_inr_lkr_chg4",
+  "fx_usd_lkr_prevwk",
+  "india_karnataka_lkr_kg_prevwk",
+  "india_sl_ratio_prevwk",
+  "lk_areca_rain_sum_30d",
+  "lk_areca_temp_mean_30d",
+  "lk_areca_rain_sum_90d",
+  "lk_areca_temp_mean_90d",
+  "in_karnataka_rain_sum_30d",
+  "in_karnataka_temp_mean_30d",
+  "in_karnataka_rain_sum_90d",
+  "in_karnataka_temp_mean_90d",
+  "policy_india_mip_351_080280",
+  "policy_india_roasted_areca_mip",
+  "policy_india_08028090_prohibited_below_351",
+  "post_fx_float_2022_03"
+ ],
+ "interval_80_log_halfwidth": 0.13671,
+ "trained_rows": 535,
+ "trained_until": "2026-11-25",
+ "tuning": {
+  "ExtraTrees": {
+   "best_params": {
+    "n_estimators": 200,
+    "min_samples_leaf": 20,
+    "max_features": 0.7,
+    "max_depth": 10
+   },
+   "cv_MAE_dev": 35.59,
+   "default_cv_MAE_dev": 36.61
+  },
+  "RandomForest": {
+   "best_params": {
+    "n_estimators": 400,
+    "min_samples_leaf": 20,
+    "max_features": 0.7,
+    "max_depth": null
+   },
+   "cv_MAE_dev": 36.42,
+   "default_cv_MAE_dev": 40.6
+  },
+  "CatBoost": {
+   "best_params": {
+    "learning_rate": 0.03,
+    "l2_leaf_reg": 30,
+    "iterations": 200,
+    "depth": 6
+   },
+   "cv_MAE_dev": 33.82,
+   "default_cv_MAE_dev": 39.59
+  },
+  "LightGBM": {
+   "best_params": {
+    "num_leaves": 15,
+    "n_estimators": 200,
+    "min_child_samples": 40,
+    "max_depth": 2,
+    "learning_rate": 0.05,
+    "colsample_bytree": 1.0
+   },
+   "cv_MAE_dev": 36.28,
+   "default_cv_MAE_dev": 41.86
+  }
+ },
+ "dev_blend_MAE_by_w": {
+  "0.0": 35.25416971916972,
+  "0.1": 34.83366089751025,
+  "0.2": 34.456519590152766,
+  "0.3": 34.12598502686049,
+  "0.4": 33.896471610643445,
+  "0.5": 33.76839345808239,
+  "0.6": 33.79543789393834,
+  "0.7": 34.00464654583166,
+  "0.8": 34.289052695237636,
+  "0.9": 34.71480096260269,
+  "1.0": 35.24147597387784
+ },
+ "holdout": {
+  "first": "2022-01-04",
+  "last": "2026-11-03",
+  "n": 242,
+  "table": [
+   {
+    "model": "Persistence (same price)",
+    "MAE": 75.41,
+    "RMSE": 109.36,
+    "MAPE_pct": 9.1,
+    "R2": 0.6412,
+    "vs_same_price_pct": 0.0,
+    "vs_linreg_pct": 15.84,
+    "ci95_gain_vs_same_price": [
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "model": "Linear regression (local features)",
+    "MAE": 89.61,
+    "RMSE": 122.94,
+    "MAPE_pct": 10.77,
+    "R2": 0.5465,
+    "vs_same_price_pct": -18.82,
+    "vs_linreg_pct": 0.0,
+    "ci95_gain_vs_same_price": [
+     -26.76,
+     -1.1
+    ]
+   },
+   {
+    "model": "Voting untuned, w=0.5",
+    "MAE": 69.3,
+    "RMSE": 99.46,
+    "MAPE_pct": 8.39,
+    "R2": 0.7032,
+    "vs_same_price_pct": 8.11,
+    "vs_linreg_pct": 22.67,
+    "ci95_gain_vs_same_price": [
+     0.42,
+     11.41
+    ]
+   },
+   {
+    "model": "Voting tuned, w=1.0 (no blend)",
+    "MAE": 71.1,
+    "RMSE": 102.23,
+    "MAPE_pct": 8.61,
+    "R2": 0.6864,
+    "vs_same_price_pct": 5.72,
+    "vs_linreg_pct": 20.65,
+    "ci95_gain_vs_same_price": [
+     -4.52,
+     12.23
+    ]
+   },
+   {
+    "model": "FINAL: Voting tuned, w=0.5 (dev-chosen)",
+    "MAE": 70.12,
+    "RMSE": 102.45,
+    "MAPE_pct": 8.54,
+    "R2": 0.6851,
+    "vs_same_price_pct": 7.02,
+    "vs_linreg_pct": 21.75,
+    "ci95_gain_vs_same_price": [
+     0.43,
+     9.93
+    ]
+   },
+   {
+    "model": "ExtraTrees tuned",
+    "MAE": 72.48,
+    "RMSE": 104.35,
+    "MAPE_pct": 8.81,
+    "R2": 0.6733,
+    "vs_same_price_pct": 3.9,
+    "vs_linreg_pct": 19.12,
+    "ci95_gain_vs_same_price": [
+     -5.51,
+     10.46
+    ]
+   },
+   {
+    "model": "RandomForest tuned",
+    "MAE": 73.24,
+    "RMSE": 104.5,
+    "MAPE_pct": 8.91,
+    "R2": 0.6724,
+    "vs_same_price_pct": 2.88,
+    "vs_linreg_pct": 18.27,
+    "ci95_gain_vs_same_price": [
+     -6.14,
+     9.79
+    ]
+   },
+   {
+    "model": "CatBoost tuned",
+    "MAE": 70.7,
+    "RMSE": 102.12,
+    "MAPE_pct": 8.6,
+    "R2": 0.6871,
+    "vs_same_price_pct": 6.25,
+    "vs_linreg_pct": 21.1,
+    "ci95_gain_vs_same_price": [
+     -2.98,
+     12.17
+    ]
+   },
+   {
+    "model": "LightGBM tuned",
+    "MAE": 75.83,
+    "RMSE": 107.74,
+    "MAPE_pct": 8.94,
+    "R2": 0.6517,
+    "vs_same_price_pct": -0.55,
+    "vs_linreg_pct": 15.37,
+    "ci95_gain_vs_same_price": [
+     -12.9,
+     12.27
+    ]
+   }
+  ],
+  "interval_80_coverage": 0.847,
+  "interval_mean_halfwidth_pct": 16.0
+ },
+ "top_features": [
+  {
+   "feature": "dried_roll8_std",
+   "importance": 0.0941
+  },
+  {
+   "feature": "fresh_per_dried_lag1",
+   "importance": 0.0936
+  },
+  {
+   "feature": "lk_areca_temp_mean_90d",
+   "importance": 0.0857
+  },
+  {
+   "feature": "woy_cos",
+   "importance": 0.0648
+  },
+  {
+   "feature": "india_sl_ratio_prevwk",
+   "importance": 0.0571
+  },
+  {
+   "feature": "in_all_chg4",
+   "importance": 0.0547
+  },
+  {
+   "feature": "in_karnataka_modal_median",
+   "importance": 0.0317
+  },
+  {
+   "feature": "dried_lag2",
+   "importance": 0.0309
+  },
+  {
+   "feature": "in_all_modal_median",
+   "importance": 0.0294
+  },
+  {
+   "feature": "dried_lag1",
+   "importance": 0.0293
+  },
+  {
+   "feature": "dried_lag3",
+   "importance": 0.0286
+  },
+  {
+   "feature": "dried_roll4_mean",
+   "importance": 0.0257
+  },
+  {
+   "feature": "in_karnataka_dispersion_iqr_over_median",
+   "importance": 0.0233
+  },
+  {
+   "feature": "dried_lag4",
+   "importance": 0.0221
+  },
+  {
+   "feature": "fx_usd_lkr_prevwk",
+   "importance": 0.0215
+  }
+ ]
+}

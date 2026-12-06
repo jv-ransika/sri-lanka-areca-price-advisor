@@ -1,0 +1,10 @@
+model,MAE,RMSE,MAPE_pct,R2,vs_same_price_pct,vs_linreg_pct,ci95_gain_vs_same_price
+"Voting untuned, w=0.5",69.3,99.46,8.39,0.7032,8.11,22.67,"[0.42, 11.41]"
+"FINAL: Voting tuned, w=0.5 (dev-chosen)",70.12,102.45,8.54,0.6851,7.02,21.75,"[0.43, 9.93]"
+CatBoost tuned,70.7,102.12,8.6,0.6871,6.25,21.1,"[-2.98, 12.17]"
+"Voting tuned, w=1.0 (no blend)",71.1,102.23,8.61,0.6864,5.72,20.65,"[-4.52, 12.23]"
+ExtraTrees tuned,72.48,104.35,8.81,0.6733,3.9,19.12,"[-5.51, 10.46]"
+RandomForest tuned,73.24,104.5,8.91,0.6724,2.88,18.27,"[-6.14, 9.79]"
+Persistence (same price),75.41,109.36,9.1,0.6412,0.0,15.84,"[0.0, 0.0]"
+LightGBM tuned,75.83,107.74,8.94,0.6517,-0.55,15.37,"[-12.9, 12.27]"
+Linear regression (local features),89.61,122.94,10.77,0.5465,-18.82,0.0,"[-26.76, -1.1]"
