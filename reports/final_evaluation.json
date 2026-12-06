@@ -1,0 +1,82 @@
+{
+ "test_period": [
+  "2022-01-04",
+  "2026-11-03"
+ ],
+ "n_test": 242,
+ "regression": {
+  "Final ensemble": {
+   "MAE": 70.12,
+   "MSE": 10496.3,
+   "RMSE": 102.45,
+   "MAPE_pct": 8.54,
+   "R2": 0.6851
+  },
+  "Same price (naive baseline)": {
+   "MAE": 75.41,
+   "MSE": 11958.8,
+   "RMSE": 109.36,
+   "MAPE_pct": 9.1,
+   "R2": 0.6412
+  },
+  "Linear regression (baseline)": {
+   "MAE": 89.61,
+   "MSE": 15114.5,
+   "RMSE": 122.94,
+   "MAPE_pct": 10.77,
+   "R2": 0.5465
+  }
+ },
+ "direction_classification": {
+  "positive_class": "price higher after 4 weeks",
+  "share_rise": 0.517,
+  "models": {
+   "Final ensemble": {
+    "TP": 96,
+    "FN": 29,
+    "FP": 52,
+    "TN": 65,
+    "accuracy": 0.665,
+    "precision": 0.649,
+    "recall": 0.768,
+    "F1": 0.703,
+    "ROC_AUC": 0.684
+   },
+   "Same price (naive baseline)": {
+    "TP": 0,
+    "FN": 125,
+    "FP": 0,
+    "TN": 117,
+    "accuracy": 0.483,
+    "precision": 0.0,
+    "recall": 0.0,
+    "F1": 0.0,
+    "ROC_AUC": 0.5
+   },
+   "Linear regression (baseline)": {
+    "TP": 58,
+    "FN": 67,
+    "FP": 46,
+    "TN": 71,
+    "accuracy": 0.533,
+    "precision": 0.558,
+    "recall": 0.464,
+    "F1": 0.507,
+    "ROC_AUC": 0.601
+   }
+  }
+ },
+ "interval_80": {
+  "holdout_rolling_coverage": 0.847,
+  "halfwidth_pct": 14.6
+ },
+ "train_vs_test": {
+  "train_MAE_in_sample_final_model": 40.85,
+  "test_MAE_walk_forward": 70.12,
+  "note": "training error = final model on the data it was fitted on; test error = honest walk-forward on 2022-2026"
+ },
+ "data_split": {
+  "train_validation": "2016-2021: 5-fold time-series CV for hyper-parameter tuning and blend weight",
+  "test": "2022-01 to 2026-11: walk-forward holdout, never used for tuning"
+ }
+}

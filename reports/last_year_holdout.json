@@ -1,0 +1,47 @@
+{
+ "train": [
+  "2016-01-12",
+  "2025-10-28",
+  485
+ ],
+ "test": [
+  "2025-11-25",
+  "2026-11-03",
+  47
+ ],
+ "test_price_range": [
+  752,
+  1014
+ ],
+ "share_rise": 0.404,
+ "retraining": "none (trained once)",
+ "results": {
+  "Final ensemble": {
+   "MAE": 41.45,
+   "RMSE": 53.41,
+   "MAPE_pct": 4.68,
+   "R2": 0.454,
+   "direction_accuracy": 0.617,
+   "F1": 0.182,
+   "AUC": 0.506
+  },
+  "Same price (naive)": {
+   "MAE": 42.39,
+   "RMSE": 52.8,
+   "MAPE_pct": 4.87,
+   "R2": 0.466,
+   "direction_accuracy": 0.596,
+   "F1": 0.0,
+   "AUC": 0.5
+  },
+  "Linear regression": {
+   "MAE": 51.49,
+   "RMSE": 69.28,
+   "MAPE_pct": 5.8,
+   "R2": 0.081,
+   "direction_accuracy": 0.532,
+   "F1": 0.389,
+   "AUC": 0.455
+  }
+ }
+}
