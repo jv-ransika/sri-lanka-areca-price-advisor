@@ -142,7 +142,7 @@
 % ---------------------------------------------------------------- 5 model
 \begin{frame}{Model}
 \begin{columns}[T]
-\begin{column}{0.36\linewidth}
+\begin{column}{0.52\linewidth}
 \begin{itemize}\setlength\itemsep{2.5mm}
 \item \textbf{24} models tested
 \item Best horizon: \textbf{4 weeks}\\{\small = drying time}
@@ -151,27 +151,8 @@
 \item Tuned: time-series CV\\{\small 2016--2021 only}
 \end{itemize}
 \end{column}
-\begin{column}{0.62\linewidth}\centering\footnotesize
-\begin{tikzpicture}[
-  model/.style={rounded corners=4pt,fill=white,draw=mid,line width=0.6pt,minimum width=2.3cm,minimum height=7.5mm,align=center,text=dark,font=\footnotesize\bfseries},
-  stage/.style={rounded corners=4pt,fill=light,minimum width=2.6cm,minimum height=9mm,align=center,text=dark,font=\footnotesize},
-  arr/.style={-{Stealth[length=2mm]},line width=0.7pt,mid}]
-% inputs
-\node[rounded corners=4pt,fill=dark,text=white,align=center,minimum width=2.1cm,minimum height=3.6cm,font=\footnotesize] (in) at (0,0)
-  {\textbf{45 inputs}\\[2mm]price history\\volatility\\Indian prices\\FX · weather\\season · policy};
-% four models
-\node[model] (et) at (3.3, 1.35) {Extra Trees};
-\node[model] (rf) at (3.3, 0.45) {Random Forest};
-\node[model] (cb) at (3.3,-0.45) {CatBoost};
-\node[model] (lg) at (3.3,-1.35) {LightGBM};
-% steps
-\node[stage] (avg) at (6.5, 1.2) {\textbf{Average}\\4-week change};
-\node[stage] (bl)  at (6.5, 0.0) {\textbf{× 0.5 blend}\\with last price};
-\node[stage,fill=mid,text=white] (out) at (6.5,-1.2) {\textbf{Forecast}\\+ 80\% range};
-\foreach \m in {et,rf,cb,lg}{\draw[arr] (in.east) -- (\m.west); \draw[arr] (\m.east) -- (avg.west);}
-\draw[arr] (avg) -- (bl); \draw[arr] (bl) -- (out);
-\node[font=\scriptsize,text=mid] at (3.3,-2.05) {voting ensemble (tuned)};
-\end{tikzpicture}
+\begin{column}{0.44\linewidth}\centering
+\vspace{-6mm}\includegraphics[height=0.86\textheight]{figures/model_architecture.jpg}
 \end{column}
 \end{columns}
 \end{frame}
@@ -207,7 +188,7 @@ Direction acc. & \textbf{66.5\%} & 48\% & 53\%\\
 % ---------------------------------------------------------------- 7 demo
 \begin{frame}{Live demo}
 \begin{columns}[c]
-\begin{column}{0.36\linewidth}\centering
+\begin{column}{0.52\linewidth}\centering
 {\color{mid}\Large\bfseries areca-price-advisor\\.streamlit.app}\\[5mm]
 \colorbox{white}{\qrcode[height=3.1cm]{https://areca-price-advisor.streamlit.app/}}\\[4mm]
 \pill{\small district $\rightarrow$ forecast $\rightarrow$ fresh vs dry}
