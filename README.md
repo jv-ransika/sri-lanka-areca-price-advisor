@@ -2,7 +2,7 @@
 
 A machine learning app that gives Sri Lankan areca nut growers a **4-week outlook for the dried areca (Karunka) farm-gate price**, with a calibrated 80% price range. It also compares **selling fresh now** with **drying and selling in about 4 weeks**.
 
-- **Live app:** _added after deployment_
+- **Live app:** https://areca-price-advisor.streamlit.app/
 - **Dataset (Hugging Face):** https://huggingface.co/datasets/jv-ransika/sri-lanka-areca-prices
 - **Course:** CM3720 Machine Learning, continuous assessment
 
