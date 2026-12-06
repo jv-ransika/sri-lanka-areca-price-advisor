@@ -1,5 +1,5 @@
-\documentclass[11pt,a4paper]{article}
-\usepackage[margin=2.2cm]{geometry}
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=2cm]{geometry}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern}
 \usepackage{microtype}
@@ -12,25 +12,28 @@
 \usepackage{xcolor}
 \usepackage{enumitem}
 \usepackage{tikz}
-\usetikzlibrary{positioning,arrows.meta,shapes.geometric}
+\usetikzlibrary{positioning,arrows.meta}
 \usepackage{xurl}
-\usepackage[colorlinks=true,linkcolor=blue!50!black,urlcolor=blue!60!black,citecolor=blue!50!black]{hyperref}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,urlcolor=blue!60!black]{hyperref}
 \graphicspath{{../reports/figures/}{figures/}}
-\setlist{itemsep=2pt,topsep=3pt}
-\captionsetup{font=small,labelfont=bf}
+\setlist{itemsep=1pt,topsep=2pt}
+\captionsetup{font=small,labelfont=bf,skip=3pt}
+\setlength{\parskip}{3pt}
 \newcommand{\rs}{Rs}
+\newcommand{\repo}{https://github.com/jv-ransika/sri-lanka-areca-price-advisor/blob/main/}
+% evidence line: clickable links to the files in the public GitHub repository that produced the numbers
+\newcommand{\evidence}[1]{\par\vspace{2pt}\noindent{\footnotesize\colorbox{gray!12}{\parbox{\dimexpr\linewidth-2\fboxsep}{\raggedright\textbf{Evidence:} #1}}}\par}
+\newcommand{\f}[1]{\href{\repo\detokenize{#1}}{\texttt{\detokenize{#1}}}}
 
-\title{\textbf{Areca Price Advisor}\\[4pt]\large Forecasting the dried areca nut (Karunka) farm-gate price in Sri Lanka\\ with a tuned tree ensemble, and deploying it as a grower decision tool}
-\author{Student name: \underline{\hspace{5cm}} \quad Index number: \underline{\hspace{3cm}}\\[2pt]
-CM3720 Machine Learning: Continuous Assessment}
+\title{\vspace{-1.2cm}\textbf{Areca Price Advisor: 4-week dried areca nut price outlook for Sri Lankan growers}}
+\author{J.V. Ransika \quad (Index: 235532D)\\ CM3720 Machine Learning: Continuous Assessment}
 \date{December 2026}
 
 \begin{document}
 \maketitle
-
+\vspace{-6mm}
 \begin{center}
-\fbox{\begin{minipage}{0.95\linewidth}\small
-\textbf{Links}\\[2pt]
+\fbox{\begin{minipage}{0.96\linewidth}\small
 \begin{tabular}{@{}ll@{}}
 GitHub repository: & {\footnotesize\url{https://github.com/jv-ransika/sri-lanka-areca-price-advisor}}\\
 Published dataset: & {\footnotesize\url{https://huggingface.co/datasets/jv-ransika/sri-lanka-areca-prices}}\\
@@ -39,308 +42,180 @@ Deployed application: & {\footnotesize\url{https://areca-price-advisor.streamlit
 \end{minipage}}
 \end{center}
 
-\begin{abstract}
-Areca nut is an important smallholder cash crop in Sri Lanka, and almost all exports go to India. Its dried (Karunka) farm-gate price swung between about \rs~200 and \rs~1,384 per kg in 2016--2026. Growers decide whether to sell fresh nuts now or dry them for 3--4 weeks and sell later, usually without any price outlook. I built a new dataset by collecting 542 weekly price reports published by the Department of Export Agriculture (14 districts, January 2016--November 2026) and enriching them with Indian market prices, exchange rates, trade statistics, weather and India's import-policy dates. The dataset is published on Hugging Face. The final model is a voting ensemble of tuned Extra Trees, Random Forest, CatBoost and LightGBM regressors that predicts the 4-week log-price change, shrunk toward ``no change'' by a tuned blend weight. On an unseen walk-forward test period (2022--2026, 242 weeks) it achieved MAE \rs~70.1/kg (MAPE 8.5\%), 22\% lower than linear regression and 7\% lower than the naive ``same price'' forecast (statistically significant). It predicted the direction of the 4-week move with 66.5\% accuracy (F1 0.70), and its calibrated 80\% range contained the real price in 84.7\% of weeks. The model is deployed as a public Streamlit app that shows the price outlook, a fresh-versus-dry comparison and a buyer-offer check.
-\end{abstract}
+\section{Problem statement}
+Areca nut is an important smallholder cash crop in Sri Lanka, and 96--99.9\% of exports go to India. The dried (Karunka) farm-gate price swung between about \rs~200 and \rs~1,384/kg in 2016--2026, driven by Indian demand, Indian import rules and the exchange rate. After harvest, a grower must choose: \emph{sell fresh nuts now} or \emph{dry them for 3--4 weeks and sell Karunka later}. This project predicts the national dried price \textbf{4 weeks ahead} with a calibrated range, and delivers it as a web app with a fresh-vs-dry comparison and an offer check.
+\evidence{export shares: UN Comtrade table \href{https://huggingface.co/datasets/jv-ransika/sri-lanka-areca-prices/blob/main/data/trade_srilanka_areca_exports_annual.csv}{\texttt{trade\_srilanka\_areca\_exports\_annual.csv}} in the published dataset; price range: \f{data/app/national_history.csv}.}
 
-\section{Problem statement and relevance}
-Areca nut (\textit{Areca catechu}) is grown by smallholders across the wet and intermediate zones of Sri Lanka. Sri Lanka exported 6--30 million kg per year in 2014--2025, and 96--99.9\% of it went to India (UN Comtrade). Prices are therefore highly exposed to Indian demand, Indian import policy (minimum import prices of \rs~251 and later \rs~351 per kg CIF) and the exchange rate. Between 2016 and 2026 the national dried price ranged from about \rs~200 to \rs~1,384 per kg (Figure~\ref{fig:price}).
-
-A grower with harvested nuts faces a practical decision: \emph{sell fresh now} (price per 100 nuts) or \emph{dry the nuts for about 3--4 weeks and sell Karunka later} (price per kg). A good decision needs an estimate of the dried price about four weeks ahead, together with its uncertainty.
-
-\textbf{Objective.} Predict the national dried areca farm-gate price \textbf{4 weeks ahead} with a calibrated uncertainty range, and deliver it in an easy application that turns the forecast into decision support: fresh versus dry, and whether a buyer's offer is fair.
-
-\begin{figure}[H]
-\centering\includegraphics[width=0.92\linewidth]{areca_01_national_price.png}
-\caption{Weekly national dried areca (Karunka) farm-gate price, 2016--2026 (dataset built in this project).}\label{fig:price}
-\end{figure}
-
-\section{Dataset}
-\subsection{Sources and collection}
-Weekly district farm-gate prices of export crops are published as web pages by the Economic Research Unit of the Department of Export Agriculture (DEA), but no machine-readable history existed. I wrote a polite crawler (one request per second; \texttt{robots.txt} has no disallow rules) that found 550 report links in the archive, downloaded 542 (8 were dead links), and parsed every price table. Context data were added from other public sources (Table~\ref{tab:sources}).
+\section{Dataset description}
+No machine-readable price history existed, so I built one. A crawler collected the Department of Export Agriculture (DEA) weekly farm-gate price reports: 550 links were found and 542 downloaded (8 dead links), at 1 request per second. I added public context data (Table~\ref{tab:src}). The final dataset is published with a data card on Hugging Face.
 
 \begin{table}[H]\centering\small
-\caption{Data sources used.}\label{tab:sources}
-\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{4.2cm}X>{\raggedright\arraybackslash}p{3.2cm}}
+\caption{Data sources.}\label{tab:src}
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{4.1cm}X>{\raggedright\arraybackslash}p{3.3cm}}
 \toprule
-Source & Content & Coverage\\\midrule
-Dept.\ of Export Agriculture (exagri.info/mkt) & Dried areca avg/max \rs/kg, fresh avg/max \rs/100 nuts, by district & 539 weekly reports, 14 districts, 2016-01 to 2026-11\\
-AGMARKNET, Govt.\ of India & Areca mandi min/max/modal prices (383,616 market-day rows, 21 states, 267 markets) & 2001--2026-04\\
-UN Comtrade (HS 080280) & India monthly imports by supplier; Sri Lanka annual exports by destination & 2015-01 to 2026-08; 2014--2025\\
-Central Bank of Sri Lanka, ECB & USD/LKR, USD/INR (LKR per INR derived) & daily 2015--2026\\
-Open-Meteo (ERA5-based) & Rain, temperature, humidity, sunshine, soil moisture, ET0 at 7 Sri Lankan and 4 Indian areca points & daily 2015--2026\\
-India DGFT notifications (via press) & Minimum import price events & 2023-02, 2025-04, 2025-10\\
+Source & Content & Size / coverage\\\midrule
+DEA weekly reports (exagri.info/mkt) & dried \rs/kg and fresh \rs/100 nuts (avg, max) by district & 539 weeks, 14 districts, 7,413 rows (2016-01 to 2026-11)\\
+AGMARKNET (India) & areca mandi modal prices & 383,616 rows, 21 states\\
+UN Comtrade HS 080280 & India imports by supplier; Sri Lanka exports & 140 months; 2014--2025\\
+CBSL / ECB & USD/LKR, USD/INR & daily 2015--2026\\
+Open-Meteo & rain, temperature (areca areas of Sri Lanka and India) & daily 2015--2026\\
+India DGFT (via press) & minimum import price events & 4 events\\
 \bottomrule
 \end{tabularx}
 \end{table}
+\evidence{scrapers \f{scripts/10_download_exagri.py}, \f{scripts/11_download_mandi_areca.py}, \f{scripts/12_download_comtrade.py}, \f{scripts/13_download_weather.py}; counts in \f{reports/audit.json}; data card \f{hf_dataset/README.md}; dataset \url{https://huggingface.co/datasets/jv-ransika/sri-lanka-areca-prices}.}
 
-\subsection{Published dataset}
-The cleaned dataset, with a data card (sources, record counts, column descriptions, collection method, cleaning table, limitations and licence), is published on Hugging Face: \url{https://huggingface.co/datasets/jv-ransika/sri-lanka-areca-prices}. The main table has \textbf{7,413 district-week rows} (7,408 valid dried prices, 5,363 valid fresh prices). The dataset also contains national weekly prices (539 rows), a model-ready feature table (539 rows, 265 features with a column dictionary), Indian weekly indicators, trade, FX, weather windows, policy events, and a bonus table of 27,491 cinnamon grade prices from the same reports.
-
-\section{Pre-processing and feature engineering}
-\subsection{Cleaning}
-\begin{table}[H]\centering\small
-\caption{Data-quality issues found and actions taken.}
-\begin{tabularx}{\linewidth}{Xp{5.2cm}r}
-\toprule
-Issue & Action & Affected\\\midrule
-Missing values written as ``-'' or 0 & recorded as missing, never imputed & --\\
-Wrong year in the printed report date (copy-paste error at the source) & used the date in the file name & 10 reports\\
-Same report linked twice (URL encoding variants) & kept one copy & 56 rows\\
-``National'' and ``Average Price'' rows (derived by the source) & removed from district table; national = mean of districts & 539 rows\\
-Average price above maximum price & set to missing & 4 values\\
-Out-of-range prices (dried 50--1,500 \rs/kg; fresh 10--3,000 \rs/100) & checked & 0 found\\
-Indian prices in INR per quintal & converted to INR per kg; 879 implausible rows excluded & 879 of 383,616\\
-\bottomrule
-\end{tabularx}
-\end{table}
-
-\subsection{Target}
-The forecasting origin is the week before a report: the \emph{last known price} $P_{t-1}$ is the previous report. The target is the national dried price four reports later, $P_{t+3}$ (about four weeks after the last known price). The model learns the \textbf{4-week log change}
-\[ y_t = \log\!\left(P_{t+3}/P_{t-1}\right), \]
-which is comparable across price levels. Predicting the change rather than the level matters because tree models cannot extrapolate beyond the price range seen in training.
-
-\subsection{Features and leakage control}
-45 features were used, in four groups (Table~\ref{tab:feat}). Every feature uses only information that existed before the forecast week:
+\section{Pre-processing}
 \begin{itemize}
-\item Sri Lankan prices come from earlier reports only.
-\item Indian prices and FX come from the previous complete week.
-\item Weather windows end on the Sunday before the forecast week.
-\item Policy flags switch on from their effective date.
+\item \textbf{Cleaning.}
+  \begin{itemize}
+  \item Fixed 10 reports printed with the wrong year.
+  \item Removed 56 duplicate rows.
+  \item Separated 539 source-derived ``National'' rows.
+  \item Set 4 impossible values (average above maximum) to missing.
+  \item Converted Indian prices from INR/quintal to INR/kg (879 implausible rows dropped).
+  \item No values were imputed.
+  \end{itemize}
+\item \textbf{Target.} The 4-week log change $y=\log(P_{t+3}/P_{t-1})$ from the last known report. Predicting the change rather than the price keeps the model valid at any price level, because trees cannot extrapolate.
+\item \textbf{Features (45)} in four groups:
+  \begin{itemize}
+  \item local price history: lags, 1- and 4-week change, 4/12-week means, 8-week volatility, fresh/dried ratio, season;
+  \item Indian prices and FX: Karnataka, Kerala and all-India prices, LKR per INR, India/Sri Lanka price gap;
+  \item weather: 30/90-day rain and temperature;
+  \item India policy and LKR-float flags.
+  \end{itemize}
+\item \textbf{No future leakage.}
+  \begin{itemize}
+  \item Every feature uses only information available before the forecast week.
+  \item Training rows are used only once their 4-week outcome is known.
+  \end{itemize}
 \end{itemize}
-During training, a row was used only if its 4-week outcome was already known at the time of the forecast.
+\evidence{\f{scripts/20_parse_exagri.py}, \f{scripts/22_build_india_fx.py}, \f{scripts/23_build_weather_features.py}, \f{scripts/30_build_areca_dataset.py}; column definitions \f{reports/data_dictionary.csv}; feature table \f{data/merged/areca_weekly_features.csv}.}
+
+\section{Model selection and tuning}
+\textbf{Problem type.} This is a short, noisy, non-stationary weekly series (539 points) that behaves close to a random walk: ETS, ARIMA and Theta all converged to ``same price''. That makes ``same price'' a hard baseline.
+
+\textbf{Selection.}
+\begin{itemize}
+\item \textbf{Horizon:} I tested horizons of 4--10 weeks. Models beat ``same price'' only at 4--7 weeks, and 4 weeks also matches the drying time.
+\item \textbf{Models:} I compared 24 models at 4 weeks (Table~\ref{tab:zoo}). Single models did not beat the naive forecast; a \textbf{voting ensemble} of tree models, blended with the last price, did.
+\item \textbf{Linear regression:} it overfitted badly with 45 correlated features.
+\end{itemize}
 
 \begin{table}[H]\centering\small
-\caption{Feature groups (full calculation of each column in the dataset's dictionary).}\label{tab:feat}
-\begin{tabularx}{\linewidth}{p{3.6cm}cX}
+\caption{4-week model comparison (untuned, walk-forward 2018--2026, 431 weeks; MAE in \rs/kg).}\label{tab:zoo}
+\begin{tabular}{lr@{\hspace{1.2cm}}lr}
 \toprule
-Group & \# & Examples\\\midrule
-Local price history & 18 & price 1, 2, 3, 4, 8 reports ago; 1- and 4-week change; 4- and 12-week means; deviation from 12-week mean; 8-week volatility; cross-district spread; fresh price and fresh/dried ratio; season ($\sin$/$\cos$ week of year)\\
-Indian market and FX & 15 & Karnataka, Kerala, all-India modal prices and changes; Chali and Rashi varieties; market dispersion; USD/LKR, LKR per INR and its change; Karnataka price in \rs/kg and India/Sri Lanka price gap\\
-Weather & 8 & 30- and 90-day rain and mean temperature in Sri Lankan areca areas and in Karnataka\\
-Policy and regime & 4 & India MIP \rs~351 (Feb 2023), roasted-areca rule (Apr 2025), notification 43/2025-26 (Oct 2025), LKR float (Mar 2022)\\
-\bottomrule
-\end{tabularx}
-\end{table}
-
-\begin{figure}[H]
-\centering\includegraphics[width=0.92\linewidth]{areca_03_sl_vs_india.png}
-\caption{Sri Lankan dried price and the Karnataka mandi price converted to \rs/kg (different grades; level relationship only).}
-\end{figure}
-
-\section{Problem analysis and model selection}
-\subsection{Problem type}
-This is a \textbf{multi-step time-series regression} with a short, noisy, non-stationary series: 539 weekly points with regime shifts (2020 and 2022) and changing volatility. Exogenous drivers explain the long-run price level better than week-to-week moves. Statistical time-series models fitted at every origin (exponential smoothing, ARIMA(1,1,1), Theta) all converged to ``price stays the same'', which shows that the series behaves close to a random walk. This makes the naive forecast a demanding baseline and favours model averaging and shrinkage.
-
-\subsection{Horizon and candidate models}
-I compared 8 model types plus ensembles at horizons of 4--10 weeks, using a walk-forward test on the same weeks (Figure~\ref{fig:horizon}). Only at 4--7 weeks did any model beat the naive forecast, and 4 weeks also matches the drying time, so 4 weeks was chosen. At 4 weeks, 24 models were compared (Table~\ref{tab:zoo}).
-
-\begin{figure}[H]
-\centering\includegraphics[width=0.78\linewidth]{horizon_sweep.png}
-\caption{Forecast error by horizon (2018--2026 walk-forward test). Beyond 7 weeks no model beats ``same price''.}\label{fig:horizon}
-\end{figure}
-
-\begin{table}[H]\centering\small
-\caption{Selected results of the 4-week model comparison (untuned, walk-forward 2018--2026, 431 weeks).}\label{tab:zoo}
-\footnotesize\setlength{\tabcolsep}{3.5pt}
-\begin{tabular}{llrr}
-\toprule
-Model & Type & MAE (\rs/kg) & vs.\ same price\\\midrule
-\textbf{Voting (ET, CatBoost, LGBM, RF) + same price, 50/50} & ensemble & \textbf{58.4} & \textbf{+3.5\%}\\
-ARIMA(1,1,1) & statistical & 60.1 & +0.6\%\\
-Same price (naive) & baseline & 60.5 & 0\\
-ETS (simple), Theta & statistical & 60.5--60.6 & 0 to $-$0.1\%\\
-Extra Trees / Random Forest & ensemble & 61.4 / 62.3 & $-$1.6 / $-$3.0\%\\
-Stacking (non-negative weights on past forecasts) & ensemble & 62.0 & $-$2.5\%\\
-CatBoost / XGBoost / LightGBM & boosting & 65.0 / 65.8 / 69.1 & $-$7.6 to $-$14\%\\
-Gradient Boosting / HistGradientBoosting & boosting & 68.3 / 70.1 & $-$13 / $-$16\%\\
-SVR / k-NN / ElasticNet & other & 67.8 / 67.2 / 63.7 & $-$5 to $-$12\%\\
-Linear regression (local features) & baseline & 78.3 & $-$29\%\\
-Linear regression (all 45 features) & baseline & 120.4 & $-$99\%\\
+Model & MAE & Model & MAE\\\midrule
+\textbf{Voting ensemble + same price (50/50)} & \textbf{58.4} & CatBoost / XGBoost & 65.0 / 65.8\\
+ARIMA(1,1,1) & 60.1 & LightGBM / Gradient Boosting & 69.1 / 68.3\\
+Same price (naive) & 60.5 & SVR / k-NN & 67.8 / 67.2\\
+Extra Trees / Random Forest & 61.4 / 62.3 & Linear regression (local features) & 78.3\\
+Stacking & 62.0 & Linear regression (all 45 features) & 120.4\\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\subsection{Final model and justification}
-The final model is a \textbf{voting ensemble} of four tree ensembles (Figure~\ref{fig:arch}):
+\textbf{Final model.}
 \begin{itemize}
-\item Each member predicts the 4-week log change.
-\item The four predictions are averaged.
-\item The average is shrunk toward ``no change'' by a tuned weight $w$.
-\item The result is converted back to a price: $\hat P = P_{t-1}\exp(w\,\bar c)$.
+\item Four tuned tree ensembles (Extra Trees, Random Forest, CatBoost, LightGBM) each predict the 4-week log change.
+\item Their mean $\bar c$ is shrunk toward ``no change'': $c=w\bar c$.
+\item The price forecast is $\hat P=P_{t-1}e^{c}$.
+\item The 80\% range is $\hat P e^{\pm q}$, with $q$ taken from past forecast errors (split-conformal).
 \end{itemize}
-Why this design:
-\begin{enumerate}
-\item \textbf{Trees capture non-linear effects and interactions} (volatility regimes, India/Sri Lanka price gaps, season) and are robust to outliers. Linear regression overfitted badly with 45 correlated features (MAE 120).
-\item \textbf{Averaging four different learners reduces variance.} No single model beat the naive forecast, but their average did. This is the well-known benefit of combining forecasts.
-\item \textbf{Shrinkage toward the last price} reflects the near-random-walk behaviour and stops the trees over-reacting to noise.
-\end{enumerate}
 
-\begin{figure}[H]\centering\small
-\begin{tikzpicture}[node distance=5mm and 6mm, box/.style={draw,rounded corners,align=center,fill=blue!6,minimum height=8mm}, arr/.style={-{Stealth},thick}]
-\node[box,fill=gray!10,text width=11cm] (in) {45 inputs known before the forecast week: Sri Lankan price history, Indian prices and FX, weather, season, policy};
-\node[box,below=8mm of in,xshift=-5.1cm] (et) {Extra Trees};
-\node[box,right=of et] (rf) {Random Forest};
-\node[box,right=of rf] (cb) {CatBoost};
-\node[box,right=of cb] (lg) {LightGBM};
-\node[box,below=8mm of in,yshift=-17mm] (avg) {average of the 4 predicted 4-week log changes $\bar c$};
-\node[box,below=of avg] (bl) {shrink toward no change: $c=w\,\bar c$ \quad ($w=0.5$, tuned on 2016--2021)};
-\node[box,below=of bl,fill=green!8] (out) {forecast $\hat P=P_{t-1}\,e^{c}$ \quad 80\% range $[\hat P e^{-q},\,\hat P e^{q}]$, $q=0.137$ (from past errors)};
-\foreach \m in {et,rf,cb,lg}{\draw[arr] (in) -- (\m); \draw[arr] (\m) -- (avg);}
-\draw[arr] (avg) -- (bl); \draw[arr] (bl) -- (out);
-\end{tikzpicture}
-\caption{Architecture of the final model.}\label{fig:arch}
-\end{figure}
-
-\section{Hyper-parameter tuning}
-\textbf{Data split.} 2016--2021 was used for training and validation (tuning). 2022-01 to 2026-11 was kept as the \textbf{test set} and never used for any choice.
-
-\textbf{Method.} For each member, I ran a randomized search over 20 settings plus the default, scored by 5-fold \texttt{TimeSeriesSplit} on 2016--2021 with a 4-week gap so that training targets never overlap validation. The blend weight $w$ was then chosen by grid search (0 to 1 in steps of 0.1) on the out-of-fold predictions.
+\textbf{Tuning.} Data from 2016--2021 only:
+\begin{itemize}
+\item Randomized search over 20 settings per model, plus the default.
+\item 5-fold \texttt{TimeSeriesSplit} with a 4-week gap.
+\item The blend weight $w$ chosen by grid search on the out-of-fold predictions: $w=0.5$, dev MAE 33.77, against 35.25 for $w=0$ and 34.71 for $w=0.9$.
+\end{itemize}
 
 \begin{table}[H]\centering\small
-\caption{Tuning results (cross-validation MAE on 2016--2021, \rs/kg).}
+\caption{Tuning results: cross-validation MAE (\rs/kg) on 2016--2021.}
 \begin{tabularx}{\linewidth}{lrrX}
 \toprule
 Member & Default & Tuned & Best settings\\\midrule
 Extra Trees & 36.6 & 35.6 & 200 trees, min.\ leaf 20, max features 0.7, depth 10\\
 Random Forest & 40.6 & 36.4 & 400 trees, min.\ leaf 20, max features 0.7\\
-CatBoost & 39.6 & \textbf{33.8} & depth 6, learning rate 0.03, L2 regularisation 30, 200 iterations\\
-LightGBM & 41.9 & 36.3 & depth 2, 15 leaves, min.\ child samples 40, learning rate 0.05, 200 trees\\
+CatBoost & 39.6 & 33.8 & depth 6, learning rate 0.03, L2 = 30, 200 iterations\\
+LightGBM & 41.9 & 36.3 & depth 2, 15 leaves, min.\ child 40, learning rate 0.05\\
 \bottomrule
 \end{tabularx}
 \end{table}
-All members preferred \textbf{strong regularisation} (large leaves, shallow trees), which is consistent with a small, noisy dataset.
+\evidence{horizon sweep \f{scripts/36_horizon_sweep.py} $\rightarrow$ \f{reports/horizon_sweep_table.csv}; 24-model comparison \f{scripts/37_h4_model_zoo.py} $\rightarrow$ \f{reports/h4_model_zoo.csv}; tuning \f{scripts/38_tune_final.py} $\rightarrow$ \f{models/areca_h4_meta.json} (best settings, blend-weight grid); saved model \f{models/areca_h4_model.joblib}.}
 
-\begin{table}[H]\centering\small
-\caption{Blend weight $w$ (share of the tree forecast) versus development MAE.}
-\begin{tabular}{lcccccccccc}
-\toprule
-$w$ & 0 & 0.1 & 0.2 & 0.3 & 0.4 & \textbf{0.5} & 0.6 & 0.7 & 0.8 & 0.9\\\midrule
-MAE & 35.25 & 34.83 & 34.46 & 34.13 & 33.90 & \textbf{33.77} & 33.80 & 34.00 & 34.29 & 34.71\\
-\bottomrule
-\end{tabular}
-\end{table}
-
-\section{Evaluation}
-\subsection{Protocol}
-The test is a \textbf{walk-forward} over the unseen 2022--2026 period, with 242 weekly forecast origins. At each origin, the model was trained only on data available then (retrained every 8 weeks), and the forecast was compared with the price reported four weeks later. A random train/test split was not used, because it would leak future information into training.
-
-The baselines, all evaluated on the same weeks, are:
+\section{Evaluation results}
+\textbf{Protocol.} A walk-forward test on the \textbf{unseen 2022-01 to 2026-11} period (242 weekly forecasts):
 \begin{itemize}
-\item linear regression (the course baseline);
-\item the naive ``same price'' forecast.
+\item Each forecast uses only data available at that time, and the model is retrained every 8 weeks.
+\item No test data was used for tuning.
+\item Metrics follow the course lecture on evaluation metrics.
 \end{itemize}
-Metrics follow the course lecture on evaluation metrics: MAE, MSE and RMSE for regression, with MAPE and $R^2$ added. For the direction of the move (``will the price rise?'') I report the confusion matrix, accuracy, precision, recall, F1 and ROC-AUC.
 
-\subsection{Regression results}
 \begin{table}[H]\centering\small
-\caption{Test results, 2022-01 to 2026-11 (242 weeks).}\label{tab:main}
-\begin{tabular}{lrrrrr}
+\caption{Test results, 2022--2026. Regression metrics on the price; classification metrics on ``will the price rise in 4 weeks?''}\label{tab:res}
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{lrrrrr|rrrrr}
 \toprule
-Model & MAE (\rs/kg) & MSE & RMSE & MAPE & $R^2$\\\midrule
-\textbf{Final ensemble} & \textbf{70.1} & \textbf{10,496} & \textbf{102.5} & \textbf{8.5\%} & \textbf{0.685}\\
-Same price (naive) & 75.4 & 11,959 & 109.4 & 9.1\% & 0.641\\
-Linear regression & 89.6 & 15,115 & 122.9 & 10.8\% & 0.547\\
+Model & MAE & MSE & RMSE & MAPE & $R^2$ & Acc. & Prec. & Rec. & F1 & AUC\\\midrule
+\textbf{Final ensemble} & \textbf{70.1} & \textbf{10,496} & \textbf{102.5} & \textbf{8.5\%} & \textbf{0.685} & \textbf{0.665} & \textbf{0.649} & \textbf{0.768} & \textbf{0.703} & \textbf{0.684}\\
+Same price (naive) & 75.4 & 11,959 & 109.4 & 9.1\% & 0.641 & 0.483 & 0 & 0 & 0 & 0.500\\
+Linear regression & 89.6 & 15,115 & 122.9 & 10.8\% & 0.547 & 0.533 & 0.558 & 0.464 & 0.507 & 0.601\\
 \bottomrule
 \end{tabular}
 \end{table}
 \begin{itemize}
-\item \textbf{Against linear regression:} the ensemble lowers MAE by \textbf{21.8\%}.
-\item \textbf{Against the naive forecast:} it lowers MAE by \textbf{7.0\%}. A block-bootstrap (1,000 resamples) 95\% confidence interval for the gain is $[+0.4, +9.9]$ \rs/kg. It lies entirely above zero, so the improvement is statistically significant.
-\item \textbf{$R^2$ needs care.} Price-level $R^2$ is high for any sensible forecast because prices move slowly (even ``same price'' scores 0.641). $R^2$ on the 4-week \emph{change} is 0.10 for the model, 0.00 for ``same price'' and $-0.20$ for linear regression.
+\item \textbf{Against linear regression:} 21.8\% lower MAE.
+\item \textbf{Against ``same price'':} 7.0\% lower MAE. The block-bootstrap 95\% CI of the gain is $[+0.4,+9.9]$ \rs/kg, entirely above zero, so the gain is \textbf{statistically significant}.
+\item \textbf{Direction:} 66.5\% accuracy, F1 0.70.
+\item \textbf{80\% range:} contained the real price in \textbf{84.7\%} of weeks ($\pm$15\%).
+\item \textbf{$R^2$:} price-level $R^2$ is high even for ``same price'' (0.641), because prices move slowly. $R^2$ on the 4-week change is 0.10 for the model, 0 for ``same price'' and $-0.20$ for linear regression.
+\item \textbf{Robustness checks:}
+  \begin{itemize}
+  \item Last-12-months holdout, calm year: MAE 41.5 against 42.4 (naive) and 51.5 (linear regression).
+  \item Without price levels or Indian data: MAE 71.4.
+  \item Training vs.\ test MAE: 40.9 against 70.1.
+  \end{itemize}
 \end{itemize}
-
-\subsection{Direction of the price move}
-\begin{table}[H]\centering\small
-\caption{Classification view: will the price be higher in 4 weeks? (52\% of test weeks rose.)}
-\begin{tabular}{lccccc}
-\toprule
-Model & Accuracy & Precision & Recall & F1 & ROC-AUC\\\midrule
-\textbf{Final ensemble} & \textbf{0.665} & \textbf{0.649} & \textbf{0.768} & \textbf{0.703} & \textbf{0.684}\\
-Linear regression & 0.533 & 0.558 & 0.464 & 0.507 & 0.601\\
-Same price & 0.483 & 0 & 0 & 0 & 0.500\\
-\bottomrule
-\end{tabular}
-\end{table}
-\begin{figure}[H]
-\centering\includegraphics[width=\linewidth]{final_evaluation.png}
-\caption{Left: confusion matrix (TP 96, FN 29, FP 52, TN 65). Centre: ROC curves. Right: MAE and RMSE on the test period.}
+\begin{figure}[H]\centering
+\includegraphics[width=0.82\linewidth]{final_forecast_vs_actual.png}
+\caption{4-week forecasts with the 80\% range against the actual price, on the unseen test period. The forecast reacts after turning points: big moves come from shocks with no prior signal.}
 \end{figure}
-
-\subsection{Uncertainty, generalisation and robustness}
-\begin{itemize}
-\item \textbf{Calibrated range.} A split-conformal 80\% interval, built from past forecast errors only, contained the actual price in \textbf{84.7\%} of test weeks (half-width about $\pm$15\%).
-\item \textbf{Training vs.\ test error.} In-sample MAE was 40.9 against 70.1 on the walk-forward test. The test figure is the one reported. Part of the gap also reflects the more volatile 2022--2026 period.
-\item \textbf{Last-12-months holdout} (trained once, 47 calm weeks with prices of \rs~752--1,014): ensemble MAE 41.5, ``same price'' 42.4, linear regression 51.5. The lower absolute errors reflect an easier, calmer period, not a better model. Relative to the naive forecast the gain is 2\% here against 7\% on 2022--2026, so the model's advantage comes mainly in volatile periods.
-\item \textbf{Ablation.} Removing all absolute price levels and all Indian data raised MAE only from 70.1 to 71.4: most of the skill comes from price changes, volatility, the fresh/dried ratio, season and weather.
-\item \textbf{Feature importance} (Extra Trees and Random Forest): 8-week volatility, fresh/dried ratio, 90-day temperature in areca areas, season, the India/Sri Lanka price gap and the all-India 4-week change.
-\end{itemize}
-
-\begin{figure}[H]
-\centering\includegraphics[width=0.92\linewidth]{final_forecast_vs_actual.png}
-\caption{Four-week-ahead forecasts with the 80\% range, against the actual price, on the unseen test period.}\label{fig:fva}
-\end{figure}
-Figure~\ref{fig:fva} shows the forecast lagging turning points. Large moves (the late-2022 crash, the April 2025 rise) came from shocks with no signal in earlier data. For a price that behaves close to a random walk, every honest forecast looks like a lagged copy. The model's value lies in direction, a lower average error, and a realistic range, rather than in predicting shocks.
+\evidence{\f{scripts/40_final_evaluation.py} $\rightarrow$ \f{reports/final_evaluation.json}, \f{reports/figures/final_evaluation.png} (confusion matrix, ROC); holdout table \f{reports/final_model_holdout.csv}; last-year test \f{scripts/41_last_year_holdout.py} $\rightarrow$ \f{reports/last_year_holdout.json}; ablation \f{reports/ablation_no_price_levels.csv}; notes \f{reports/evaluation_notes.md}.}
 
 \section{Application and deployment}
-The model is deployed as a public \textbf{Streamlit} web application: \url{https://areca-price-advisor.streamlit.app/}. The app loads the saved ensemble (\texttt{models/areca\_h4\_model.joblib}) and its metadata (features, blend weight, interval width and test metrics).
+\textbf{Platform.} A public \textbf{Streamlit} app at \url{https://areca-price-advisor.streamlit.app/}, deployed on Streamlit Community Cloud from the GitHub repository. It redeploys automatically on every push. It loads the saved ensemble and metadata, and forecasts from the latest official weekly report.
 
-\textbf{Price outlook (latest).} The model forecasts from the latest official weekly report, so its 45 inputs come from that data and the grower does not need to type technical values. The user enters:
+\textbf{User inputs:}
 \begin{itemize}
-\item district (district prices are pre-filled from the latest report);
-\item local dried price today;
-\item fresh price offered (per 100 nuts) and number of nuts;
-\item drying yield and cost (editable assumptions);
-\item optionally, a buyer's dried-price offer.
-\end{itemize}
-The app shows:
-\begin{itemize}
-\item the expected price in about 4 weeks with an 80\% range, and a chart of recent prices with the forecast;
-\item a \emph{sell fresh now vs.\ dry and sell later} income comparison under the low, expected and high price;
-\item whether the buyer's offer is above, inside or below the likely range;
-\item the detrended seasonal price pattern: lowest around February--April, highest around August--November.
+\item district;
+\item local dried price;
+\item fresh price offered and number of nuts;
+\item drying yield and cost;
+\item optionally, a buyer's offer.
 \end{itemize}
 
-\textbf{Backtest mode.} Pick any week from 2022--2026 to see what the model forecast then, what actually happened, and whether it fell inside the range.
-
-\IfFileExists{figures/app_screenshot.png}{\begin{figure}[H]\centering\includegraphics[width=0.95\linewidth]{figures/app_screenshot.png}\caption{The deployed application.}\end{figure}}{}
-
-\textbf{Deployment and reproducibility.}
+\textbf{Outputs:}
 \begin{itemize}
-\item The GitHub repository contains every script, from scraping to cleaning, features, experiments, tuning, evaluation and app data. It includes \texttt{requirements.txt}, with versions pinned to match the saved model, and a README with setup, run and deployment instructions.
-\item Streamlit Community Cloud redeploys automatically on each push to \texttt{main}.
+\item expected price in about 4 weeks with its 80\% range, and a chart;
+\item sell-fresh vs.\ dry-and-sell income, under the low, expected and high price;
+\item whether a buyer's offer is fair;
+\item the seasonal pattern (detrended): lowest around Feb--Apr, highest around Aug--Nov.
 \end{itemize}
 
-\section{Limitations and future work}
+\textbf{Backtest mode.} Shows any 2022--2026 week's forecast against the actual price.
+\evidence{\f{app.py}; app data \f{scripts/51_build_app_data.py}; pinned environment \f{requirements.txt}; setup and run instructions \f{README.md}.}
+
+\section{Limitations and future improvements}
 \begin{itemize}
-\item \textbf{Shocks are unpredictable from this data.} Policy changes, enforcement drives and crises move the price without warning, and the forecast reacts only afterwards. Leading indicators would help most: Indian arrivals and volumes, export shipments, live AGMARKNET prices.
-\item \textbf{Agency averages.} The prices are weekly district averages, not individual transactions, and the dried grade is not specified.
-\item \textbf{Stale Indian data.} The compiled Indian market data ends in April 2026; a live feed should replace it.
-\item \textbf{Indicative drying yield.} The drying yield (0.48 kg per 100 nuts) is indicative and editable in the app; field measurements would make the comparison more precise.
-\item \textbf{Manual retraining.} Weekly retraining from new reports is currently done by re-running the pipeline; it could be automated (scheduled scraping and retraining).
-\item \textbf{District-level models.} These could be added as more district data accumulates; the current model forecasts the national price and applies the predicted change to the user's local price.
+\item \textbf{Shocks.} Sudden shocks (policy, enforcement, crises) are not predictable from the data, so the forecast lags turning points. Leading indicators would help most: Indian arrivals and volumes, export shipments, live AGMARKNET prices.
+\item \textbf{Agency averages.} Prices are weekly district averages, not transactions.
+\item \textbf{Stale Indian data.} The compiled Indian data ends in April 2026; a live feed is needed.
+\item \textbf{Indicative drying yield.} The drying yield (0.48 kg per 100 nuts) is indicative and editable in the app.
+\item \textbf{Retraining.} Automate weekly scraping and retraining.
+\item \textbf{District models.} Add district-level models as data grows.
 \end{itemize}
 
-\section{Conclusion}
-I built and published a new Sri Lankan dataset of 10 years of weekly district areca prices with market, trade, weather and policy context. A tuned voting ensemble of tree models, shrunk toward the last price, forecasts the dried price four weeks ahead:
-\begin{itemize}
-\item 22\% lower error than linear regression;
-\item a statistically significant 7\% improvement over the naive forecast;
-\item 66.5\% direction accuracy;
-\item a calibrated 80\% range.
-\end{itemize}
-The deployed application turns this into practical decision support for growers deciding when and how to sell.
-
-\section*{References and acknowledgements}
-\small
-\begin{itemize}
-\item Department of Export Agriculture, Sri Lanka. Producers' Prices (Farm Gate) of Export Agricultural Crops, weekly reports 2016--2026. \url{https://exagri.info/mkt/}
-\item AGMARKNET, Ministry of Agriculture \& Farmers Welfare, Government of India (via data.gov.in; Hugging Face compilation \texttt{sainath017/mandi-india-daily-prices-2001-2026}), GODL-India.
-\item United Nations Statistics Division. UN Comtrade database, HS 080280.
-\item Central Bank of Sri Lanka (USD/LKR, via Macro Lab); European Central Bank reference rates (via Frankfurter API).
-\item Open-Meteo Historical Weather API (ERA5-based), CC BY 4.0.
-\item Directorate General of Foreign Trade, India: Notification 43/2025-26 (15 Oct 2025), Notification 02/2025-26 (2 Apr 2025); Deccan Herald, 16 Feb 2023.
-\item Libraries: scikit-learn, CatBoost, LightGBM, XGBoost, statsmodels, pandas, NumPy, Streamlit, Altair, Matplotlib.
-\item Course material: CM3720/ITE 3533 lecture ``Evaluation Metrics'' (metrics and data-split methodology).
-\end{itemize}
+\vspace{2pt}\noindent{\footnotesize\textbf{Sources:} Department of Export Agriculture, Sri Lanka (exagri.info/mkt); AGMARKNET, Govt.\ of India (GODL-India); UN Comtrade; Central Bank of Sri Lanka; European Central Bank; Open-Meteo (CC BY 4.0); DGFT India notifications. \textbf{Libraries:} scikit-learn, CatBoost, LightGBM, XGBoost, statsmodels, pandas, Streamlit. \textbf{Course:} ITE 3533 lecture ``Evaluation Metrics''. A detailed version of this report is in \f{report/report_detailed.pdf}.}
 \end{document}
