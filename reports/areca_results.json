@@ -1,0 +1,611 @@
+{
+ "data": {
+  "rows_in_feature_table": 539,
+  "rows_with_target_and_lag": 538,
+  "first_test": "2018-01-23",
+  "last_test": "2026-11-25",
+  "n_test": 434,
+  "min_train": 104,
+  "refit_every": 8
+ },
+ "walk_forward": {
+  "Persistence (last report)": {
+   "MAE": 21.976,
+   "RMSE": 40.333,
+   "MAPE_pct": 3.215,
+   "R2_level": 0.9807,
+   "MAE_post2022": 25.406,
+   "MAE_pre2022": 17.85
+  },
+  "4-report rolling mean": {
+   "MAE": 38.103,
+   "RMSE": 61.422,
+   "MAPE_pct": 5.733,
+   "R2_level": 0.9552,
+   "MAE_post2022": 45.089,
+   "MAE_pre2022": 29.699
+  },
+  "Seasonal naive (52w, fallback persistence)": {
+   "MAE": 163.715,
+   "RMSE": 211.576,
+   "MAPE_pct": 23.857,
+   "R2_level": 0.469,
+   "MAE_post2022": 187.286,
+   "MAE_pre2022": 135.358
+  },
+  "Ridge | 1 local only": {
+   "MAE": 23.526,
+   "RMSE": 42.254,
+   "MAPE_pct": 3.502,
+   "R2_level": 0.9788,
+   "MAE_post2022": 25.354,
+   "MAE_pre2022": 21.326
+  },
+  "ExtraTrees | 1 local only": {
+   "MAE": 23.581,
+   "RMSE": 40.325,
+   "MAPE_pct": 3.501,
+   "R2_level": 0.9807,
+   "MAE_post2022": 26.974,
+   "MAE_pre2022": 19.498
+  },
+  "XGBoost | 1 local only": {
+   "MAE": 24.403,
+   "RMSE": 41.161,
+   "MAPE_pct": 3.613,
+   "R2_level": 0.9799,
+   "MAE_post2022": 27.669,
+   "MAE_pre2022": 20.474
+  },
+  "LightGBM | 1 local only": {
+   "MAE": 23.824,
+   "RMSE": 40.395,
+   "MAPE_pct": 3.561,
+   "R2_level": 0.9806,
+   "MAE_post2022": 26.991,
+   "MAE_pre2022": 20.014
+  },
+  "CatBoost | 1 local only": {
+   "MAE": 22.709,
+   "RMSE": 40.354,
+   "MAPE_pct": 3.37,
+   "R2_level": 0.9807,
+   "MAE_post2022": 24.806,
+   "MAE_pre2022": 20.185
+  },
+  "GaussianProcess | 1 local only": {
+   "MAE": 21.993,
+   "RMSE": 40.467,
+   "MAPE_pct": 3.227,
+   "R2_level": 0.9806,
+   "MAE_post2022": 25.392,
+   "MAE_pre2022": 17.903
+  },
+  "Ridge | 2 local + international (India, FX)": {
+   "MAE": 28.344,
+   "RMSE": 47.818,
+   "MAPE_pct": 4.08,
+   "R2_level": 0.9729,
+   "MAE_post2022": 32.674,
+   "MAE_pre2022": 23.136
+  },
+  "ExtraTrees | 2 local + international (India, FX)": {
+   "MAE": 22.139,
+   "RMSE": 39.509,
+   "MAPE_pct": 3.293,
+   "R2_level": 0.9815,
+   "MAE_post2022": 24.982,
+   "MAE_pre2022": 18.72
+  },
+  "XGBoost | 2 local + international (India, FX)": {
+   "MAE": 23.931,
+   "RMSE": 41.025,
+   "MAPE_pct": 3.546,
+   "R2_level": 0.98,
+   "MAE_post2022": 26.531,
+   "MAE_pre2022": 20.803
+  },
+  "LightGBM | 2 local + international (India, FX)": {
+   "MAE": 22.371,
+   "RMSE": 38.534,
+   "MAPE_pct": 3.317,
+   "R2_level": 0.9824,
+   "MAE_post2022": 25.458,
+   "MAE_pre2022": 18.657
+  },
+  "CatBoost | 2 local + international (India, FX)": {
+   "MAE": 21.805,
+   "RMSE": 40.176,
+   "MAPE_pct": 3.269,
+   "R2_level": 0.9809,
+   "MAE_post2022": 23.795,
+   "MAE_pre2022": 19.411
+  },
+  "GaussianProcess | 2 local + international (India, FX)": {
+   "MAE": 21.993,
+   "RMSE": 40.467,
+   "MAPE_pct": 3.227,
+   "R2_level": 0.9806,
+   "MAE_post2022": 25.392,
+   "MAE_pre2022": 17.903
+  },
+  "Ridge | 3 local + weather": {
+   "MAE": 23.414,
+   "RMSE": 42.035,
+   "MAPE_pct": 3.497,
+   "R2_level": 0.979,
+   "MAE_post2022": 25.541,
+   "MAE_pre2022": 20.855
+  },
+  "ExtraTrees | 3 local + weather": {
+   "MAE": 23.407,
+   "RMSE": 39.805,
+   "MAPE_pct": 3.491,
+   "R2_level": 0.9812,
+   "MAE_post2022": 27.39,
+   "MAE_pre2022": 18.614
+  },
+  "XGBoost | 3 local + weather": {
+   "MAE": 24.318,
+   "RMSE": 41.002,
+   "MAPE_pct": 3.627,
+   "R2_level": 0.9801,
+   "MAE_post2022": 27.694,
+   "MAE_pre2022": 20.256
+  },
+  "LightGBM | 3 local + weather": {
+   "MAE": 23.907,
+   "RMSE": 40.253,
+   "MAPE_pct": 3.592,
+   "R2_level": 0.9808,
+   "MAE_post2022": 27.635,
+   "MAE_pre2022": 19.423
+  },
+  "CatBoost | 3 local + weather": {
+   "MAE": 22.619,
+   "RMSE": 40.291,
+   "MAPE_pct": 3.38,
+   "R2_level": 0.9807,
+   "MAE_post2022": 25.067,
+   "MAE_pre2022": 19.673
+  },
+  "GaussianProcess | 3 local + weather": {
+   "MAE": 21.993,
+   "RMSE": 40.467,
+   "MAPE_pct": 3.227,
+   "R2_level": 0.9806,
+   "MAE_post2022": 25.392,
+   "MAE_pre2022": 17.903
+  },
+  "Ridge | 4 local + policy/regime": {
+   "MAE": 23.939,
+   "RMSE": 42.756,
+   "MAPE_pct": 3.56,
+   "R2_level": 0.9783,
+   "MAE_post2022": 26.111,
+   "MAE_pre2022": 21.326
+  },
+  "ExtraTrees | 4 local + policy/regime": {
+   "MAE": 24.835,
+   "RMSE": 42.112,
+   "MAPE_pct": 3.649,
+   "R2_level": 0.979,
+   "MAE_post2022": 29.229,
+   "MAE_pre2022": 19.55
+  },
+  "XGBoost | 4 local + policy/regime": {
+   "MAE": 25.454,
+   "RMSE": 42.331,
+   "MAPE_pct": 3.749,
+   "R2_level": 0.9787,
+   "MAE_post2022": 29.066,
+   "MAE_pre2022": 21.108
+  },
+  "LightGBM | 4 local + policy/regime": {
+   "MAE": 23.642,
+   "RMSE": 40.264,
+   "MAPE_pct": 3.546,
+   "R2_level": 0.9808,
+   "MAE_post2022": 26.658,
+   "MAE_pre2022": 20.014
+  },
+  "CatBoost | 4 local + policy/regime": {
+   "MAE": 23.348,
+   "RMSE": 41.375,
+   "MAPE_pct": 3.455,
+   "R2_level": 0.9797,
+   "MAE_post2022": 25.977,
+   "MAE_pre2022": 20.185
+  },
+  "GaussianProcess | 4 local + policy/regime": {
+   "MAE": 21.993,
+   "RMSE": 40.467,
+   "MAPE_pct": 3.227,
+   "R2_level": 0.9806,
+   "MAE_post2022": 25.392,
+   "MAE_pre2022": 17.903
+  },
+  "Ridge | 5 local + all justified": {
+   "MAE": 28.044,
+   "RMSE": 47.763,
+   "MAPE_pct": 4.021,
+   "R2_level": 0.9729,
+   "MAE_post2022": 31.509,
+   "MAE_pre2022": 23.876
+  },
+  "ExtraTrees | 5 local + all justified": {
+   "MAE": 23.84,
+   "RMSE": 41.6,
+   "MAPE_pct": 3.52,
+   "R2_level": 0.9795,
+   "MAE_post2022": 28.181,
+   "MAE_pre2022": 18.618
+  },
+  "XGBoost | 5 local + all justified": {
+   "MAE": 24.458,
+   "RMSE": 41.485,
+   "MAPE_pct": 3.65,
+   "R2_level": 0.9796,
+   "MAE_post2022": 27.609,
+   "MAE_pre2022": 20.666
+  },
+  "LightGBM | 5 local + all justified": {
+   "MAE": 22.727,
+   "RMSE": 38.765,
+   "MAPE_pct": 3.389,
+   "R2_level": 0.9822,
+   "MAE_post2022": 25.89,
+   "MAE_pre2022": 18.92
+  },
+  "CatBoost | 5 local + all justified": {
+   "MAE": 22.699,
+   "RMSE": 40.761,
+   "MAPE_pct": 3.399,
+   "R2_level": 0.9803,
+   "MAE_post2022": 25.17,
+   "MAE_pre2022": 19.725
+  },
+  "GaussianProcess | 5 local + all justified": {
+   "MAE": 21.993,
+   "RMSE": 40.467,
+   "MAPE_pct": 3.227,
+   "R2_level": 0.9806,
+   "MAE_post2022": 25.392,
+   "MAE_pre2022": 17.903
+  }
+ },
+ "best_model": "CatBoost | 2 local + international (India, FX)",
+ "best_metrics": {
+  "MAE": 21.805,
+  "RMSE": 40.176,
+  "MAPE_pct": 3.269,
+  "R2_level": 0.9809,
+  "MAE_post2022": 23.795,
+  "MAE_pre2022": 19.411
+ },
+ "external_vs_local_paired": {
+  "Ridge | 2 local + international (India, FX)": {
+   "mean_MAE_gain": -4.819,
+   "ci95": [
+    -9.074,
+    -1.903
+   ]
+  },
+  "Ridge | 3 local + weather": {
+   "mean_MAE_gain": 0.112,
+   "ci95": [
+    -0.381,
+    0.841
+   ]
+  },
+  "Ridge | 4 local + policy/regime": {
+   "mean_MAE_gain": -0.413,
+   "ci95": [
+    -1.172,
+    0.088
+   ]
+  },
+  "Ridge | 5 local + all justified": {
+   "mean_MAE_gain": -4.519,
+   "ci95": [
+    -9.384,
+    -0.947
+   ]
+  },
+  "ExtraTrees | 2 local + international (India, FX)": {
+   "mean_MAE_gain": 1.442,
+   "ci95": [
+    0.58,
+    2.399
+   ]
+  },
+  "ExtraTrees | 3 local + weather": {
+   "mean_MAE_gain": 0.174,
+   "ci95": [
+    -0.573,
+    0.989
+   ]
+  },
+  "ExtraTrees | 4 local + policy/regime": {
+   "mean_MAE_gain": -1.255,
+   "ci95": [
+    -3.239,
+    0.249
+   ]
+  },
+  "ExtraTrees | 5 local + all justified": {
+   "mean_MAE_gain": -0.259,
+   "ci95": [
+    -2.788,
+    1.476
+   ]
+  },
+  "XGBoost | 2 local + international (India, FX)": {
+   "mean_MAE_gain": 0.472,
+   "ci95": [
+    -1.109,
+    2.191
+   ]
+  },
+  "XGBoost | 3 local + weather": {
+   "mean_MAE_gain": 0.085,
+   "ci95": [
+    -0.807,
+    0.995
+   ]
+  },
+  "XGBoost | 4 local + policy/regime": {
+   "mean_MAE_gain": -1.051,
+   "ci95": [
+    -2.331,
+    0.009
+   ]
+  },
+  "XGBoost | 5 local + all justified": {
+   "mean_MAE_gain": -0.055,
+   "ci95": [
+    -2.239,
+    2.017
+   ]
+  },
+  "LightGBM | 2 local + international (India, FX)": {
+   "mean_MAE_gain": 1.453,
+   "ci95": [
+    0.057,
+    3.008
+   ]
+  },
+  "LightGBM | 3 local + weather": {
+   "mean_MAE_gain": -0.083,
+   "ci95": [
+    -0.981,
+    0.976
+   ]
+  },
+  "LightGBM | 4 local + policy/regime": {
+   "mean_MAE_gain": 0.182,
+   "ci95": [
+    -0.15,
+    0.607
+   ]
+  },
+  "LightGBM | 5 local + all justified": {
+   "mean_MAE_gain": 1.098,
+   "ci95": [
+    -0.285,
+    2.557
+   ]
+  },
+  "CatBoost | 2 local + international (India, FX)": {
+   "mean_MAE_gain": 0.904,
+   "ci95": [
+    -0.083,
+    1.972
+   ]
+  },
+  "CatBoost | 3 local + weather": {
+   "mean_MAE_gain": 0.09,
+   "ci95": [
+    -0.452,
+    0.613
+   ]
+  },
+  "CatBoost | 4 local + policy/regime": {
+   "mean_MAE_gain": -0.64,
+   "ci95": [
+    -2.099,
+    0.448
+   ]
+  },
+  "CatBoost | 5 local + all justified": {
+   "mean_MAE_gain": 0.01,
+   "ci95": [
+    -1.451,
+    1.421
+   ]
+  },
+  "GaussianProcess | 2 local + international (India, FX)": {
+   "mean_MAE_gain": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "GaussianProcess | 3 local + weather": {
+   "mean_MAE_gain": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "GaussianProcess | 4 local + policy/regime": {
+   "mean_MAE_gain": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "GaussianProcess | 5 local + all justified": {
+   "mean_MAE_gain": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "quantile_gbm": {
+  "feature_set": "2 local + international (India, FX)",
+  "nominal": 0.8,
+  "coverage": 0.705,
+  "mean_width_pct": 8.04
+ },
+ "classification": {
+  "threshold_pct": 2,
+  "share": {
+   "1.0": 0.523,
+   "2.0": 0.256,
+   "0.0": 0.221
+  },
+  "1 local only": {
+   "accuracy": 0.456,
+   "macro_f1": 0.419
+  },
+  "5 local + all justified": {
+   "accuracy": 0.468,
+   "macro_f1": 0.416
+  },
+  "majority_class_accuracy": 0.523,
+  "persistence_accuracy(last class repeated)": 0.59,
+  "persistence_macro_f1": 0.558
+ },
+ "hmm_2": {
+  "means_pct": [
+   -0.04,
+   0.8
+  ],
+  "std_pct": [
+   2.2,
+   9.75
+  ],
+  "weeks": [
+   443,
+   95
+  ],
+  "persistence": [
+   0.931,
+   0.751
+  ],
+  "bic_like": -2038.5
+ },
+ "hmm_3": {
+  "means_pct": [
+   -0.03,
+   0.82,
+   0.21
+  ],
+  "std_pct": [
+   1.98,
+   11.12,
+   4.03
+  ],
+  "weeks": [
+   411,
+   59,
+   68
+  ],
+  "persistence": [
+   0.837,
+   0.524,
+   0.001
+  ],
+  "bic_like": -2011.1
+ },
+ "isolation_forest": {
+  "n": 538,
+  "flagged": 17,
+  "flagged_dates": [
+   "2020-09-15",
+   "2020-09-22",
+   "2020-09-29",
+   "2020-10-06",
+   "2020-10-13",
+   "2020-11-17",
+   "2020-12-22",
+   "2020-12-28",
+   "2021-02-02",
+   "2022-12-05",
+   "2022-12-13",
+   "2023-03-07",
+   "2023-05-02",
+   "2024-09-18",
+   "2024-09-24",
+   "2024-10-01",
+   "2024-10-22"
+  ]
+ },
+ "district_segmentation": {
+  "n_districts": 14,
+  "results": {
+   "kmeans_k2": {
+    "silhouette": 0.292,
+    "sizes": [
+     6,
+     8
+    ]
+   },
+   "gmm_k2": {
+    "bic": 201.2
+   },
+   "kmeans_k3": {
+    "silhouette": 0.329,
+    "sizes": [
+     6,
+     6,
+     2
+    ]
+   },
+   "gmm_k3": {
+    "bic": 86.4
+   },
+   "kmeans_k4": {
+    "silhouette": 0.324,
+    "sizes": [
+     4,
+     2,
+     3,
+     5
+    ]
+   },
+   "gmm_k4": {
+    "bic": 24.3
+   }
+  },
+  "chosen": "kmeans_k3"
+ },
+ "drying_economics_assumption_based": {
+  "recovery_4.8g_per_20.0g": {
+   "n": 539,
+   "kg_dried_per_100_nuts": 0.48,
+   "share_weeks_dried_value_gt_fresh": 0.176,
+   "median_gross_gain_lkr_per_100": -105.2,
+   "p10": -478.8,
+   "p90": 20.7
+  },
+  "recovery_4.0g_per_20.0g": {
+   "n": 539,
+   "kg_dried_per_100_nuts": 0.4,
+   "share_weeks_dried_value_gt_fresh": 0.052,
+   "median_gross_gain_lkr_per_100": -155.8,
+   "p10": -539.8,
+   "p90": -18.0
+  },
+  "recovery_5.5g_per_20.0g": {
+   "n": 539,
+   "kg_dried_per_100_nuts": 0.55,
+   "share_weeks_dried_value_gt_fresh": 0.295,
+   "median_gross_gain_lkr_per_100": -70.5,
+   "p10": -426.2,
+   "p90": 65.4
+  }
+ }
+}

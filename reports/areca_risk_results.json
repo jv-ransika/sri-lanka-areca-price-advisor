@@ -1,0 +1,130 @@
+{
+ "n_origins_test": 419,
+ "first": "2018-04-17",
+ "last": "2026-11-03",
+ "base_rate_big_move": 0.322,
+ "big_move_classification": {
+  "Baseline: constant base rate": {
+   "ROC_AUC": 0.45,
+   "PR_AUC": 0.323,
+   "Brier": 0.2501,
+   "balanced_acc": 0.456,
+   "F1": 0.335
+  },
+  "Baseline: trailing 12-wk volatility rule": {
+   "ROC_AUC": 0.622,
+   "PR_AUC": 0.453,
+   "Brier": 0.2235,
+   "balanced_acc": 0.606,
+   "F1": 0.504
+  },
+  "Logistic regression | local": {
+   "ROC_AUC": 0.517,
+   "PR_AUC": 0.362,
+   "Brier": 0.2621,
+   "balanced_acc": 0.454,
+   "F1": 0.428
+  },
+  "ExtraTrees | local": {
+   "ROC_AUC": 0.527,
+   "PR_AUC": 0.378,
+   "Brier": 0.2347,
+   "balanced_acc": 0.506,
+   "F1": 0.477
+  },
+  "LightGBM | local": {
+   "ROC_AUC": 0.526,
+   "PR_AUC": 0.369,
+   "Brier": 0.2735,
+   "balanced_acc": 0.516,
+   "F1": 0.439
+  },
+  "CatBoost | local": {
+   "ROC_AUC": 0.468,
+   "PR_AUC": 0.342,
+   "Brier": 0.2712,
+   "balanced_acc": 0.461,
+   "F1": 0.4
+  },
+  "Logistic regression | local+intl": {
+   "ROC_AUC": 0.517,
+   "PR_AUC": 0.35,
+   "Brier": 0.2713,
+   "balanced_acc": 0.472,
+   "F1": 0.431
+  },
+  "ExtraTrees | local+intl": {
+   "ROC_AUC": 0.568,
+   "PR_AUC": 0.371,
+   "Brier": 0.2272,
+   "balanced_acc": 0.534,
+   "F1": 0.497
+  },
+  "LightGBM | local+intl": {
+   "ROC_AUC": 0.564,
+   "PR_AUC": 0.365,
+   "Brier": 0.2656,
+   "balanced_acc": 0.544,
+   "F1": 0.445
+  },
+  "CatBoost | local+intl": {
+   "ROC_AUC": 0.515,
+   "PR_AUC": 0.369,
+   "Brier": 0.2613,
+   "balanced_acc": 0.514,
+   "F1": 0.435
+  }
+ },
+ "volatility_regression_log": {
+  "Baseline: last 4-wk volatility (persistence)": {
+   "R2": -0.512,
+   "MAE_log": 0.82,
+   "corr": 0.244
+  },
+  "Baseline: last 12-wk volatility (persistence)": {
+   "R2": -0.292,
+   "MAE_log": 0.805,
+   "corr": 0.343
+  },
+  "Linear regression | local": {
+   "R2": -0.317,
+   "MAE_log": 0.771,
+   "corr": 0.309
+  },
+  "ExtraTrees | local": {
+   "R2": 0.019,
+   "MAE_log": 0.674,
+   "corr": 0.246
+  },
+  "CatBoost | local": {
+   "R2": -0.047,
+   "MAE_log": 0.702,
+   "corr": 0.225
+  },
+  "LightGBM | local": {
+   "R2": -0.062,
+   "MAE_log": 0.704,
+   "corr": 0.248
+  },
+  "Linear regression | local+intl": {
+   "R2": -0.589,
+   "MAE_log": 0.816,
+   "corr": 0.327
+  },
+  "ExtraTrees | local+intl": {
+   "R2": 0.037,
+   "MAE_log": 0.671,
+   "corr": 0.276
+  },
+  "CatBoost | local+intl": {
+   "R2": -0.015,
+   "MAE_log": 0.686,
+   "corr": 0.249
+  },
+  "LightGBM | local+intl": {
+   "R2": -0.05,
+   "MAE_log": 0.697,
+   "corr": 0.267
+  }
+ }
+}

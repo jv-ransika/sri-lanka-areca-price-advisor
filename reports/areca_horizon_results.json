@@ -1,0 +1,212 @@
+{
+ "h4": {
+  "n_test": 431,
+  "first_test": "2018-01-23",
+  "last_test": "2026-11-03",
+  "results": {
+   "Persistence (last known price)": {
+    "MAE": 60.47,
+    "RMSE": 91.58,
+    "MAPE_pct": 9.04,
+    "R2_level": 0.9001,
+    "R2_change": -0.0046
+   },
+   "4-report mean": {
+    "MAE": 70.72,
+    "RMSE": 104.07,
+    "MAPE_pct": 10.53,
+    "R2_level": 0.8709,
+    "R2_change": -0.2974
+   },
+   "Ridge | local only": {
+    "MAE": 74.3,
+    "RMSE": 104.47,
+    "MAPE_pct": 11.21,
+    "R2_level": 0.87,
+    "R2_change": -0.4025
+   },
+   "ExtraTrees | local only": {
+    "MAE": 66.06,
+    "RMSE": 91.53,
+    "MAPE_pct": 10.05,
+    "R2_level": 0.9002,
+    "R2_change": -0.0885
+   },
+   "LightGBM | local only": {
+    "MAE": 66.67,
+    "RMSE": 93.26,
+    "MAPE_pct": 10.21,
+    "R2_level": 0.8964,
+    "R2_change": -0.1507
+   },
+   "CatBoost | local only": {
+    "MAE": 62.94,
+    "RMSE": 90.12,
+    "MAPE_pct": 9.7,
+    "R2_level": 0.9032,
+    "R2_change": -0.0664
+   },
+   "Ridge | local + international": {
+    "MAE": 86.45,
+    "RMSE": 118.74,
+    "MAPE_pct": 13.53,
+    "R2_level": 0.832,
+    "R2_change": -1.0433
+   },
+   "ExtraTrees | local + international": {
+    "MAE": 62.22,
+    "RMSE": 90.88,
+    "MAPE_pct": 9.58,
+    "R2_level": 0.9016,
+    "R2_change": -0.0547
+   },
+   "LightGBM | local + international": {
+    "MAE": 64.87,
+    "RMSE": 94.01,
+    "MAPE_pct": 10.0,
+    "R2_level": 0.8947,
+    "R2_change": -0.12
+   },
+   "CatBoost | local + international": {
+    "MAE": 61.86,
+    "RMSE": 90.7,
+    "MAPE_pct": 9.63,
+    "R2_level": 0.902,
+    "R2_change": -0.0699
+   },
+   "Ridge | local + all": {
+    "MAE": 105.18,
+    "RMSE": 151.19,
+    "MAPE_pct": 15.89,
+    "R2_level": 0.7276,
+    "R2_change": -2.0895
+   },
+   "ExtraTrees | local + all": {
+    "MAE": 61.17,
+    "RMSE": 89.15,
+    "MAPE_pct": 9.41,
+    "R2_level": 0.9053,
+    "R2_change": -0.008
+   },
+   "LightGBM | local + all": {
+    "MAE": 67.78,
+    "RMSE": 95.14,
+    "MAPE_pct": 10.34,
+    "R2_level": 0.8922,
+    "R2_change": -0.1412
+   },
+   "CatBoost | local + all": {
+    "MAE": 62.37,
+    "RMSE": 89.96,
+    "MAPE_pct": 9.67,
+    "R2_level": 0.9036,
+    "R2_change": -0.0549
+   }
+  }
+ },
+ "h8": {
+  "n_test": 427,
+  "first_test": "2018-01-23",
+  "last_test": "2026-10-06",
+  "results": {
+   "Persistence (last known price)": {
+    "MAE": 93.9,
+    "RMSE": 132.8,
+    "MAPE_pct": 13.86,
+    "R2_level": 0.7884,
+    "R2_change": -0.0091
+   },
+   "4-report mean": {
+    "MAE": 99.15,
+    "RMSE": 138.02,
+    "MAPE_pct": 14.61,
+    "R2_level": 0.7715,
+    "R2_change": -0.1043
+   },
+   "Ridge | local only": {
+    "MAE": 120.69,
+    "RMSE": 174.49,
+    "MAPE_pct": 18.29,
+    "R2_level": 0.6348,
+    "R2_change": -1.1307
+   },
+   "ExtraTrees | local only": {
+    "MAE": 101.07,
+    "RMSE": 138.3,
+    "MAPE_pct": 15.17,
+    "R2_level": 0.7706,
+    "R2_change": -0.1288
+   },
+   "LightGBM | local only": {
+    "MAE": 107.67,
+    "RMSE": 147.6,
+    "MAPE_pct": 16.17,
+    "R2_level": 0.7387,
+    "R2_change": -0.2797
+   },
+   "CatBoost | local only": {
+    "MAE": 102.17,
+    "RMSE": 144.23,
+    "MAPE_pct": 15.42,
+    "R2_level": 0.7505,
+    "R2_change": -0.1918
+   },
+   "Ridge | local + international": {
+    "MAE": 158.71,
+    "RMSE": 241.57,
+    "MAPE_pct": 24.26,
+    "R2_level": 0.3,
+    "R2_change": -2.7938
+   },
+   "ExtraTrees | local + international": {
+    "MAE": 100.57,
+    "RMSE": 143.3,
+    "MAPE_pct": 15.28,
+    "R2_level": 0.7537,
+    "R2_change": -0.1625
+   },
+   "LightGBM | local + international": {
+    "MAE": 112.12,
+    "RMSE": 156.49,
+    "MAPE_pct": 16.55,
+    "R2_level": 0.7063,
+    "R2_change": -0.2869
+   },
+   "CatBoost | local + international": {
+    "MAE": 108.05,
+    "RMSE": 153.56,
+    "MAPE_pct": 16.37,
+    "R2_level": 0.7172,
+    "R2_change": -0.2865
+   },
+   "Ridge | local + all": {
+    "MAE": 169.66,
+    "RMSE": 242.66,
+    "MAPE_pct": 24.62,
+    "R2_level": 0.2936,
+    "R2_change": -2.2408
+   },
+   "ExtraTrees | local + all": {
+    "MAE": 102.41,
+    "RMSE": 144.17,
+    "MAPE_pct": 15.45,
+    "R2_level": 0.7507,
+    "R2_change": -0.173
+   },
+   "LightGBM | local + all": {
+    "MAE": 114.52,
+    "RMSE": 157.37,
+    "MAPE_pct": 16.81,
+    "R2_level": 0.7029,
+    "R2_change": -0.2997
+   },
+   "CatBoost | local + all": {
+    "MAE": 106.85,
+    "RMSE": 149.81,
+    "MAPE_pct": 16.1,
+    "R2_level": 0.7308,
+    "R2_change": -0.2424
+   }
+  }
+ }
+}

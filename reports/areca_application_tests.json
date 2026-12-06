@@ -1,0 +1,134 @@
+{
+ "B_district_panel_4wk": {
+  "rows": 7254,
+  "n_test_origins": 424,
+  "districts": 14,
+  "Baseline: own last price": {
+   "MAE": 69.13,
+   "MAPE_pct": 10.39,
+   "R2_level": 0.8718,
+   "R2_change": -0.0043
+  }
+ },
+ "C_fair_price_nowcast": {
+  "rows": 7296,
+  "n_test_weeks": 427,
+  "Baseline: other districts' mean this week": {
+   "MAE": 32.52,
+   "MAPE_pct": 4.98,
+   "R2": 0.9725
+  },
+  "Baseline: own last price": {
+   "MAE": 31.18,
+   "MAPE_pct": 4.66,
+   "R2": 0.9644
+  },
+  "Baseline: others' mean x district's historical premium": {
+   "MAE": 26.79,
+   "MAPE_pct": 4.05,
+   "R2": 0.9798
+  },
+  "Linear regression": {
+   "MAE": 23.13,
+   "MAPE_pct": 3.48,
+   "R2": 0.9846
+  },
+  "CatBoost": {
+   "MAE": 23.3,
+   "MAPE_pct": 3.53,
+   "R2": 0.9844
+  },
+  "LightGBM": {
+   "MAE": 23.88,
+   "MAPE_pct": 3.64,
+   "R2": 0.9838
+  }
+ },
+ "D_fresh_price_estimator": {
+  "rows": 5232,
+  "n_test_weeks": 434,
+  "Baseline: own last fresh price": {
+   "MAE": 62.5,
+   "MAPE_pct": 11.88,
+   "R2": 0.9036
+  },
+  "Linear regression | with fresh history": {
+   "MAE": 199.67,
+   "MAPE_pct": 24.41,
+   "R2": -2.254
+  },
+  "CatBoost | with fresh history": {
+   "MAE": 77.97,
+   "MAPE_pct": 13.46,
+   "R2": 0.841
+  },
+  "LightGBM | with fresh history": {
+   "MAE": 77.46,
+   "MAPE_pct": 13.67,
+   "R2": 0.8514
+  },
+  "Linear regression | dried price + district only": {
+   "MAE": 194.06,
+   "MAPE_pct": 33.56,
+   "R2": 0.2327
+  },
+  "CatBoost | dried price + district only": {
+   "MAE": 140.8,
+   "MAPE_pct": 23.25,
+   "R2": 0.5863
+  },
+  "LightGBM | dried price + district only": {
+   "MAE": 135.8,
+   "MAPE_pct": 22.79,
+   "R2": 0.5929
+  }
+ },
+ "E_conformal_4wk_80pct": {
+  "persistence": {
+   "n": 376,
+   "coverage": 0.763,
+   "mean_width_pct": 30.3
+  },
+  "CatBoost | local + international": {
+   "n": 376,
+   "coverage": 0.777,
+   "mean_width_pct": 33.8
+  },
+  "ExtraTrees | local + all": {
+   "n": 376,
+   "coverage": 0.771,
+   "mean_width_pct": 32.7
+  }
+ },
+ "F_seasonality": {
+  "kruskal_p": 0.0,
+  "mean_4wk_change_pct_by_month": {
+   "1": -2.72,
+   "2": -4.21,
+   "3": 2.9,
+   "4": 6.54,
+   "5": 0.33,
+   "6": 1.87,
+   "7": 4.91,
+   "8": 0.77,
+   "9": 3.19,
+   "10": 1.57,
+   "11": -3.57,
+   "12": -3.71
+  },
+  "median_price_index_by_month": {
+   "1": 0.759,
+   "2": 0.903,
+   "3": 0.912,
+   "4": 0.99,
+   "5": 0.974,
+   "6": 1.06,
+   "7": 1.104,
+   "8": 1.126,
+   "9": 1.121,
+   "10": 1.118,
+   "11": 1.087,
+   "12": 1.04
+  }
+ }
+}

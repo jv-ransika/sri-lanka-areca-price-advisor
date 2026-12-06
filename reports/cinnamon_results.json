@@ -1,0 +1,185 @@
+{
+ "grades": {
+  "C-5": {
+   "n_weeks": 535,
+   "first": "2016-01-05",
+   "last": "2026-11-25",
+   "walk_forward": {
+    "Persistence": {
+     "MAE": 48.65,
+     "MAPE_pct": 1.53
+    },
+    "Ridge | local": {
+     "MAE": 51.59,
+     "MAPE_pct": 1.61
+    },
+    "ExtraTrees | local": {
+     "MAE": 52.3,
+     "MAPE_pct": 1.64
+    },
+    "XGBoost | local": {
+     "MAE": 55.36,
+     "MAPE_pct": 1.73
+    },
+    "Ridge | local+FX+weather": {
+     "MAE": 54.76,
+     "MAPE_pct": 1.7
+    },
+    "ExtraTrees | local+FX+weather": {
+     "MAE": 52.91,
+     "MAPE_pct": 1.66
+    },
+    "XGBoost | local+FX+weather": {
+     "MAE": 57.41,
+     "MAPE_pct": 1.78
+    }
+   },
+   "n_test": 422
+  },
+  "C-4": {
+   "n_weeks": 535,
+   "first": "2016-01-05",
+   "last": "2026-11-25",
+   "walk_forward": {
+    "Persistence": {
+     "MAE": 43.69,
+     "MAPE_pct": 1.53
+    },
+    "Ridge | local": {
+     "MAE": 47.61,
+     "MAPE_pct": 1.64
+    },
+    "ExtraTrees | local": {
+     "MAE": 46.98,
+     "MAPE_pct": 1.63
+    },
+    "XGBoost | local": {
+     "MAE": 48.1,
+     "MAPE_pct": 1.68
+    },
+    "Ridge | local+FX+weather": {
+     "MAE": 51.97,
+     "MAPE_pct": 1.77
+    },
+    "ExtraTrees | local+FX+weather": {
+     "MAE": 47.03,
+     "MAPE_pct": 1.63
+    },
+    "XGBoost | local+FX+weather": {
+     "MAE": 47.51,
+     "MAPE_pct": 1.66
+    }
+   },
+   "n_test": 422
+  },
+  "H-1": {
+   "n_weeks": 535,
+   "first": "2016-01-05",
+   "last": "2026-11-25",
+   "walk_forward": {
+    "Persistence": {
+     "MAE": 44.58,
+     "MAPE_pct": 1.76
+    },
+    "Ridge | local": {
+     "MAE": 46.09,
+     "MAPE_pct": 1.82
+    },
+    "ExtraTrees | local": {
+     "MAE": 46.48,
+     "MAPE_pct": 1.84
+    },
+    "XGBoost | local": {
+     "MAE": 51.6,
+     "MAPE_pct": 2.04
+    },
+    "Ridge | local+FX+weather": {
+     "MAE": 46.97,
+     "MAPE_pct": 1.84
+    },
+    "ExtraTrees | local+FX+weather": {
+     "MAE": 46.34,
+     "MAPE_pct": 1.84
+    },
+    "XGBoost | local+FX+weather": {
+     "MAE": 47.94,
+     "MAPE_pct": 1.9
+    }
+   },
+   "n_test": 422
+  },
+  "Alba": {
+   "n_weeks": 535,
+   "first": "2016-01-05",
+   "last": "2026-11-25",
+   "walk_forward": {
+    "Persistence": {
+     "MAE": 66.22,
+     "MAPE_pct": 1.57
+    },
+    "Ridge | local": {
+     "MAE": 66.92,
+     "MAPE_pct": 1.6
+    },
+    "ExtraTrees | local": {
+     "MAE": 71.38,
+     "MAPE_pct": 1.7
+    },
+    "XGBoost | local": {
+     "MAE": 77.72,
+     "MAPE_pct": 1.86
+    },
+    "Ridge | local+FX+weather": {
+     "MAE": 69.53,
+     "MAPE_pct": 1.65
+    },
+    "ExtraTrees | local+FX+weather": {
+     "MAE": 71.63,
+     "MAPE_pct": 1.7
+    },
+    "XGBoost | local+FX+weather": {
+     "MAE": 78.61,
+     "MAPE_pct": 1.88
+    }
+   },
+   "n_test": 422
+  },
+  "Gorosu": {
+   "n_weeks": 535,
+   "first": "2016-01-05",
+   "last": "2026-11-25",
+   "walk_forward": {
+    "Persistence": {
+     "MAE": 71.29,
+     "MAPE_pct": 4.49
+    },
+    "Ridge | local": {
+     "MAE": 65.78,
+     "MAPE_pct": 4.13
+    },
+    "ExtraTrees | local": {
+     "MAE": 68.07,
+     "MAPE_pct": 4.25
+    },
+    "XGBoost | local": {
+     "MAE": 71.4,
+     "MAPE_pct": 4.47
+    },
+    "Ridge | local+FX+weather": {
+     "MAE": 72.38,
+     "MAPE_pct": 4.52
+    },
+    "ExtraTrees | local+FX+weather": {
+     "MAE": 67.95,
+     "MAPE_pct": 4.26
+    },
+    "XGBoost | local+FX+weather": {
+     "MAE": 72.01,
+     "MAPE_pct": 4.5
+    }
+   },
+   "n_test": 422
+  }
+ },
+ "districts": 10
+}

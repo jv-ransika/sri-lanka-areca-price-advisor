@@ -1,0 +1,19 @@
+{
+ "raw_rows": 1431,
+ "rows_total_c00": 1431,
+ "india_monthly_months": 140,
+ "india_monthly_first": "2015-01-01",
+ "india_monthly_last": "2026-08-01",
+ "months_missing_in_range": [],
+ "top_partners_by_total_kg": {
+  "144": 179579264.0,
+  "360": 97341733.0,
+  "104": 64593264.0,
+  "50": 54756241.0,
+  "784": 6287397.0,
+  "524": 3313845.0,
+  "64": 3095540.0,
+  "458": 923446.0
+ },
+ "annual_rows": 830
+}
