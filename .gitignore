@@ -1,0 +1,13 @@
+# large or re-downloadable data (published dataset: https://huggingface.co/datasets/jv-ransika/sri-lanka-areca-prices)
+data/raw/
+data/cleaned/
+hf_dataset/data/
+# logs and caches
+reports/_*.log
+*.log
+__pycache__/
+.ipynb_checkpoints/
+catboost_info/
+.streamlit/secrets.toml
+.env
+.venv/

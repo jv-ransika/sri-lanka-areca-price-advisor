@@ -1,0 +1,10 @@
+# Full data collection, experiments and training pipeline
+-r requirements.txt
+xgboost>=2.0
+hmmlearn>=0.3
+statsmodels>=0.14
+scipy>=1.12
+pyarrow>=15
+matplotlib>=3.8
+huggingface_hub>=1.0
+# system tools used for the tea sub-study: curl, pdftotext
