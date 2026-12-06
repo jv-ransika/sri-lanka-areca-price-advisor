@@ -1,0 +1,155 @@
+{
+ "sl_areca_district_weekly": {
+  "rows": 7413,
+  "columns": 8,
+  "first": "2016-01-05",
+  "last": "2026-11-25",
+  "missing_share": {
+   "dried_avg_lkr_per_kg": 0.001,
+   "dried_max_lkr_per_kg": 0.001,
+   "fresh_avg_lkr_per_100_nuts": 0.277,
+   "fresh_max_lkr_per_100_nuts": 0.277
+  }
+ },
+ "sl_areca_national_weekly": {
+  "rows": 539,
+  "columns": 9,
+  "first": "2016-01-05",
+  "last": "2026-11-25",
+  "missing_share": {}
+ },
+ "india_areca_mandi_weekly": {
+  "rows": 3765,
+  "columns": 9,
+  "first": "2015-01-05",
+  "last": "2026-04-20",
+  "missing_share": {}
+ },
+ "fx_weekly": {
+  "rows": 623,
+  "columns": 4,
+  "first": "2014-12-29",
+  "last": "2026-11-30",
+  "missing_share": {}
+ },
+ "trade_india_areca_imports_monthly": {
+  "rows": 140,
+  "columns": 9,
+  "first": "2015-01",
+  "last": "2026-08",
+  "missing_share": {
+   "from_sri_lanka_kg": 0.014,
+   "from_sri_lanka_usd": 0.014,
+   "from_other_suppliers_kg": 0.157,
+   "sri_lanka_unit_value_usd_per_kg": 0.014,
+   "sri_lanka_share_of_india_imports_kg": 0.014
+  }
+ },
+ "trade_srilanka_areca_exports_annual": {
+  "rows": 48,
+  "columns": 6,
+  "first": "2014",
+  "last": "2025",
+  "missing_share": {}
+ },
+ "policy_events_india_areca": {
+  "rows": 4,
+  "columns": 9,
+  "first": "2023-02-15",
+  "last": "2025-10-15",
+  "missing_share": {}
+ },
+ "weather_weekly_trailing_windows": {
+  "rows": 608,
+  "columns": 121,
+  "first": "2015-04-06",
+  "last": "2026-11-23",
+  "missing_share": {}
+ },
+ "areca_model_features_weekly": {
+  "rows": 539,
+  "columns": 268,
+  "first": "2016-01-05",
+  "last": "2026-11-25",
+  "missing_share": {
+   "dried_lag1": 0.002,
+   "dried_lag2": 0.004,
+   "dried_lag3": 0.006,
+   "dried_lag4": 0.007,
+   "dried_lag8": 0.015,
+   "dried_chg1": 0.004,
+   "dried_chg4": 0.009,
+   "dried_roll4_mean": 0.007,
+   "dried_roll8_std": 0.017,
+   "dried_roll12_mean": 0.022,
+   "dried_dev_from_roll12": 0.022,
+   "district_spread_lag1": 0.002,
+   "fresh_lag1": 0.002,
+   "fresh_lag4_mean": 0.004,
+   "fresh_per_dried_lag1": 0.002,
+   "weeks_since_last_report": 0.002,
+   "in_all_modal_median": 0.056,
+   "in_all_dispersion_iqr_over_median": 0.056,
+   "in_all_n_obs": 0.056,
+   "in_all_chg1": 0.058,
+   "in_all_chg4": 0.059,
+   "in_karnataka_modal_median": 0.058,
+   "in_karnataka_dispersion_iqr_over_median": 0.058,
+   "in_karnataka_n_obs": 0.058,
+   "in_karnataka_chg1": 0.059,
+   "in_karnataka_chg4": 0.061,
+   "in_kerala_modal_median": 0.056,
+   "in_kerala_dispersion_iqr_over_median": 0.056,
+   "in_kerala_n_obs": 0.056,
+   "in_kerala_chg1": 0.058,
+   "in_kerala_chg4": 0.059,
+   "in_assam_modal_median": 0.616,
+   "in_assam_dispersion_iqr_over_median": 0.616,
+   "in_assam_n_obs": 0.616,
+   "in_assam_chg1": 0.616,
+   "in_assam_chg4": 0.616,
+   "in_karnataka_chali_modal_median": 0.069,
+   "in_karnataka_chali_dispersion_iqr_over_median": 0.069,
+   "in_karnataka_chali_n_obs": 0.069,
+   "in_karnataka_chali_chg1": 0.08,
+   "in_karnataka_chali_chg4": 0.083,
+   "in_karnataka_rashi_modal_median": 0.058,
+   "in_karnataka_rashi_dispersion_iqr_over_median": 0.058,
+   "in_karnataka_rashi_n_obs": 0.058,
+   "in_karnataka_rashi_chg1": 0.059,
+   "in_karnataka_rashi_chg4": 0.061,
+   "india_karnataka_lkr_kg_prevwk": 0.058,
+   "india_sl_ratio_prevwk": 0.059
+  }
+ },
+ "sl_cinnamon_district_weekly": {
+  "rows": 27491,
+  "columns": 6,
+  "first": "2016-01-05",
+  "last": "2026-11-25",
+  "missing_share": {
+   "avg_lkr_per_kg": 0.0,
+   "max_lkr_per_kg": 0.0
+  }
+ },
+ "_district_counts": {
+  "Badulla": 533,
+  "Colombo": 481,
+  "Galle": 535,
+  "Gampaha": 523,
+  "Hambantota": 539,
+  "Kalutara": 535,
+  "Kandy": 538,
+  "Kegalle": 538,
+  "Kurunegala": 529,
+  "Matale": 535,
+  "Matara": 538,
+  "Monaragala": 532,
+  "Nuwara Eliya": 524,
+  "Ratnapura": 528
+ },
+ "_report_dates": 539,
+ "_districts": 14,
+ "_valid_dried": 7408,
+ "_valid_fresh": 5363
+}
