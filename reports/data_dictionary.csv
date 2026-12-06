@@ -1,0 +1,540 @@
+dataset,column,description,unit,value_type,calculation
+areca_weekly_features.csv,date,Report 'Date of collection' (Tuesday typically),date,observed,page date; filename date if page year != folder year (10 files)
+areca_weekly_features.csv,week,Monday of the report's ISO week,date,engineered,date.to_period('W-SUN').start_time
+areca_weekly_features.csv,target_dried,TARGET: national dried areca (Karunka) average farm-gate price,LKR/kg,observed (derived by agency),mean over districts of the 'Average Price' column; equals the report's own 'National' row (checked)
+areca_weekly_features.csv,n_dried_districts,districts with a valid dried price that week,count,engineered,"count of non-null dried_average (valid 50-1500 LKR/kg, average<=highest)"
+areca_weekly_features.csv,dried_lag1,SL dried national price 1 report(s) earlier,LKR/kg,engineered,target.shift(1)
+areca_weekly_features.csv,dried_lag2,SL dried national price 2 report(s) earlier,LKR/kg,engineered,target.shift(2)
+areca_weekly_features.csv,dried_lag3,SL dried national price 3 report(s) earlier,LKR/kg,engineered,target.shift(3)
+areca_weekly_features.csv,dried_lag4,SL dried national price 4 report(s) earlier,LKR/kg,engineered,target.shift(4)
+areca_weekly_features.csv,dried_lag8,SL dried national price 8 report(s) earlier,LKR/kg,engineered,target.shift(8)
+areca_weekly_features.csv,dried_chg1,log change between last two reports,log,engineered,log(P[t-1]/P[t-2])
+areca_weekly_features.csv,dried_chg4,log change over 4 reports (ending t-1),log,engineered,log(P[t-1]/P[t-5])
+areca_weekly_features.csv,dried_roll4_mean,mean of previous 4 reports,LKR/kg,engineered,P.shift(1).rolling(4).mean()
+areca_weekly_features.csv,dried_roll8_std,volatility of last 8 weekly log returns (ending t-1),log,engineered,log(P).diff().shift(1).rolling(8).std()
+areca_weekly_features.csv,dried_roll12_mean,mean of previous 12 reports,LKR/kg,engineered,P.shift(1).rolling(12).mean()
+areca_weekly_features.csv,dried_dev_from_roll12,deviation of last price from 12-report mean,log,engineered,log(P[t-1]/roll12_mean)
+areca_weekly_features.csv,district_spread_lag1,"cross-district coefficient of variation, previous report",ratio,engineered,(sd/mean of district dried prices).shift(1)
+areca_weekly_features.csv,fresh_lag1,previous report: mean district fresh price,LKR per 100 nuts,engineered,"mean of fresh_average over districts, shift(1)"
+areca_weekly_features.csv,fresh_lag4_mean,mean of previous 4 fresh prices,LKR per 100 nuts,engineered,"fresh.shift(1).rolling(4,min_periods=2).mean()"
+areca_weekly_features.csv,fresh_per_dried_lag1,"fresh price per 100 nuts divided by dried price per kg, previous report",ratio (mixed units),engineered,(fresh_mean/dried_mean).shift(1)
+areca_weekly_features.csv,weeks_since_last_report,weeks between this and previous report week,weeks,engineered,(week - previous week)/7
+areca_weekly_features.csv,woy_sin,week-of-year seasonality,-1..1,engineered,sin(2*pi*ISO week/52)
+areca_weekly_features.csv,woy_cos,week-of-year seasonality,-1..1,engineered,cos(2*pi*ISO week/52)
+areca_weekly_features.csv,month,calendar month,1-12,engineered,week.month
+areca_weekly_features.csv,in_all_modal_median,"India AGMARKNET areca, region/variety group 'all': modal_median of week W-7",INR/kg (modal_median) / ratio / log,engineered,"weekly aggregate over market-day rows with modal price 1000-100000 INR/quintal, /100; chg = log ratio vs 1/4 weeks earlier"
+areca_weekly_features.csv,in_all_dispersion_iqr_over_median,"India AGMARKNET areca, region/variety group 'all': dispersion_iqr_over_median of week W-7",INR/kg (modal_median) / ratio / log,engineered,"weekly aggregate over market-day rows with modal price 1000-100000 INR/quintal, /100; chg = log ratio vs 1/4 weeks earlier"
+areca_weekly_features.csv,in_all_n_obs,"India AGMARKNET areca, region/variety group 'all': n_obs of week W-7",INR/kg (modal_median) / ratio / log,engineered,"weekly aggregate over market-day rows with modal price 1000-100000 INR/quintal, /100; chg = log ratio vs 1/4 weeks earlier"
+areca_weekly_features.csv,in_all_chg1,"India AGMARKNET areca, region/variety group 'all': chg1 of week W-7",INR/kg (modal_median) / ratio / log,engineered,"weekly aggregate over market-day rows with modal price 1000-100000 INR/quintal, /100; chg = log ratio vs 1/4 weeks earlier"
+areca_weekly_features.csv,in_all_chg4,"India AGMARKNET areca, region/variety group 'all': chg4 of week W-7",INR/kg (modal_median) / ratio / log,engineered,"weekly aggregate over market-day rows with modal price 1000-100000 INR/quintal, /100; chg = log ratio vs 1/4 weeks earlier"
+areca_weekly_features.csv,in_all_ffill_age_w,"India AGMARKNET areca, region/variety group 'all': ffill_age_w of week W-7",INR/kg (modal_median) / ratio / log,engineered,"weekly aggregate over market-day rows with modal price 1000-100000 INR/quintal, /100; chg = log ratio vs 1/4 weeks earlier"
+areca_weekly_features.csv,in_karnataka_modal_median,"India AGMARKNET areca, region/variety group 'karnataka': modal_median of week W-7",INR/kg (modal_median) / ratio / log,engineered,"weekly aggregate over market-day rows with modal price 1000-100000 INR/quintal, /100; chg = log ratio vs 1/4 weeks earlier"
+areca_weekly_features.csv,in_karnataka_dispersion_iqr_over_median,"India AGMARKNET areca, region/variety group 'karnataka': dispersion_iqr_over_median of week W-7",INR/kg (modal_median) / ratio / log,engineered,"weekly aggregate over market-day rows with modal price 1000-100000 INR/quintal, /100; chg = log ratio vs 1/4 weeks earlier"
+areca_weekly_features.csv,in_karnataka_n_obs,"India AGMARKNET areca, region/variety group 'karnataka': n_obs of week W-7",INR/kg (modal_median) / ratio / log,engineered,"weekly aggregate over market-day rows with modal price 1000-100000 INR/quintal, /100; chg = log ratio vs 1/4 weeks earlier"
+areca_weekly_features.csv,in_karnataka_chg1,"India AGMARKNET areca, region/variety group 'karnataka': chg1 of week W-7",INR/kg (modal_median) / ratio / log,engineered,"weekly aggregate over market-day rows with modal price 1000-100000 INR/quintal, /100; chg = log ratio vs 1/4 weeks earlier"
+areca_weekly_features.csv,in_karnataka_chg4,"India AGMARKNET areca, region/variety group 'karnataka': chg4 of week W-7",INR/kg (modal_median) / ratio / log,engineered,"weekly aggregate over market-day rows with modal price 1000-100000 INR/quintal, /100; chg = log ratio vs 1/4 weeks earlier"
+areca_weekly_features.csv,in_karnataka_ffill_age_w,"India AGMARKNET areca, region/variety group 'karnataka': ffill_age_w of week W-7",INR/kg (modal_median) / ratio / log,engineered,"weekly aggregate over market-day rows with modal price 1000-100000 INR/quintal, /100; chg = log ratio vs 1/4 weeks earlier"
+areca_weekly_features.csv,in_kerala_modal_median,"India AGMARKNET areca, region/variety group 'kerala': modal_median of week W-7",INR/kg (modal_median) / ratio / log,engineered,"weekly aggregate over market-day rows with modal price 1000-100000 INR/quintal, /100; chg = log ratio vs 1/4 weeks earlier"
+areca_weekly_features.csv,in_kerala_dispersion_iqr_over_median,"India AGMARKNET areca, region/variety group 'kerala': dispersion_iqr_over_median of week W-7",INR/kg (modal_median) / ratio / log,engineered,"weekly aggregate over market-day rows with modal price 1000-100000 INR/quintal, /100; chg = log ratio vs 1/4 weeks earlier"
+areca_weekly_features.csv,in_kerala_n_obs,"India AGMARKNET areca, region/variety group 'kerala': n_obs of week W-7",INR/kg (modal_median) / ratio / log,engineered,"weekly aggregate over market-day rows with modal price 1000-100000 INR/quintal, /100; chg = log ratio vs 1/4 weeks earlier"
+areca_weekly_features.csv,in_kerala_chg1,"India AGMARKNET areca, region/variety group 'kerala': chg1 of week W-7",INR/kg (modal_median) / ratio / log,engineered,"weekly aggregate over market-day rows with modal price 1000-100000 INR/quintal, /100; chg = log ratio vs 1/4 weeks earlier"
+areca_weekly_features.csv,in_kerala_chg4,"India AGMARKNET areca, region/variety group 'kerala': chg4 of week W-7",INR/kg (modal_median) / ratio / log,engineered,"weekly aggregate over market-day rows with modal price 1000-100000 INR/quintal, /100; chg = log ratio vs 1/4 weeks earlier"
+areca_weekly_features.csv,in_kerala_ffill_age_w,"India AGMARKNET areca, region/variety group 'kerala': ffill_age_w of week W-7",INR/kg (modal_median) / ratio / log,engineered,"weekly aggregate over market-day rows with modal price 1000-100000 INR/quintal, /100; chg = log ratio vs 1/4 weeks earlier"
+areca_weekly_features.csv,in_assam_modal_median,"India AGMARKNET areca, region/variety group 'assam': modal_median of week W-7",INR/kg (modal_median) / ratio / log,engineered,"weekly aggregate over market-day rows with modal price 1000-100000 INR/quintal, /100; chg = log ratio vs 1/4 weeks earlier"
+areca_weekly_features.csv,in_assam_dispersion_iqr_over_median,"India AGMARKNET areca, region/variety group 'assam': dispersion_iqr_over_median of week W-7",INR/kg (modal_median) / ratio / log,engineered,"weekly aggregate over market-day rows with modal price 1000-100000 INR/quintal, /100; chg = log ratio vs 1/4 weeks earlier"
+areca_weekly_features.csv,in_assam_n_obs,"India AGMARKNET areca, region/variety group 'assam': n_obs of week W-7",INR/kg (modal_median) / ratio / log,engineered,"weekly aggregate over market-day rows with modal price 1000-100000 INR/quintal, /100; chg = log ratio vs 1/4 weeks earlier"
+areca_weekly_features.csv,in_assam_chg1,"India AGMARKNET areca, region/variety group 'assam': chg1 of week W-7",INR/kg (modal_median) / ratio / log,engineered,"weekly aggregate over market-day rows with modal price 1000-100000 INR/quintal, /100; chg = log ratio vs 1/4 weeks earlier"
+areca_weekly_features.csv,in_assam_chg4,"India AGMARKNET areca, region/variety group 'assam': chg4 of week W-7",INR/kg (modal_median) / ratio / log,engineered,"weekly aggregate over market-day rows with modal price 1000-100000 INR/quintal, /100; chg = log ratio vs 1/4 weeks earlier"
+areca_weekly_features.csv,in_assam_ffill_age_w,"India AGMARKNET areca, region/variety group 'assam': ffill_age_w of week W-7",INR/kg (modal_median) / ratio / log,engineered,"weekly aggregate over market-day rows with modal price 1000-100000 INR/quintal, /100; chg = log ratio vs 1/4 weeks earlier"
+areca_weekly_features.csv,in_karnataka_chali_modal_median,"India AGMARKNET areca, region/variety group 'karnataka_chali': modal_median of week W-7",INR/kg (modal_median) / ratio / log,engineered,"weekly aggregate over market-day rows with modal price 1000-100000 INR/quintal, /100; chg = log ratio vs 1/4 weeks earlier"
+areca_weekly_features.csv,in_karnataka_chali_dispersion_iqr_over_median,"India AGMARKNET areca, region/variety group 'karnataka_chali': dispersion_iqr_over_median of week W-7",INR/kg (modal_median) / ratio / log,engineered,"weekly aggregate over market-day rows with modal price 1000-100000 INR/quintal, /100; chg = log ratio vs 1/4 weeks earlier"
+areca_weekly_features.csv,in_karnataka_chali_n_obs,"India AGMARKNET areca, region/variety group 'karnataka_chali': n_obs of week W-7",INR/kg (modal_median) / ratio / log,engineered,"weekly aggregate over market-day rows with modal price 1000-100000 INR/quintal, /100; chg = log ratio vs 1/4 weeks earlier"
+areca_weekly_features.csv,in_karnataka_chali_chg1,"India AGMARKNET areca, region/variety group 'karnataka_chali': chg1 of week W-7",INR/kg (modal_median) / ratio / log,engineered,"weekly aggregate over market-day rows with modal price 1000-100000 INR/quintal, /100; chg = log ratio vs 1/4 weeks earlier"
+areca_weekly_features.csv,in_karnataka_chali_chg4,"India AGMARKNET areca, region/variety group 'karnataka_chali': chg4 of week W-7",INR/kg (modal_median) / ratio / log,engineered,"weekly aggregate over market-day rows with modal price 1000-100000 INR/quintal, /100; chg = log ratio vs 1/4 weeks earlier"
+areca_weekly_features.csv,in_karnataka_chali_ffill_age_w,"India AGMARKNET areca, region/variety group 'karnataka_chali': ffill_age_w of week W-7",INR/kg (modal_median) / ratio / log,engineered,"weekly aggregate over market-day rows with modal price 1000-100000 INR/quintal, /100; chg = log ratio vs 1/4 weeks earlier"
+areca_weekly_features.csv,in_karnataka_rashi_modal_median,"India AGMARKNET areca, region/variety group 'karnataka_rashi': modal_median of week W-7",INR/kg (modal_median) / ratio / log,engineered,"weekly aggregate over market-day rows with modal price 1000-100000 INR/quintal, /100; chg = log ratio vs 1/4 weeks earlier"
+areca_weekly_features.csv,in_karnataka_rashi_dispersion_iqr_over_median,"India AGMARKNET areca, region/variety group 'karnataka_rashi': dispersion_iqr_over_median of week W-7",INR/kg (modal_median) / ratio / log,engineered,"weekly aggregate over market-day rows with modal price 1000-100000 INR/quintal, /100; chg = log ratio vs 1/4 weeks earlier"
+areca_weekly_features.csv,in_karnataka_rashi_n_obs,"India AGMARKNET areca, region/variety group 'karnataka_rashi': n_obs of week W-7",INR/kg (modal_median) / ratio / log,engineered,"weekly aggregate over market-day rows with modal price 1000-100000 INR/quintal, /100; chg = log ratio vs 1/4 weeks earlier"
+areca_weekly_features.csv,in_karnataka_rashi_chg1,"India AGMARKNET areca, region/variety group 'karnataka_rashi': chg1 of week W-7",INR/kg (modal_median) / ratio / log,engineered,"weekly aggregate over market-day rows with modal price 1000-100000 INR/quintal, /100; chg = log ratio vs 1/4 weeks earlier"
+areca_weekly_features.csv,in_karnataka_rashi_chg4,"India AGMARKNET areca, region/variety group 'karnataka_rashi': chg4 of week W-7",INR/kg (modal_median) / ratio / log,engineered,"weekly aggregate over market-day rows with modal price 1000-100000 INR/quintal, /100; chg = log ratio vs 1/4 weeks earlier"
+areca_weekly_features.csv,in_karnataka_rashi_ffill_age_w,"India AGMARKNET areca, region/variety group 'karnataka_rashi': ffill_age_w of week W-7",INR/kg (modal_median) / ratio / log,engineered,"weekly aggregate over market-day rows with modal price 1000-100000 INR/quintal, /100; chg = log ratio vs 1/4 weeks earlier"
+areca_weekly_features.csv,fx_inr_lkr_prevwk,"LKR per 1 INR, mean of previous complete week",LKR/INR,engineered,"weekly mean of (USD/LKR CBSL / USD/INR ECB), week = W-7"
+areca_weekly_features.csv,fx_usd_lkr_prevwk,"USD/LKR TT selling, previous complete week",LKR/USD,observed (weekly mean),"weekly mean of daily rate, ffilled over non-publication days"
+areca_weekly_features.csv,fx_inr_lkr_chg4,log change of INR/LKR over 4 weeks ending previous week,log,engineered,log(fx[W-7]/fx[W-35])
+areca_weekly_features.csv,india_karnataka_lkr_kg_prevwk,Karnataka mandi modal price converted to LKR/kg (previous complete week),LKR/kg,engineered,median modal INR/quintal /100 * INR/LKR
+areca_weekly_features.csv,india_sl_ratio_prevwk,converted Karnataka price / last SL dried price,ratio,engineered,india_karnataka_lkr_kg_prevwk / dried_lag1 (grades NOT equivalent)
+areca_weekly_features.csv,lk_areca_rain_sum_7d,"rain_sum over trailing 7 days ending Sunday before report week, spatial mean of lk_areca points",mm / degC / % / h / m3m3,engineered from observed reanalysis,"rolling window on daily series, min_periods=window"
+areca_weekly_features.csv,lk_areca_temp_mean_7d,"temp_mean over trailing 7 days ending Sunday before report week, spatial mean of lk_areca points",mm / degC / % / h / m3m3,engineered from observed reanalysis,"rolling window on daily series, min_periods=window"
+areca_weekly_features.csv,lk_areca_tmax_mean_7d,"tmax_mean over trailing 7 days ending Sunday before report week, spatial mean of lk_areca points",mm / degC / % / h / m3m3,engineered from observed reanalysis,"rolling window on daily series, min_periods=window"
+areca_weekly_features.csv,lk_areca_tmin_mean_7d,"tmin_mean over trailing 7 days ending Sunday before report week, spatial mean of lk_areca points",mm / degC / % / h / m3m3,engineered from observed reanalysis,"rolling window on daily series, min_periods=window"
+areca_weekly_features.csv,lk_areca_rh_mean_7d,"rh_mean over trailing 7 days ending Sunday before report week, spatial mean of lk_areca points",mm / degC / % / h / m3m3,engineered from observed reanalysis,"rolling window on daily series, min_periods=window"
+areca_weekly_features.csv,lk_areca_sun_sum_7d,"sun_sum over trailing 7 days ending Sunday before report week, spatial mean of lk_areca points",mm / degC / % / h / m3m3,engineered from observed reanalysis,"rolling window on daily series, min_periods=window"
+areca_weekly_features.csv,lk_areca_soil_mean_7d,"soil_mean over trailing 7 days ending Sunday before report week, spatial mean of lk_areca points",mm / degC / % / h / m3m3,engineered from observed reanalysis,"rolling window on daily series, min_periods=window"
+areca_weekly_features.csv,lk_areca_et0_sum_7d,"et0_sum over trailing 7 days ending Sunday before report week, spatial mean of lk_areca points",mm / degC / % / h / m3m3,engineered from observed reanalysis,"rolling window on daily series, min_periods=window"
+areca_weekly_features.csv,lk_areca_rain_sum_14d,"rain_sum over trailing 14 days ending Sunday before report week, spatial mean of lk_areca points",mm / degC / % / h / m3m3,engineered from observed reanalysis,"rolling window on daily series, min_periods=window"
+areca_weekly_features.csv,lk_areca_temp_mean_14d,"temp_mean over trailing 14 days ending Sunday before report week, spatial mean of lk_areca points",mm / degC / % / h / m3m3,engineered from observed reanalysis,"rolling window on daily series, min_periods=window"
+areca_weekly_features.csv,lk_areca_tmax_mean_14d,"tmax_mean over trailing 14 days ending Sunday before report week, spatial mean of lk_areca points",mm / degC / % / h / m3m3,engineered from observed reanalysis,"rolling window on daily series, min_periods=window"
+areca_weekly_features.csv,lk_areca_tmin_mean_14d,"tmin_mean over trailing 14 days ending Sunday before report week, spatial mean of lk_areca points",mm / degC / % / h / m3m3,engineered from observed reanalysis,"rolling window on daily series, min_periods=window"
+areca_weekly_features.csv,lk_areca_rh_mean_14d,"rh_mean over trailing 14 days ending Sunday before report week, spatial mean of lk_areca points",mm / degC / % / h / m3m3,engineered from observed reanalysis,"rolling window on daily series, min_periods=window"
+areca_weekly_features.csv,lk_areca_sun_sum_14d,"sun_sum over trailing 14 days ending Sunday before report week, spatial mean of lk_areca points",mm / degC / % / h / m3m3,engineered from observed reanalysis,"rolling window on daily series, min_periods=window"
+areca_weekly_features.csv,lk_areca_soil_mean_14d,"soil_mean over trailing 14 days ending Sunday before report week, spatial mean of lk_areca points",mm / degC / % / h / m3m3,engineered from observed reanalysis,"rolling window on daily series, min_periods=window"
+areca_weekly_features.csv,lk_areca_et0_sum_14d,"et0_sum over trailing 14 days ending Sunday before report week, spatial mean of lk_areca points",mm / degC / % / h / m3m3,engineered from observed reanalysis,"rolling window on daily series, min_periods=window"
+areca_weekly_features.csv,lk_areca_rain_sum_30d,"rain_sum over trailing 30 days ending Sunday before report week, spatial mean of lk_areca points",mm / degC / % / h / m3m3,engineered from observed reanalysis,"rolling window on daily series, min_periods=window"
+areca_weekly_features.csv,lk_areca_temp_mean_30d,"temp_mean over trailing 30 days ending Sunday before report week, spatial mean of lk_areca points",mm / degC / % / h / m3m3,engineered from observed reanalysis,"rolling window on daily series, min_periods=window"
+areca_weekly_features.csv,lk_areca_tmax_mean_30d,"tmax_mean over trailing 30 days ending Sunday before report week, spatial mean of lk_areca points",mm / degC / % / h / m3m3,engineered from observed reanalysis,"rolling window on daily series, min_periods=window"
+areca_weekly_features.csv,lk_areca_tmin_mean_30d,"tmin_mean over trailing 30 days ending Sunday before report week, spatial mean of lk_areca points",mm / degC / % / h / m3m3,engineered from observed reanalysis,"rolling window on daily series, min_periods=window"
+areca_weekly_features.csv,lk_areca_rh_mean_30d,"rh_mean over trailing 30 days ending Sunday before report week, spatial mean of lk_areca points",mm / degC / % / h / m3m3,engineered from observed reanalysis,"rolling window on daily series, min_periods=window"
+areca_weekly_features.csv,lk_areca_sun_sum_30d,"sun_sum over trailing 30 days ending Sunday before report week, spatial mean of lk_areca points",mm / degC / % / h / m3m3,engineered from observed reanalysis,"rolling window on daily series, min_periods=window"
+areca_weekly_features.csv,lk_areca_soil_mean_30d,"soil_mean over trailing 30 days ending Sunday before report week, spatial mean of lk_areca points",mm / degC / % / h / m3m3,engineered from observed reanalysis,"rolling window on daily series, min_periods=window"
+areca_weekly_features.csv,lk_areca_et0_sum_30d,"et0_sum over trailing 30 days ending Sunday before report week, spatial mean of lk_areca points",mm / degC / % / h / m3m3,engineered from observed reanalysis,"rolling window on daily series, min_periods=window"
+areca_weekly_features.csv,lk_areca_rain_sum_60d,"rain_sum over trailing 60 days ending Sunday before report week, spatial mean of lk_areca points",mm / degC / % / h / m3m3,engineered from observed reanalysis,"rolling window on daily series, min_periods=window"
+areca_weekly_features.csv,lk_areca_temp_mean_60d,"temp_mean over trailing 60 days ending Sunday before report week, spatial mean of lk_areca points",mm / degC / % / h / m3m3,engineered from observed reanalysis,"rolling window on daily series, min_periods=window"
+areca_weekly_features.csv,lk_areca_tmax_mean_60d,"tmax_mean over trailing 60 days ending Sunday before report week, spatial mean of lk_areca points",mm / degC / % / h / m3m3,engineered from observed reanalysis,"rolling window on daily series, min_periods=window"
+areca_weekly_features.csv,lk_areca_tmin_mean_60d,"tmin_mean over trailing 60 days ending Sunday before report week, spatial mean of lk_areca points",mm / degC / % / h / m3m3,engineered from observed reanalysis,"rolling window on daily series, min_periods=window"
+areca_weekly_features.csv,lk_areca_rh_mean_60d,"rh_mean over trailing 60 days ending Sunday before report week, spatial mean of lk_areca points",mm / degC / % / h / m3m3,engineered from observed reanalysis,"rolling window on daily series, min_periods=window"
+areca_weekly_features.csv,lk_areca_sun_sum_60d,"sun_sum over trailing 60 days ending Sunday before report week, spatial mean of lk_areca points",mm / degC / % / h / m3m3,engineered from observed reanalysis,"rolling window on daily series, min_periods=window"
+areca_weekly_features.csv,lk_areca_soil_mean_60d,"soil_mean over trailing 60 days ending Sunday before report week, spatial mean of lk_areca points",mm / degC / % / h / m3m3,engineered from observed reanalysis,"rolling window on daily series, min_periods=window"
+areca_weekly_features.csv,lk_areca_et0_sum_60d,"et0_sum over trailing 60 days ending Sunday before report week, spatial mean of lk_areca points",mm / degC / % / h / m3m3,engineered from observed reanalysis,"rolling window on daily series, min_periods=window"
+areca_weekly_features.csv,lk_areca_rain_sum_90d,"rain_sum over trailing 90 days ending Sunday before report week, spatial mean of lk_areca points",mm / degC / % / h / m3m3,engineered from observed reanalysis,"rolling window on daily series, min_periods=window"
+areca_weekly_features.csv,lk_areca_temp_mean_90d,"temp_mean over trailing 90 days ending Sunday before report week, spatial mean of lk_areca points",mm / degC / % / h / m3m3,engineered from observed reanalysis,"rolling window on daily series, min_periods=window"
+areca_weekly_features.csv,lk_areca_tmax_mean_90d,"tmax_mean over trailing 90 days ending Sunday before report week, spatial mean of lk_areca points",mm / degC / % / h / m3m3,engineered from observed reanalysis,"rolling window on daily series, min_periods=window"
+areca_weekly_features.csv,lk_areca_tmin_mean_90d,"tmin_mean over trailing 90 days ending Sunday before report week, spatial mean of lk_areca points",mm / degC / % / h / m3m3,engineered from observed reanalysis,"rolling window on daily series, min_periods=window"
+areca_weekly_features.csv,lk_areca_rh_mean_90d,"rh_mean over trailing 90 days ending Sunday before report week, spatial mean of lk_areca points",mm / degC / % / h / m3m3,engineered from observed reanalysis,"rolling window on daily series, min_periods=window"
+areca_weekly_features.csv,lk_areca_sun_sum_90d,"sun_sum over trailing 90 days ending Sunday before report week, spatial mean of lk_areca points",mm / degC / % / h / m3m3,engineered from observed reanalysis,"rolling window on daily series, min_periods=window"
+areca_weekly_features.csv,lk_areca_soil_mean_90d,"soil_mean over trailing 90 days ending Sunday before report week, spatial mean of lk_areca points",mm / degC / % / h / m3m3,engineered from observed reanalysis,"rolling window on daily series, min_periods=window"
+areca_weekly_features.csv,lk_areca_et0_sum_90d,"et0_sum over trailing 90 days ending Sunday before report week, spatial mean of lk_areca points",mm / degC / % / h / m3m3,engineered from observed reanalysis,"rolling window on daily series, min_periods=window"
+areca_weekly_features.csv,lk_cinnamon_rain_sum_7d,"rain_sum over trailing 7 days ending Sunday before report week, spatial mean of lk_cinnamon points",mm / degC / % / h / m3m3,engineered from observed reanalysis,"rolling window on daily series, min_periods=window"
+areca_weekly_features.csv,lk_cinnamon_temp_mean_7d,"temp_mean over trailing 7 days ending Sunday before report week, spatial mean of lk_cinnamon points",mm / degC / % / h / m3m3,engineered from observed reanalysis,"rolling window on daily series, min_periods=window"
+areca_weekly_features.csv,lk_cinnamon_tmax_mean_7d,"tmax_mean over trailing 7 days ending Sunday before report week, spatial mean of lk_cinnamon points",mm / degC / % / h / m3m3,engineered from observed reanalysis,"rolling window on daily series, min_periods=window"
+areca_weekly_features.csv,lk_cinnamon_tmin_mean_7d,"tmin_mean over trailing 7 days ending Sunday before report week, spatial mean of lk_cinnamon points",mm / degC / % / h / m3m3,engineered from observed reanalysis,"rolling window on daily series, min_periods=window"
+areca_weekly_features.csv,lk_cinnamon_rh_mean_7d,"rh_mean over trailing 7 days ending Sunday before report week, spatial mean of lk_cinnamon points",mm / degC / % / h / m3m3,engineered from observed reanalysis,"rolling window on daily series, min_periods=window"
+areca_weekly_features.csv,lk_cinnamon_sun_sum_7d,"sun_sum over trailing 7 days ending Sunday before report week, spatial mean of lk_cinnamon points",mm / degC / % / h / m3m3,engineered from observed reanalysis,"rolling window on daily series, min_periods=window"
+areca_weekly_features.csv,lk_cinnamon_soil_mean_7d,"soil_mean over trailing 7 days ending Sunday before report week, spatial mean of lk_cinnamon points",mm / degC / % / h / m3m3,engineered from observed reanalysis,"rolling window on daily series, min_periods=window"
+areca_weekly_features.csv,lk_cinnamon_et0_sum_7d,"et0_sum over trailing 7 days ending Sunday before report week, spatial mean of lk_cinnamon points",mm / degC / % / h / m3m3,engineered from observed reanalysis,"rolling window on daily series, min_periods=window"
+areca_weekly_features.csv,lk_cinnamon_rain_sum_14d,"rain_sum over trailing 14 days ending Sunday before report week, spatial mean of lk_cinnamon points",mm / degC / % / h / m3m3,engineered from observed reanalysis,"rolling window on daily series, min_periods=window"
+areca_weekly_features.csv,lk_cinnamon_temp_mean_14d,"temp_mean over trailing 14 days ending Sunday before report week, spatial mean of lk_cinnamon points",mm / degC / % / h / m3m3,engineered from observed reanalysis,"rolling window on daily series, min_periods=window"
+areca_weekly_features.csv,lk_cinnamon_tmax_mean_14d,"tmax_mean over trailing 14 days ending Sunday before report week, spatial mean of lk_cinnamon points",mm / degC / % / h / m3m3,engineered from observed reanalysis,"rolling window on daily series, min_periods=window"
+areca_weekly_features.csv,lk_cinnamon_tmin_mean_14d,"tmin_mean over trailing 14 days ending Sunday before report week, spatial mean of lk_cinnamon points",mm / degC / % / h / m3m3,engineered from observed reanalysis,"rolling window on daily series, min_periods=window"
+areca_weekly_features.csv,lk_cinnamon_rh_mean_14d,"rh_mean over trailing 14 days ending Sunday before report week, spatial mean of lk_cinnamon points",mm / degC / % / h / m3m3,engineered from observed reanalysis,"rolling window on daily series, min_periods=window"
+areca_weekly_features.csv,lk_cinnamon_sun_sum_14d,"sun_sum over trailing 14 days ending Sunday before report week, spatial mean of lk_cinnamon points",mm / degC / % / h / m3m3,engineered from observed reanalysis,"rolling window on daily series, min_periods=window"
+areca_weekly_features.csv,lk_cinnamon_soil_mean_14d,"soil_mean over trailing 14 days ending Sunday before report week, spatial mean of lk_cinnamon points",mm / degC / % / h / m3m3,engineered from observed reanalysis,"rolling window on daily series, min_periods=window"
+areca_weekly_features.csv,lk_cinnamon_et0_sum_14d,"et0_sum over trailing 14 days ending Sunday before report week, spatial mean of lk_cinnamon points",mm / degC / % / h / m3m3,engineered from observed reanalysis,"rolling window on daily series, min_periods=window"
+areca_weekly_features.csv,lk_cinnamon_rain_sum_30d,"rain_sum over trailing 30 days ending Sunday before report week, spatial mean of lk_cinnamon points",mm / degC / % / h / m3m3,engineered from observed reanalysis,"rolling window on daily series, min_periods=window"
+areca_weekly_features.csv,lk_cinnamon_temp_mean_30d,"temp_mean over trailing 30 days ending Sunday before report week, spatial mean of lk_cinnamon points",mm / degC / % / h / m3m3,engineered from observed reanalysis,"rolling window on daily series, min_periods=window"
+areca_weekly_features.csv,lk_cinnamon_tmax_mean_30d,"tmax_mean over trailing 30 days ending Sunday before report week, spatial mean of lk_cinnamon points",mm / degC / % / h / m3m3,engineered from observed reanalysis,"rolling window on daily series, min_periods=window"
+areca_weekly_features.csv,lk_cinnamon_tmin_mean_30d,"tmin_mean over trailing 30 days ending Sunday before report week, spatial mean of lk_cinnamon points",mm / degC / % / h / m3m3,engineered from observed reanalysis,"rolling window on daily series, min_periods=window"
+areca_weekly_features.csv,lk_cinnamon_rh_mean_30d,"rh_mean over trailing 30 days ending Sunday before report week, spatial mean of lk_cinnamon points",mm / degC / % / h / m3m3,engineered from observed reanalysis,"rolling window on daily series, min_periods=window"
+areca_weekly_features.csv,lk_cinnamon_sun_sum_30d,"sun_sum over trailing 30 days ending Sunday before report week, spatial mean of lk_cinnamon points",mm / degC / % / h / m3m3,engineered from observed reanalysis,"rolling window on daily series, min_periods=window"
+areca_weekly_features.csv,lk_cinnamon_soil_mean_30d,"soil_mean over trailing 30 days ending Sunday before report week, spatial mean of lk_cinnamon points",mm / degC / % / h / m3m3,engineered from observed reanalysis,"rolling window on daily series, min_periods=window"
+areca_weekly_features.csv,lk_cinnamon_et0_sum_30d,"et0_sum over trailing 30 days ending Sunday before report week, spatial mean of lk_cinnamon points",mm / degC / % / h / m3m3,engineered from observed reanalysis,"rolling window on daily series, min_periods=window"
+areca_weekly_features.csv,lk_cinnamon_rain_sum_60d,"rain_sum over trailing 60 days ending Sunday before report week, spatial mean of lk_cinnamon points",mm / degC / % / h / m3m3,engineered from observed reanalysis,"rolling window on daily series, min_periods=window"
+areca_weekly_features.csv,lk_cinnamon_temp_mean_60d,"temp_mean over trailing 60 days ending Sunday before report week, spatial mean of lk_cinnamon points",mm / degC / % / h / m3m3,engineered from observed reanalysis,"rolling window on daily series, min_periods=window"
+areca_weekly_features.csv,lk_cinnamon_tmax_mean_60d,"tmax_mean over trailing 60 days ending Sunday before report week, spatial mean of lk_cinnamon points",mm / degC / % / h / m3m3,engineered from observed reanalysis,"rolling window on daily series, min_periods=window"
+areca_weekly_features.csv,lk_cinnamon_tmin_mean_60d,"tmin_mean over trailing 60 days ending Sunday before report week, spatial mean of lk_cinnamon points",mm / degC / % / h / m3m3,engineered from observed reanalysis,"rolling window on daily series, min_periods=window"
+areca_weekly_features.csv,lk_cinnamon_rh_mean_60d,"rh_mean over trailing 60 days ending Sunday before report week, spatial mean of lk_cinnamon points",mm / degC / % / h / m3m3,engineered from observed reanalysis,"rolling window on daily series, min_periods=window"
+areca_weekly_features.csv,lk_cinnamon_sun_sum_60d,"sun_sum over trailing 60 days ending Sunday before report week, spatial mean of lk_cinnamon points",mm / degC / % / h / m3m3,engineered from observed reanalysis,"rolling window on daily series, min_periods=window"
+areca_weekly_features.csv,lk_cinnamon_soil_mean_60d,"soil_mean over trailing 60 days ending Sunday before report week, spatial mean of lk_cinnamon points",mm / degC / % / h / m3m3,engineered from observed reanalysis,"rolling window on daily series, min_periods=window"
+areca_weekly_features.csv,lk_cinnamon_et0_sum_60d,"et0_sum over trailing 60 days ending Sunday before report week, spatial mean of lk_cinnamon points",mm / degC / % / h / m3m3,engineered from observed reanalysis,"rolling window on daily series, min_periods=window"
+areca_weekly_features.csv,lk_cinnamon_rain_sum_90d,"rain_sum over trailing 90 days ending Sunday before report week, spatial mean of lk_cinnamon points",mm / degC / % / h / m3m3,engineered from observed reanalysis,"rolling window on daily series, min_periods=window"
+areca_weekly_features.csv,lk_cinnamon_temp_mean_90d,"temp_mean over trailing 90 days ending Sunday before report week, spatial mean of lk_cinnamon points",mm / degC / % / h / m3m3,engineered from observed reanalysis,"rolling window on daily series, min_periods=window"
+areca_weekly_features.csv,lk_cinnamon_tmax_mean_90d,"tmax_mean over trailing 90 days ending Sunday before report week, spatial mean of lk_cinnamon points",mm / degC / % / h / m3m3,engineered from observed reanalysis,"rolling window on daily series, min_periods=window"
+areca_weekly_features.csv,lk_cinnamon_tmin_mean_90d,"tmin_mean over trailing 90 days ending Sunday before report week, spatial mean of lk_cinnamon points",mm / degC / % / h / m3m3,engineered from observed reanalysis,"rolling window on daily series, min_periods=window"
+areca_weekly_features.csv,lk_cinnamon_rh_mean_90d,"rh_mean over trailing 90 days ending Sunday before report week, spatial mean of lk_cinnamon points",mm / degC / % / h / m3m3,engineered from observed reanalysis,"rolling window on daily series, min_periods=window"
+areca_weekly_features.csv,lk_cinnamon_sun_sum_90d,"sun_sum over trailing 90 days ending Sunday before report week, spatial mean of lk_cinnamon points",mm / degC / % / h / m3m3,engineered from observed reanalysis,"rolling window on daily series, min_periods=window"
+areca_weekly_features.csv,lk_cinnamon_soil_mean_90d,"soil_mean over trailing 90 days ending Sunday before report week, spatial mean of lk_cinnamon points",mm / degC / % / h / m3m3,engineered from observed reanalysis,"rolling window on daily series, min_periods=window"
+areca_weekly_features.csv,lk_cinnamon_et0_sum_90d,"et0_sum over trailing 90 days ending Sunday before report week, spatial mean of lk_cinnamon points",mm / degC / % / h / m3m3,engineered from observed reanalysis,"rolling window on daily series, min_periods=window"
+areca_weekly_features.csv,in_karnataka_rain_sum_7d,"rain_sum over trailing 7 days ending Sunday before report week, spatial mean of in_karnataka points",mm / degC / % / h / m3m3,engineered from observed reanalysis,"rolling window on daily series, min_periods=window"
+areca_weekly_features.csv,in_karnataka_temp_mean_7d,"temp_mean over trailing 7 days ending Sunday before report week, spatial mean of in_karnataka points",mm / degC / % / h / m3m3,engineered from observed reanalysis,"rolling window on daily series, min_periods=window"
+areca_weekly_features.csv,in_karnataka_tmax_mean_7d,"tmax_mean over trailing 7 days ending Sunday before report week, spatial mean of in_karnataka points",mm / degC / % / h / m3m3,engineered from observed reanalysis,"rolling window on daily series, min_periods=window"
+areca_weekly_features.csv,in_karnataka_tmin_mean_7d,"tmin_mean over trailing 7 days ending Sunday before report week, spatial mean of in_karnataka points",mm / degC / % / h / m3m3,engineered from observed reanalysis,"rolling window on daily series, min_periods=window"
+areca_weekly_features.csv,in_karnataka_rh_mean_7d,"rh_mean over trailing 7 days ending Sunday before report week, spatial mean of in_karnataka points",mm / degC / % / h / m3m3,engineered from observed reanalysis,"rolling window on daily series, min_periods=window"
+areca_weekly_features.csv,in_karnataka_sun_sum_7d,"sun_sum over trailing 7 days ending Sunday before report week, spatial mean of in_karnataka points",mm / degC / % / h / m3m3,engineered from observed reanalysis,"rolling window on daily series, min_periods=window"
+areca_weekly_features.csv,in_karnataka_soil_mean_7d,"soil_mean over trailing 7 days ending Sunday before report week, spatial mean of in_karnataka points",mm / degC / % / h / m3m3,engineered from observed reanalysis,"rolling window on daily series, min_periods=window"
+areca_weekly_features.csv,in_karnataka_et0_sum_7d,"et0_sum over trailing 7 days ending Sunday before report week, spatial mean of in_karnataka points",mm / degC / % / h / m3m3,engineered from observed reanalysis,"rolling window on daily series, min_periods=window"
+areca_weekly_features.csv,in_karnataka_rain_sum_14d,"rain_sum over trailing 14 days ending Sunday before report week, spatial mean of in_karnataka points",mm / degC / % / h / m3m3,engineered from observed reanalysis,"rolling window on daily series, min_periods=window"
+areca_weekly_features.csv,in_karnataka_temp_mean_14d,"temp_mean over trailing 14 days ending Sunday before report week, spatial mean of in_karnataka points",mm / degC / % / h / m3m3,engineered from observed reanalysis,"rolling window on daily series, min_periods=window"
+areca_weekly_features.csv,in_karnataka_tmax_mean_14d,"tmax_mean over trailing 14 days ending Sunday before report week, spatial mean of in_karnataka points",mm / degC / % / h / m3m3,engineered from observed reanalysis,"rolling window on daily series, min_periods=window"
+areca_weekly_features.csv,in_karnataka_tmin_mean_14d,"tmin_mean over trailing 14 days ending Sunday before report week, spatial mean of in_karnataka points",mm / degC / % / h / m3m3,engineered from observed reanalysis,"rolling window on daily series, min_periods=window"
+areca_weekly_features.csv,in_karnataka_rh_mean_14d,"rh_mean over trailing 14 days ending Sunday before report week, spatial mean of in_karnataka points",mm / degC / % / h / m3m3,engineered from observed reanalysis,"rolling window on daily series, min_periods=window"
+areca_weekly_features.csv,in_karnataka_sun_sum_14d,"sun_sum over trailing 14 days ending Sunday before report week, spatial mean of in_karnataka points",mm / degC / % / h / m3m3,engineered from observed reanalysis,"rolling window on daily series, min_periods=window"
+areca_weekly_features.csv,in_karnataka_soil_mean_14d,"soil_mean over trailing 14 days ending Sunday before report week, spatial mean of in_karnataka points",mm / degC / % / h / m3m3,engineered from observed reanalysis,"rolling window on daily series, min_periods=window"
+areca_weekly_features.csv,in_karnataka_et0_sum_14d,"et0_sum over trailing 14 days ending Sunday before report week, spatial mean of in_karnataka points",mm / degC / % / h / m3m3,engineered from observed reanalysis,"rolling window on daily series, min_periods=window"
+areca_weekly_features.csv,in_karnataka_rain_sum_30d,"rain_sum over trailing 30 days ending Sunday before report week, spatial mean of in_karnataka points",mm / degC / % / h / m3m3,engineered from observed reanalysis,"rolling window on daily series, min_periods=window"
+areca_weekly_features.csv,in_karnataka_temp_mean_30d,"temp_mean over trailing 30 days ending Sunday before report week, spatial mean of in_karnataka points",mm / degC / % / h / m3m3,engineered from observed reanalysis,"rolling window on daily series, min_periods=window"
+areca_weekly_features.csv,in_karnataka_tmax_mean_30d,"tmax_mean over trailing 30 days ending Sunday before report week, spatial mean of in_karnataka points",mm / degC / % / h / m3m3,engineered from observed reanalysis,"rolling window on daily series, min_periods=window"
+areca_weekly_features.csv,in_karnataka_tmin_mean_30d,"tmin_mean over trailing 30 days ending Sunday before report week, spatial mean of in_karnataka points",mm / degC / % / h / m3m3,engineered from observed reanalysis,"rolling window on daily series, min_periods=window"
+areca_weekly_features.csv,in_karnataka_rh_mean_30d,"rh_mean over trailing 30 days ending Sunday before report week, spatial mean of in_karnataka points",mm / degC / % / h / m3m3,engineered from observed reanalysis,"rolling window on daily series, min_periods=window"
+areca_weekly_features.csv,in_karnataka_sun_sum_30d,"sun_sum over trailing 30 days ending Sunday before report week, spatial mean of in_karnataka points",mm / degC / % / h / m3m3,engineered from observed reanalysis,"rolling window on daily series, min_periods=window"
+areca_weekly_features.csv,in_karnataka_soil_mean_30d,"soil_mean over trailing 30 days ending Sunday before report week, spatial mean of in_karnataka points",mm / degC / % / h / m3m3,engineered from observed reanalysis,"rolling window on daily series, min_periods=window"
+areca_weekly_features.csv,in_karnataka_et0_sum_30d,"et0_sum over trailing 30 days ending Sunday before report week, spatial mean of in_karnataka points",mm / degC / % / h / m3m3,engineered from observed reanalysis,"rolling window on daily series, min_periods=window"
+areca_weekly_features.csv,in_karnataka_rain_sum_60d,"rain_sum over trailing 60 days ending Sunday before report week, spatial mean of in_karnataka points",mm / degC / % / h / m3m3,engineered from observed reanalysis,"rolling window on daily series, min_periods=window"
+areca_weekly_features.csv,in_karnataka_temp_mean_60d,"temp_mean over trailing 60 days ending Sunday before report week, spatial mean of in_karnataka points",mm / degC / % / h / m3m3,engineered from observed reanalysis,"rolling window on daily series, min_periods=window"
+areca_weekly_features.csv,in_karnataka_tmax_mean_60d,"tmax_mean over trailing 60 days ending Sunday before report week, spatial mean of in_karnataka points",mm / degC / % / h / m3m3,engineered from observed reanalysis,"rolling window on daily series, min_periods=window"
+areca_weekly_features.csv,in_karnataka_tmin_mean_60d,"tmin_mean over trailing 60 days ending Sunday before report week, spatial mean of in_karnataka points",mm / degC / % / h / m3m3,engineered from observed reanalysis,"rolling window on daily series, min_periods=window"
+areca_weekly_features.csv,in_karnataka_rh_mean_60d,"rh_mean over trailing 60 days ending Sunday before report week, spatial mean of in_karnataka points",mm / degC / % / h / m3m3,engineered from observed reanalysis,"rolling window on daily series, min_periods=window"
+areca_weekly_features.csv,in_karnataka_sun_sum_60d,"sun_sum over trailing 60 days ending Sunday before report week, spatial mean of in_karnataka points",mm / degC / % / h / m3m3,engineered from observed reanalysis,"rolling window on daily series, min_periods=window"
+areca_weekly_features.csv,in_karnataka_soil_mean_60d,"soil_mean over trailing 60 days ending Sunday before report week, spatial mean of in_karnataka points",mm / degC / % / h / m3m3,engineered from observed reanalysis,"rolling window on daily series, min_periods=window"
+areca_weekly_features.csv,in_karnataka_et0_sum_60d,"et0_sum over trailing 60 days ending Sunday before report week, spatial mean of in_karnataka points",mm / degC / % / h / m3m3,engineered from observed reanalysis,"rolling window on daily series, min_periods=window"
+areca_weekly_features.csv,in_karnataka_rain_sum_90d,"rain_sum over trailing 90 days ending Sunday before report week, spatial mean of in_karnataka points",mm / degC / % / h / m3m3,engineered from observed reanalysis,"rolling window on daily series, min_periods=window"
+areca_weekly_features.csv,in_karnataka_temp_mean_90d,"temp_mean over trailing 90 days ending Sunday before report week, spatial mean of in_karnataka points",mm / degC / % / h / m3m3,engineered from observed reanalysis,"rolling window on daily series, min_periods=window"
+areca_weekly_features.csv,in_karnataka_tmax_mean_90d,"tmax_mean over trailing 90 days ending Sunday before report week, spatial mean of in_karnataka points",mm / degC / % / h / m3m3,engineered from observed reanalysis,"rolling window on daily series, min_periods=window"
+areca_weekly_features.csv,in_karnataka_tmin_mean_90d,"tmin_mean over trailing 90 days ending Sunday before report week, spatial mean of in_karnataka points",mm / degC / % / h / m3m3,engineered from observed reanalysis,"rolling window on daily series, min_periods=window"
+areca_weekly_features.csv,in_karnataka_rh_mean_90d,"rh_mean over trailing 90 days ending Sunday before report week, spatial mean of in_karnataka points",mm / degC / % / h / m3m3,engineered from observed reanalysis,"rolling window on daily series, min_periods=window"
+areca_weekly_features.csv,in_karnataka_sun_sum_90d,"sun_sum over trailing 90 days ending Sunday before report week, spatial mean of in_karnataka points",mm / degC / % / h / m3m3,engineered from observed reanalysis,"rolling window on daily series, min_periods=window"
+areca_weekly_features.csv,in_karnataka_soil_mean_90d,"soil_mean over trailing 90 days ending Sunday before report week, spatial mean of in_karnataka points",mm / degC / % / h / m3m3,engineered from observed reanalysis,"rolling window on daily series, min_periods=window"
+areca_weekly_features.csv,in_karnataka_et0_sum_90d,"et0_sum over trailing 90 days ending Sunday before report week, spatial mean of in_karnataka points",mm / degC / % / h / m3m3,engineered from observed reanalysis,"rolling window on daily series, min_periods=window"
+areca_weekly_features.csv,in_kerala_rain_sum_7d,"rain_sum over trailing 7 days ending Sunday before report week, spatial mean of in_kerala points",mm / degC / % / h / m3m3,engineered from observed reanalysis,"rolling window on daily series, min_periods=window"
+areca_weekly_features.csv,in_kerala_temp_mean_7d,"temp_mean over trailing 7 days ending Sunday before report week, spatial mean of in_kerala points",mm / degC / % / h / m3m3,engineered from observed reanalysis,"rolling window on daily series, min_periods=window"
+areca_weekly_features.csv,in_kerala_tmax_mean_7d,"tmax_mean over trailing 7 days ending Sunday before report week, spatial mean of in_kerala points",mm / degC / % / h / m3m3,engineered from observed reanalysis,"rolling window on daily series, min_periods=window"
+areca_weekly_features.csv,in_kerala_tmin_mean_7d,"tmin_mean over trailing 7 days ending Sunday before report week, spatial mean of in_kerala points",mm / degC / % / h / m3m3,engineered from observed reanalysis,"rolling window on daily series, min_periods=window"
+areca_weekly_features.csv,in_kerala_rh_mean_7d,"rh_mean over trailing 7 days ending Sunday before report week, spatial mean of in_kerala points",mm / degC / % / h / m3m3,engineered from observed reanalysis,"rolling window on daily series, min_periods=window"
+areca_weekly_features.csv,in_kerala_sun_sum_7d,"sun_sum over trailing 7 days ending Sunday before report week, spatial mean of in_kerala points",mm / degC / % / h / m3m3,engineered from observed reanalysis,"rolling window on daily series, min_periods=window"
+areca_weekly_features.csv,in_kerala_soil_mean_7d,"soil_mean over trailing 7 days ending Sunday before report week, spatial mean of in_kerala points",mm / degC / % / h / m3m3,engineered from observed reanalysis,"rolling window on daily series, min_periods=window"
+areca_weekly_features.csv,in_kerala_et0_sum_7d,"et0_sum over trailing 7 days ending Sunday before report week, spatial mean of in_kerala points",mm / degC / % / h / m3m3,engineered from observed reanalysis,"rolling window on daily series, min_periods=window"
+areca_weekly_features.csv,in_kerala_rain_sum_14d,"rain_sum over trailing 14 days ending Sunday before report week, spatial mean of in_kerala points",mm / degC / % / h / m3m3,engineered from observed reanalysis,"rolling window on daily series, min_periods=window"
+areca_weekly_features.csv,in_kerala_temp_mean_14d,"temp_mean over trailing 14 days ending Sunday before report week, spatial mean of in_kerala points",mm / degC / % / h / m3m3,engineered from observed reanalysis,"rolling window on daily series, min_periods=window"
+areca_weekly_features.csv,in_kerala_tmax_mean_14d,"tmax_mean over trailing 14 days ending Sunday before report week, spatial mean of in_kerala points",mm / degC / % / h / m3m3,engineered from observed reanalysis,"rolling window on daily series, min_periods=window"
+areca_weekly_features.csv,in_kerala_tmin_mean_14d,"tmin_mean over trailing 14 days ending Sunday before report week, spatial mean of in_kerala points",mm / degC / % / h / m3m3,engineered from observed reanalysis,"rolling window on daily series, min_periods=window"
+areca_weekly_features.csv,in_kerala_rh_mean_14d,"rh_mean over trailing 14 days ending Sunday before report week, spatial mean of in_kerala points",mm / degC / % / h / m3m3,engineered from observed reanalysis,"rolling window on daily series, min_periods=window"
+areca_weekly_features.csv,in_kerala_sun_sum_14d,"sun_sum over trailing 14 days ending Sunday before report week, spatial mean of in_kerala points",mm / degC / % / h / m3m3,engineered from observed reanalysis,"rolling window on daily series, min_periods=window"
+areca_weekly_features.csv,in_kerala_soil_mean_14d,"soil_mean over trailing 14 days ending Sunday before report week, spatial mean of in_kerala points",mm / degC / % / h / m3m3,engineered from observed reanalysis,"rolling window on daily series, min_periods=window"
+areca_weekly_features.csv,in_kerala_et0_sum_14d,"et0_sum over trailing 14 days ending Sunday before report week, spatial mean of in_kerala points",mm / degC / % / h / m3m3,engineered from observed reanalysis,"rolling window on daily series, min_periods=window"
+areca_weekly_features.csv,in_kerala_rain_sum_30d,"rain_sum over trailing 30 days ending Sunday before report week, spatial mean of in_kerala points",mm / degC / % / h / m3m3,engineered from observed reanalysis,"rolling window on daily series, min_periods=window"
+areca_weekly_features.csv,in_kerala_temp_mean_30d,"temp_mean over trailing 30 days ending Sunday before report week, spatial mean of in_kerala points",mm / degC / % / h / m3m3,engineered from observed reanalysis,"rolling window on daily series, min_periods=window"
+areca_weekly_features.csv,in_kerala_tmax_mean_30d,"tmax_mean over trailing 30 days ending Sunday before report week, spatial mean of in_kerala points",mm / degC / % / h / m3m3,engineered from observed reanalysis,"rolling window on daily series, min_periods=window"
+areca_weekly_features.csv,in_kerala_tmin_mean_30d,"tmin_mean over trailing 30 days ending Sunday before report week, spatial mean of in_kerala points",mm / degC / % / h / m3m3,engineered from observed reanalysis,"rolling window on daily series, min_periods=window"
+areca_weekly_features.csv,in_kerala_rh_mean_30d,"rh_mean over trailing 30 days ending Sunday before report week, spatial mean of in_kerala points",mm / degC / % / h / m3m3,engineered from observed reanalysis,"rolling window on daily series, min_periods=window"
+areca_weekly_features.csv,in_kerala_sun_sum_30d,"sun_sum over trailing 30 days ending Sunday before report week, spatial mean of in_kerala points",mm / degC / % / h / m3m3,engineered from observed reanalysis,"rolling window on daily series, min_periods=window"
+areca_weekly_features.csv,in_kerala_soil_mean_30d,"soil_mean over trailing 30 days ending Sunday before report week, spatial mean of in_kerala points",mm / degC / % / h / m3m3,engineered from observed reanalysis,"rolling window on daily series, min_periods=window"
+areca_weekly_features.csv,in_kerala_et0_sum_30d,"et0_sum over trailing 30 days ending Sunday before report week, spatial mean of in_kerala points",mm / degC / % / h / m3m3,engineered from observed reanalysis,"rolling window on daily series, min_periods=window"
+areca_weekly_features.csv,in_kerala_rain_sum_60d,"rain_sum over trailing 60 days ending Sunday before report week, spatial mean of in_kerala points",mm / degC / % / h / m3m3,engineered from observed reanalysis,"rolling window on daily series, min_periods=window"
+areca_weekly_features.csv,in_kerala_temp_mean_60d,"temp_mean over trailing 60 days ending Sunday before report week, spatial mean of in_kerala points",mm / degC / % / h / m3m3,engineered from observed reanalysis,"rolling window on daily series, min_periods=window"
+areca_weekly_features.csv,in_kerala_tmax_mean_60d,"tmax_mean over trailing 60 days ending Sunday before report week, spatial mean of in_kerala points",mm / degC / % / h / m3m3,engineered from observed reanalysis,"rolling window on daily series, min_periods=window"
+areca_weekly_features.csv,in_kerala_tmin_mean_60d,"tmin_mean over trailing 60 days ending Sunday before report week, spatial mean of in_kerala points",mm / degC / % / h / m3m3,engineered from observed reanalysis,"rolling window on daily series, min_periods=window"
+areca_weekly_features.csv,in_kerala_rh_mean_60d,"rh_mean over trailing 60 days ending Sunday before report week, spatial mean of in_kerala points",mm / degC / % / h / m3m3,engineered from observed reanalysis,"rolling window on daily series, min_periods=window"
+areca_weekly_features.csv,in_kerala_sun_sum_60d,"sun_sum over trailing 60 days ending Sunday before report week, spatial mean of in_kerala points",mm / degC / % / h / m3m3,engineered from observed reanalysis,"rolling window on daily series, min_periods=window"
+areca_weekly_features.csv,in_kerala_soil_mean_60d,"soil_mean over trailing 60 days ending Sunday before report week, spatial mean of in_kerala points",mm / degC / % / h / m3m3,engineered from observed reanalysis,"rolling window on daily series, min_periods=window"
+areca_weekly_features.csv,in_kerala_et0_sum_60d,"et0_sum over trailing 60 days ending Sunday before report week, spatial mean of in_kerala points",mm / degC / % / h / m3m3,engineered from observed reanalysis,"rolling window on daily series, min_periods=window"
+areca_weekly_features.csv,in_kerala_rain_sum_90d,"rain_sum over trailing 90 days ending Sunday before report week, spatial mean of in_kerala points",mm / degC / % / h / m3m3,engineered from observed reanalysis,"rolling window on daily series, min_periods=window"
+areca_weekly_features.csv,in_kerala_temp_mean_90d,"temp_mean over trailing 90 days ending Sunday before report week, spatial mean of in_kerala points",mm / degC / % / h / m3m3,engineered from observed reanalysis,"rolling window on daily series, min_periods=window"
+areca_weekly_features.csv,in_kerala_tmax_mean_90d,"tmax_mean over trailing 90 days ending Sunday before report week, spatial mean of in_kerala points",mm / degC / % / h / m3m3,engineered from observed reanalysis,"rolling window on daily series, min_periods=window"
+areca_weekly_features.csv,in_kerala_tmin_mean_90d,"tmin_mean over trailing 90 days ending Sunday before report week, spatial mean of in_kerala points",mm / degC / % / h / m3m3,engineered from observed reanalysis,"rolling window on daily series, min_periods=window"
+areca_weekly_features.csv,in_kerala_rh_mean_90d,"rh_mean over trailing 90 days ending Sunday before report week, spatial mean of in_kerala points",mm / degC / % / h / m3m3,engineered from observed reanalysis,"rolling window on daily series, min_periods=window"
+areca_weekly_features.csv,in_kerala_sun_sum_90d,"sun_sum over trailing 90 days ending Sunday before report week, spatial mean of in_kerala points",mm / degC / % / h / m3m3,engineered from observed reanalysis,"rolling window on daily series, min_periods=window"
+areca_weekly_features.csv,in_kerala_soil_mean_90d,"soil_mean over trailing 90 days ending Sunday before report week, spatial mean of in_kerala points",mm / degC / % / h / m3m3,engineered from observed reanalysis,"rolling window on daily series, min_periods=window"
+areca_weekly_features.csv,in_kerala_et0_sum_90d,"et0_sum over trailing 90 days ending Sunday before report week, spatial mean of in_kerala points",mm / degC / % / h / m3m3,engineered from observed reanalysis,"rolling window on daily series, min_periods=window"
+areca_weekly_features.csv,in_assam_rain_sum_7d,"rain_sum over trailing 7 days ending Sunday before report week, spatial mean of in_assam points",mm / degC / % / h / m3m3,engineered from observed reanalysis,"rolling window on daily series, min_periods=window"
+areca_weekly_features.csv,in_assam_temp_mean_7d,"temp_mean over trailing 7 days ending Sunday before report week, spatial mean of in_assam points",mm / degC / % / h / m3m3,engineered from observed reanalysis,"rolling window on daily series, min_periods=window"
+areca_weekly_features.csv,in_assam_tmax_mean_7d,"tmax_mean over trailing 7 days ending Sunday before report week, spatial mean of in_assam points",mm / degC / % / h / m3m3,engineered from observed reanalysis,"rolling window on daily series, min_periods=window"
+areca_weekly_features.csv,in_assam_tmin_mean_7d,"tmin_mean over trailing 7 days ending Sunday before report week, spatial mean of in_assam points",mm / degC / % / h / m3m3,engineered from observed reanalysis,"rolling window on daily series, min_periods=window"
+areca_weekly_features.csv,in_assam_rh_mean_7d,"rh_mean over trailing 7 days ending Sunday before report week, spatial mean of in_assam points",mm / degC / % / h / m3m3,engineered from observed reanalysis,"rolling window on daily series, min_periods=window"
+areca_weekly_features.csv,in_assam_sun_sum_7d,"sun_sum over trailing 7 days ending Sunday before report week, spatial mean of in_assam points",mm / degC / % / h / m3m3,engineered from observed reanalysis,"rolling window on daily series, min_periods=window"
+areca_weekly_features.csv,in_assam_soil_mean_7d,"soil_mean over trailing 7 days ending Sunday before report week, spatial mean of in_assam points",mm / degC / % / h / m3m3,engineered from observed reanalysis,"rolling window on daily series, min_periods=window"
+areca_weekly_features.csv,in_assam_et0_sum_7d,"et0_sum over trailing 7 days ending Sunday before report week, spatial mean of in_assam points",mm / degC / % / h / m3m3,engineered from observed reanalysis,"rolling window on daily series, min_periods=window"
+areca_weekly_features.csv,in_assam_rain_sum_14d,"rain_sum over trailing 14 days ending Sunday before report week, spatial mean of in_assam points",mm / degC / % / h / m3m3,engineered from observed reanalysis,"rolling window on daily series, min_periods=window"
+areca_weekly_features.csv,in_assam_temp_mean_14d,"temp_mean over trailing 14 days ending Sunday before report week, spatial mean of in_assam points",mm / degC / % / h / m3m3,engineered from observed reanalysis,"rolling window on daily series, min_periods=window"
+areca_weekly_features.csv,in_assam_tmax_mean_14d,"tmax_mean over trailing 14 days ending Sunday before report week, spatial mean of in_assam points",mm / degC / % / h / m3m3,engineered from observed reanalysis,"rolling window on daily series, min_periods=window"
+areca_weekly_features.csv,in_assam_tmin_mean_14d,"tmin_mean over trailing 14 days ending Sunday before report week, spatial mean of in_assam points",mm / degC / % / h / m3m3,engineered from observed reanalysis,"rolling window on daily series, min_periods=window"
+areca_weekly_features.csv,in_assam_rh_mean_14d,"rh_mean over trailing 14 days ending Sunday before report week, spatial mean of in_assam points",mm / degC / % / h / m3m3,engineered from observed reanalysis,"rolling window on daily series, min_periods=window"
+areca_weekly_features.csv,in_assam_sun_sum_14d,"sun_sum over trailing 14 days ending Sunday before report week, spatial mean of in_assam points",mm / degC / % / h / m3m3,engineered from observed reanalysis,"rolling window on daily series, min_periods=window"
+areca_weekly_features.csv,in_assam_soil_mean_14d,"soil_mean over trailing 14 days ending Sunday before report week, spatial mean of in_assam points",mm / degC / % / h / m3m3,engineered from observed reanalysis,"rolling window on daily series, min_periods=window"
+areca_weekly_features.csv,in_assam_et0_sum_14d,"et0_sum over trailing 14 days ending Sunday before report week, spatial mean of in_assam points",mm / degC / % / h / m3m3,engineered from observed reanalysis,"rolling window on daily series, min_periods=window"
+areca_weekly_features.csv,in_assam_rain_sum_30d,"rain_sum over trailing 30 days ending Sunday before report week, spatial mean of in_assam points",mm / degC / % / h / m3m3,engineered from observed reanalysis,"rolling window on daily series, min_periods=window"
+areca_weekly_features.csv,in_assam_temp_mean_30d,"temp_mean over trailing 30 days ending Sunday before report week, spatial mean of in_assam points",mm / degC / % / h / m3m3,engineered from observed reanalysis,"rolling window on daily series, min_periods=window"
+areca_weekly_features.csv,in_assam_tmax_mean_30d,"tmax_mean over trailing 30 days ending Sunday before report week, spatial mean of in_assam points",mm / degC / % / h / m3m3,engineered from observed reanalysis,"rolling window on daily series, min_periods=window"
+areca_weekly_features.csv,in_assam_tmin_mean_30d,"tmin_mean over trailing 30 days ending Sunday before report week, spatial mean of in_assam points",mm / degC / % / h / m3m3,engineered from observed reanalysis,"rolling window on daily series, min_periods=window"
+areca_weekly_features.csv,in_assam_rh_mean_30d,"rh_mean over trailing 30 days ending Sunday before report week, spatial mean of in_assam points",mm / degC / % / h / m3m3,engineered from observed reanalysis,"rolling window on daily series, min_periods=window"
+areca_weekly_features.csv,in_assam_sun_sum_30d,"sun_sum over trailing 30 days ending Sunday before report week, spatial mean of in_assam points",mm / degC / % / h / m3m3,engineered from observed reanalysis,"rolling window on daily series, min_periods=window"
+areca_weekly_features.csv,in_assam_soil_mean_30d,"soil_mean over trailing 30 days ending Sunday before report week, spatial mean of in_assam points",mm / degC / % / h / m3m3,engineered from observed reanalysis,"rolling window on daily series, min_periods=window"
+areca_weekly_features.csv,in_assam_et0_sum_30d,"et0_sum over trailing 30 days ending Sunday before report week, spatial mean of in_assam points",mm / degC / % / h / m3m3,engineered from observed reanalysis,"rolling window on daily series, min_periods=window"
+areca_weekly_features.csv,in_assam_rain_sum_60d,"rain_sum over trailing 60 days ending Sunday before report week, spatial mean of in_assam points",mm / degC / % / h / m3m3,engineered from observed reanalysis,"rolling window on daily series, min_periods=window"
+areca_weekly_features.csv,in_assam_temp_mean_60d,"temp_mean over trailing 60 days ending Sunday before report week, spatial mean of in_assam points",mm / degC / % / h / m3m3,engineered from observed reanalysis,"rolling window on daily series, min_periods=window"
+areca_weekly_features.csv,in_assam_tmax_mean_60d,"tmax_mean over trailing 60 days ending Sunday before report week, spatial mean of in_assam points",mm / degC / % / h / m3m3,engineered from observed reanalysis,"rolling window on daily series, min_periods=window"
+areca_weekly_features.csv,in_assam_tmin_mean_60d,"tmin_mean over trailing 60 days ending Sunday before report week, spatial mean of in_assam points",mm / degC / % / h / m3m3,engineered from observed reanalysis,"rolling window on daily series, min_periods=window"
+areca_weekly_features.csv,in_assam_rh_mean_60d,"rh_mean over trailing 60 days ending Sunday before report week, spatial mean of in_assam points",mm / degC / % / h / m3m3,engineered from observed reanalysis,"rolling window on daily series, min_periods=window"
+areca_weekly_features.csv,in_assam_sun_sum_60d,"sun_sum over trailing 60 days ending Sunday before report week, spatial mean of in_assam points",mm / degC / % / h / m3m3,engineered from observed reanalysis,"rolling window on daily series, min_periods=window"
+areca_weekly_features.csv,in_assam_soil_mean_60d,"soil_mean over trailing 60 days ending Sunday before report week, spatial mean of in_assam points",mm / degC / % / h / m3m3,engineered from observed reanalysis,"rolling window on daily series, min_periods=window"
+areca_weekly_features.csv,in_assam_et0_sum_60d,"et0_sum over trailing 60 days ending Sunday before report week, spatial mean of in_assam points",mm / degC / % / h / m3m3,engineered from observed reanalysis,"rolling window on daily series, min_periods=window"
+areca_weekly_features.csv,in_assam_rain_sum_90d,"rain_sum over trailing 90 days ending Sunday before report week, spatial mean of in_assam points",mm / degC / % / h / m3m3,engineered from observed reanalysis,"rolling window on daily series, min_periods=window"
+areca_weekly_features.csv,in_assam_temp_mean_90d,"temp_mean over trailing 90 days ending Sunday before report week, spatial mean of in_assam points",mm / degC / % / h / m3m3,engineered from observed reanalysis,"rolling window on daily series, min_periods=window"
+areca_weekly_features.csv,in_assam_tmax_mean_90d,"tmax_mean over trailing 90 days ending Sunday before report week, spatial mean of in_assam points",mm / degC / % / h / m3m3,engineered from observed reanalysis,"rolling window on daily series, min_periods=window"
+areca_weekly_features.csv,in_assam_tmin_mean_90d,"tmin_mean over trailing 90 days ending Sunday before report week, spatial mean of in_assam points",mm / degC / % / h / m3m3,engineered from observed reanalysis,"rolling window on daily series, min_periods=window"
+areca_weekly_features.csv,in_assam_rh_mean_90d,"rh_mean over trailing 90 days ending Sunday before report week, spatial mean of in_assam points",mm / degC / % / h / m3m3,engineered from observed reanalysis,"rolling window on daily series, min_periods=window"
+areca_weekly_features.csv,in_assam_sun_sum_90d,"sun_sum over trailing 90 days ending Sunday before report week, spatial mean of in_assam points",mm / degC / % / h / m3m3,engineered from observed reanalysis,"rolling window on daily series, min_periods=window"
+areca_weekly_features.csv,in_assam_soil_mean_90d,"soil_mean over trailing 90 days ending Sunday before report week, spatial mean of in_assam points",mm / degC / % / h / m3m3,engineered from observed reanalysis,"rolling window on daily series, min_periods=window"
+areca_weekly_features.csv,in_assam_et0_sum_90d,"et0_sum over trailing 90 days ending Sunday before report week, spatial mean of in_assam points",mm / degC / % / h / m3m3,engineered from observed reanalysis,"rolling window on daily series, min_periods=window"
+areca_weekly_features.csv,policy_india_mip_351_080280,policy regime flag: india_mip_351_080280,0/1,engineered,1 if report date >= effective date (see policy_events_india_areca.csv)
+areca_weekly_features.csv,policy_india_roasted_areca_mip,policy regime flag: india_roasted_areca_mip,0/1,engineered,1 if report date >= effective date (see policy_events_india_areca.csv)
+areca_weekly_features.csv,policy_india_08028090_prohibited_below_351,policy regime flag: india_08028090_prohibited_below_351,0/1,engineered,1 if report date >= effective date (see policy_events_india_areca.csv)
+areca_weekly_features.csv,post_fx_float_2022_03,LKR float date flag,0/1,engineered,date >= 2022-03-08
+areca_sl_district_clean.csv,date,"validated district-week SL areca prices (dried Rs/kg avg+max, fresh Rs/100 nuts avg+max)",,,
+areca_sl_district_clean.csv,district,,,,
+areca_sl_district_clean.csv,dried_average,,,,
+areca_sl_district_clean.csv,dried_highest,,,,
+areca_sl_district_clean.csv,fresh_average,,,,
+areca_sl_district_clean.csv,fresh_highest,,,,
+areca_sl_district_clean.csv,year,,,,
+areca_sl_national_weekly.csv,date,weekly national aggregates,,,
+areca_sl_national_weekly.csv,sl_dried_med,,,,
+areca_sl_national_weekly.csv,sl_dried_mean,,,,
+areca_sl_national_weekly.csv,sl_dried_max_med,,,,
+areca_sl_national_weekly.csv,sl_dried_sd,,,,
+areca_sl_national_weekly.csv,n_dried_districts,,,,
+areca_sl_national_weekly.csv,sl_fresh_med,,,,
+areca_sl_national_weekly.csv,sl_fresh_mean,,,,
+areca_sl_national_weekly.csv,n_fresh_districts,,,,
+areca_sl_national_weekly.csv,week,,,,
+india_areca_weekly_indicators.csv,week,,,,
+india_areca_weekly_indicators.csv,modal_median,,,,
+india_areca_weekly_indicators.csv,modal_mean,,,,
+india_areca_weekly_indicators.csv,modal_p25,,,,
+india_areca_weekly_indicators.csv,modal_p75,,,,
+india_areca_weekly_indicators.csv,n_obs,,,,
+india_areca_weekly_indicators.csv,n_markets,,,,
+india_areca_weekly_indicators.csv,dispersion_iqr_over_median,,,,
+india_areca_weekly_indicators.csv,region,,,,
+fx_weekly.csv,week,,,,
+fx_weekly.csv,usd_lkr,,,,
+fx_weekly.csv,usd_inr,,,,
+fx_weekly.csv,inr_lkr,,,,
+weather_weekly_features.csv,week,,,,
+weather_weekly_features.csv,lk_areca_rain_sum_7d,,,,
+weather_weekly_features.csv,lk_areca_temp_mean_7d,,,,
+weather_weekly_features.csv,lk_areca_tmax_mean_7d,,,,
+weather_weekly_features.csv,lk_areca_tmin_mean_7d,,,,
+weather_weekly_features.csv,lk_areca_rh_mean_7d,,,,
+weather_weekly_features.csv,lk_areca_sun_sum_7d,,,,
+weather_weekly_features.csv,lk_areca_soil_mean_7d,,,,
+weather_weekly_features.csv,lk_areca_et0_sum_7d,,,,
+weather_weekly_features.csv,lk_areca_rain_sum_14d,,,,
+weather_weekly_features.csv,lk_areca_temp_mean_14d,,,,
+weather_weekly_features.csv,lk_areca_tmax_mean_14d,,,,
+weather_weekly_features.csv,lk_areca_tmin_mean_14d,,,,
+weather_weekly_features.csv,lk_areca_rh_mean_14d,,,,
+weather_weekly_features.csv,lk_areca_sun_sum_14d,,,,
+weather_weekly_features.csv,lk_areca_soil_mean_14d,,,,
+weather_weekly_features.csv,lk_areca_et0_sum_14d,,,,
+weather_weekly_features.csv,lk_areca_rain_sum_30d,,,,
+weather_weekly_features.csv,lk_areca_temp_mean_30d,,,,
+weather_weekly_features.csv,lk_areca_tmax_mean_30d,,,,
+weather_weekly_features.csv,lk_areca_tmin_mean_30d,,,,
+weather_weekly_features.csv,lk_areca_rh_mean_30d,,,,
+weather_weekly_features.csv,lk_areca_sun_sum_30d,,,,
+weather_weekly_features.csv,lk_areca_soil_mean_30d,,,,
+weather_weekly_features.csv,lk_areca_et0_sum_30d,,,,
+weather_weekly_features.csv,lk_areca_rain_sum_60d,,,,
+weather_weekly_features.csv,lk_areca_temp_mean_60d,,,,
+weather_weekly_features.csv,lk_areca_tmax_mean_60d,,,,
+weather_weekly_features.csv,lk_areca_tmin_mean_60d,,,,
+weather_weekly_features.csv,lk_areca_rh_mean_60d,,,,
+weather_weekly_features.csv,lk_areca_sun_sum_60d,,,,
+weather_weekly_features.csv,lk_areca_soil_mean_60d,,,,
+weather_weekly_features.csv,lk_areca_et0_sum_60d,,,,
+weather_weekly_features.csv,lk_areca_rain_sum_90d,,,,
+weather_weekly_features.csv,lk_areca_temp_mean_90d,,,,
+weather_weekly_features.csv,lk_areca_tmax_mean_90d,,,,
+weather_weekly_features.csv,lk_areca_tmin_mean_90d,,,,
+weather_weekly_features.csv,lk_areca_rh_mean_90d,,,,
+weather_weekly_features.csv,lk_areca_sun_sum_90d,,,,
+weather_weekly_features.csv,lk_areca_soil_mean_90d,,,,
+weather_weekly_features.csv,lk_areca_et0_sum_90d,,,,
+weather_weekly_features.csv,lk_cinnamon_rain_sum_7d,,,,
+weather_weekly_features.csv,lk_cinnamon_temp_mean_7d,,,,
+weather_weekly_features.csv,lk_cinnamon_tmax_mean_7d,,,,
+weather_weekly_features.csv,lk_cinnamon_tmin_mean_7d,,,,
+weather_weekly_features.csv,lk_cinnamon_rh_mean_7d,,,,
+weather_weekly_features.csv,lk_cinnamon_sun_sum_7d,,,,
+weather_weekly_features.csv,lk_cinnamon_soil_mean_7d,,,,
+weather_weekly_features.csv,lk_cinnamon_et0_sum_7d,,,,
+weather_weekly_features.csv,lk_cinnamon_rain_sum_14d,,,,
+weather_weekly_features.csv,lk_cinnamon_temp_mean_14d,,,,
+weather_weekly_features.csv,lk_cinnamon_tmax_mean_14d,,,,
+weather_weekly_features.csv,lk_cinnamon_tmin_mean_14d,,,,
+weather_weekly_features.csv,lk_cinnamon_rh_mean_14d,,,,
+weather_weekly_features.csv,lk_cinnamon_sun_sum_14d,,,,
+weather_weekly_features.csv,lk_cinnamon_soil_mean_14d,,,,
+weather_weekly_features.csv,lk_cinnamon_et0_sum_14d,,,,
+weather_weekly_features.csv,lk_cinnamon_rain_sum_30d,,,,
+weather_weekly_features.csv,lk_cinnamon_temp_mean_30d,,,,
+weather_weekly_features.csv,lk_cinnamon_tmax_mean_30d,,,,
+weather_weekly_features.csv,lk_cinnamon_tmin_mean_30d,,,,
+weather_weekly_features.csv,lk_cinnamon_rh_mean_30d,,,,
+weather_weekly_features.csv,lk_cinnamon_sun_sum_30d,,,,
+weather_weekly_features.csv,lk_cinnamon_soil_mean_30d,,,,
+weather_weekly_features.csv,lk_cinnamon_et0_sum_30d,,,,
+weather_weekly_features.csv,lk_cinnamon_rain_sum_60d,,,,
+weather_weekly_features.csv,lk_cinnamon_temp_mean_60d,,,,
+weather_weekly_features.csv,lk_cinnamon_tmax_mean_60d,,,,
+weather_weekly_features.csv,lk_cinnamon_tmin_mean_60d,,,,
+weather_weekly_features.csv,lk_cinnamon_rh_mean_60d,,,,
+weather_weekly_features.csv,lk_cinnamon_sun_sum_60d,,,,
+weather_weekly_features.csv,lk_cinnamon_soil_mean_60d,,,,
+weather_weekly_features.csv,lk_cinnamon_et0_sum_60d,,,,
+weather_weekly_features.csv,lk_cinnamon_rain_sum_90d,,,,
+weather_weekly_features.csv,lk_cinnamon_temp_mean_90d,,,,
+weather_weekly_features.csv,lk_cinnamon_tmax_mean_90d,,,,
+weather_weekly_features.csv,lk_cinnamon_tmin_mean_90d,,,,
+weather_weekly_features.csv,lk_cinnamon_rh_mean_90d,,,,
+weather_weekly_features.csv,lk_cinnamon_sun_sum_90d,,,,
+weather_weekly_features.csv,lk_cinnamon_soil_mean_90d,,,,
+weather_weekly_features.csv,lk_cinnamon_et0_sum_90d,,,,
+weather_weekly_features.csv,in_karnataka_rain_sum_7d,,,,
+weather_weekly_features.csv,in_karnataka_temp_mean_7d,,,,
+weather_weekly_features.csv,in_karnataka_tmax_mean_7d,,,,
+weather_weekly_features.csv,in_karnataka_tmin_mean_7d,,,,
+weather_weekly_features.csv,in_karnataka_rh_mean_7d,,,,
+weather_weekly_features.csv,in_karnataka_sun_sum_7d,,,,
+weather_weekly_features.csv,in_karnataka_soil_mean_7d,,,,
+weather_weekly_features.csv,in_karnataka_et0_sum_7d,,,,
+weather_weekly_features.csv,in_karnataka_rain_sum_14d,,,,
+weather_weekly_features.csv,in_karnataka_temp_mean_14d,,,,
+weather_weekly_features.csv,in_karnataka_tmax_mean_14d,,,,
+weather_weekly_features.csv,in_karnataka_tmin_mean_14d,,,,
+weather_weekly_features.csv,in_karnataka_rh_mean_14d,,,,
+weather_weekly_features.csv,in_karnataka_sun_sum_14d,,,,
+weather_weekly_features.csv,in_karnataka_soil_mean_14d,,,,
+weather_weekly_features.csv,in_karnataka_et0_sum_14d,,,,
+weather_weekly_features.csv,in_karnataka_rain_sum_30d,,,,
+weather_weekly_features.csv,in_karnataka_temp_mean_30d,,,,
+weather_weekly_features.csv,in_karnataka_tmax_mean_30d,,,,
+weather_weekly_features.csv,in_karnataka_tmin_mean_30d,,,,
+weather_weekly_features.csv,in_karnataka_rh_mean_30d,,,,
+weather_weekly_features.csv,in_karnataka_sun_sum_30d,,,,
+weather_weekly_features.csv,in_karnataka_soil_mean_30d,,,,
+weather_weekly_features.csv,in_karnataka_et0_sum_30d,,,,
+weather_weekly_features.csv,in_karnataka_rain_sum_60d,,,,
+weather_weekly_features.csv,in_karnataka_temp_mean_60d,,,,
+weather_weekly_features.csv,in_karnataka_tmax_mean_60d,,,,
+weather_weekly_features.csv,in_karnataka_tmin_mean_60d,,,,
+weather_weekly_features.csv,in_karnataka_rh_mean_60d,,,,
+weather_weekly_features.csv,in_karnataka_sun_sum_60d,,,,
+weather_weekly_features.csv,in_karnataka_soil_mean_60d,,,,
+weather_weekly_features.csv,in_karnataka_et0_sum_60d,,,,
+weather_weekly_features.csv,in_karnataka_rain_sum_90d,,,,
+weather_weekly_features.csv,in_karnataka_temp_mean_90d,,,,
+weather_weekly_features.csv,in_karnataka_tmax_mean_90d,,,,
+weather_weekly_features.csv,in_karnataka_tmin_mean_90d,,,,
+weather_weekly_features.csv,in_karnataka_rh_mean_90d,,,,
+weather_weekly_features.csv,in_karnataka_sun_sum_90d,,,,
+weather_weekly_features.csv,in_karnataka_soil_mean_90d,,,,
+weather_weekly_features.csv,in_karnataka_et0_sum_90d,,,,
+weather_weekly_features.csv,in_kerala_rain_sum_7d,,,,
+weather_weekly_features.csv,in_kerala_temp_mean_7d,,,,
+weather_weekly_features.csv,in_kerala_tmax_mean_7d,,,,
+weather_weekly_features.csv,in_kerala_tmin_mean_7d,,,,
+weather_weekly_features.csv,in_kerala_rh_mean_7d,,,,
+weather_weekly_features.csv,in_kerala_sun_sum_7d,,,,
+weather_weekly_features.csv,in_kerala_soil_mean_7d,,,,
+weather_weekly_features.csv,in_kerala_et0_sum_7d,,,,
+weather_weekly_features.csv,in_kerala_rain_sum_14d,,,,
+weather_weekly_features.csv,in_kerala_temp_mean_14d,,,,
+weather_weekly_features.csv,in_kerala_tmax_mean_14d,,,,
+weather_weekly_features.csv,in_kerala_tmin_mean_14d,,,,
+weather_weekly_features.csv,in_kerala_rh_mean_14d,,,,
+weather_weekly_features.csv,in_kerala_sun_sum_14d,,,,
+weather_weekly_features.csv,in_kerala_soil_mean_14d,,,,
+weather_weekly_features.csv,in_kerala_et0_sum_14d,,,,
+weather_weekly_features.csv,in_kerala_rain_sum_30d,,,,
+weather_weekly_features.csv,in_kerala_temp_mean_30d,,,,
+weather_weekly_features.csv,in_kerala_tmax_mean_30d,,,,
+weather_weekly_features.csv,in_kerala_tmin_mean_30d,,,,
+weather_weekly_features.csv,in_kerala_rh_mean_30d,,,,
+weather_weekly_features.csv,in_kerala_sun_sum_30d,,,,
+weather_weekly_features.csv,in_kerala_soil_mean_30d,,,,
+weather_weekly_features.csv,in_kerala_et0_sum_30d,,,,
+weather_weekly_features.csv,in_kerala_rain_sum_60d,,,,
+weather_weekly_features.csv,in_kerala_temp_mean_60d,,,,
+weather_weekly_features.csv,in_kerala_tmax_mean_60d,,,,
+weather_weekly_features.csv,in_kerala_tmin_mean_60d,,,,
+weather_weekly_features.csv,in_kerala_rh_mean_60d,,,,
+weather_weekly_features.csv,in_kerala_sun_sum_60d,,,,
+weather_weekly_features.csv,in_kerala_soil_mean_60d,,,,
+weather_weekly_features.csv,in_kerala_et0_sum_60d,,,,
+weather_weekly_features.csv,in_kerala_rain_sum_90d,,,,
+weather_weekly_features.csv,in_kerala_temp_mean_90d,,,,
+weather_weekly_features.csv,in_kerala_tmax_mean_90d,,,,
+weather_weekly_features.csv,in_kerala_tmin_mean_90d,,,,
+weather_weekly_features.csv,in_kerala_rh_mean_90d,,,,
+weather_weekly_features.csv,in_kerala_sun_sum_90d,,,,
+weather_weekly_features.csv,in_kerala_soil_mean_90d,,,,
+weather_weekly_features.csv,in_kerala_et0_sum_90d,,,,
+weather_weekly_features.csv,in_assam_rain_sum_7d,,,,
+weather_weekly_features.csv,in_assam_temp_mean_7d,,,,
+weather_weekly_features.csv,in_assam_tmax_mean_7d,,,,
+weather_weekly_features.csv,in_assam_tmin_mean_7d,,,,
+weather_weekly_features.csv,in_assam_rh_mean_7d,,,,
+weather_weekly_features.csv,in_assam_sun_sum_7d,,,,
+weather_weekly_features.csv,in_assam_soil_mean_7d,,,,
+weather_weekly_features.csv,in_assam_et0_sum_7d,,,,
+weather_weekly_features.csv,in_assam_rain_sum_14d,,,,
+weather_weekly_features.csv,in_assam_temp_mean_14d,,,,
+weather_weekly_features.csv,in_assam_tmax_mean_14d,,,,
+weather_weekly_features.csv,in_assam_tmin_mean_14d,,,,
+weather_weekly_features.csv,in_assam_rh_mean_14d,,,,
+weather_weekly_features.csv,in_assam_sun_sum_14d,,,,
+weather_weekly_features.csv,in_assam_soil_mean_14d,,,,
+weather_weekly_features.csv,in_assam_et0_sum_14d,,,,
+weather_weekly_features.csv,in_assam_rain_sum_30d,,,,
+weather_weekly_features.csv,in_assam_temp_mean_30d,,,,
+weather_weekly_features.csv,in_assam_tmax_mean_30d,,,,
+weather_weekly_features.csv,in_assam_tmin_mean_30d,,,,
+weather_weekly_features.csv,in_assam_rh_mean_30d,,,,
+weather_weekly_features.csv,in_assam_sun_sum_30d,,,,
+weather_weekly_features.csv,in_assam_soil_mean_30d,,,,
+weather_weekly_features.csv,in_assam_et0_sum_30d,,,,
+weather_weekly_features.csv,in_assam_rain_sum_60d,,,,
+weather_weekly_features.csv,in_assam_temp_mean_60d,,,,
+weather_weekly_features.csv,in_assam_tmax_mean_60d,,,,
+weather_weekly_features.csv,in_assam_tmin_mean_60d,,,,
+weather_weekly_features.csv,in_assam_rh_mean_60d,,,,
+weather_weekly_features.csv,in_assam_sun_sum_60d,,,,
+weather_weekly_features.csv,in_assam_soil_mean_60d,,,,
+weather_weekly_features.csv,in_assam_et0_sum_60d,,,,
+weather_weekly_features.csv,in_assam_rain_sum_90d,,,,
+weather_weekly_features.csv,in_assam_temp_mean_90d,,,,
+weather_weekly_features.csv,in_assam_tmax_mean_90d,,,,
+weather_weekly_features.csv,in_assam_tmin_mean_90d,,,,
+weather_weekly_features.csv,in_assam_rh_mean_90d,,,,
+weather_weekly_features.csv,in_assam_sun_sum_90d,,,,
+weather_weekly_features.csv,in_assam_soil_mean_90d,,,,
+weather_weekly_features.csv,in_assam_et0_sum_90d,,,,
+trade_india_imports_monthly.csv,date,"India monthly HS080280 imports (kg, USD, unit value, Sri Lanka share)",,,
+trade_india_imports_monthly.csv,india_imp_kg,,,,
+trade_india_imports_monthly.csv,india_imp_usd,,,,
+trade_india_imports_monthly.csv,lka_to_india_kg,,,,
+trade_india_imports_monthly.csv,lka_to_india_usd,,,,
+trade_india_imports_monthly.csv,other_suppliers_kg,,,,
+trade_india_imports_monthly.csv,other_suppliers_usd,,,,
+trade_india_imports_monthly.csv,india_unit_value_usd_kg,,,,
+trade_india_imports_monthly.csv,lka_unit_value_usd_kg,,,,
+trade_india_imports_monthly.csv,lka_share_of_india_imports_kg,,,,
+trade_india_imports_monthly.csv,reported_month,,,,
+policy_events_india_areca.csv,effective_date,,,,
+policy_events_india_areca.csv,jurisdiction,,,,
+policy_events_india_areca.csv,instrument,,,,
+policy_events_india_areca.csv,product_scope,,,,
+policy_events_india_areca.csv,measure,,,,
+policy_events_india_areca.csv,exemptions,,,,
+policy_events_india_areca.csv,source,,,,
+policy_events_india_areca.csv,evidence_level,,,,
+policy_events_india_areca.csv,caveat,,,,
+faostat_monthly_producer_price_lkr_kg.csv,crop,,,,
+faostat_monthly_producer_price_lkr_kg.csv,date,FAOSTAT monthly producer prices LKR/kg areca/cinnamon/tea,,,
+faostat_monthly_producer_price_lkr_kg.csv,price_lkr_kg,,,,
+faostat_monthly_producer_price_lkr_kg.csv,Flag,,,,
+exagri_long_all_products.csv,date,all 50 product columns x district x date long table (raw string kept in raw_value),,,
+exagri_long_all_products.csv,district,,,,
+exagri_long_all_products.csv,product,,,,
+exagri_long_all_products.csv,stat,,,,
+exagri_long_all_products.csv,value,all 50 product columns x district x date long table (raw string kept in raw_value),,,
+exagri_long_all_products.csv,raw_value,,,,
+exagri_long_all_products.csv,file,,,,
+exagri_long_all_products.csv,source_url,,,,
+exagri_cinnamon_long.csv,date,cinnamon grade prices long table,,,
+exagri_cinnamon_long.csv,district,,,,
+exagri_cinnamon_long.csv,product,,,,
+exagri_cinnamon_long.csv,stat,,,,
+exagri_cinnamon_long.csv,value,cinnamon grade prices long table,,,
+exagri_cinnamon_long.csv,raw_value,,,,
+exagri_cinnamon_long.csv,file,,,,
+exagri_cinnamon_long.csv,source_url,,,,

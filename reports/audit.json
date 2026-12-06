@@ -1,0 +1,412 @@
+{
+ "exagri_reports": {
+  "candidate_urls": 550,
+  "downloaded_200": 542,
+  "failed_404": 8,
+  "urls_by_year": {
+   "2016": 54,
+   "2017": 51,
+   "2018": 54,
+   "2019": 51,
+   "2020": 48,
+   "2021": 42,
+   "2022": 49,
+   "2023": 53,
+   "2024": 51,
+   "2025": 51,
+   "2026": 46
+  },
+  "downloaded_by_year": {
+   "2016": 53,
+   "2017": 51,
+   "2018": 53,
+   "2019": 51,
+   "2020": 47,
+   "2021": 41,
+   "2022": 49,
+   "2023": 51,
+   "2024": 51,
+   "2025": 51,
+   "2026": 44
+  },
+  "note": "two 2016 URLs are percent-encoding duplicates of the same page; 8 URLs are dead links (404)"
+ },
+ "exagri_parse": {
+  "files_parsed": 542,
+  "files_without_date": 0,
+  "files_with_areca_table": 541,
+  "files_without_areca_table": [
+   "data/raw/areca/exagri_reports/2022/15.03.2022.html"
+  ],
+  "distinct_areca_header_strings": 2,
+  "tables_per_file": {
+   "1": 1,
+   "11": 539,
+   "33": 1,
+   "44": 1
+  },
+  "tables_per_file_by_year": {
+   "2016": [
+    11
+   ],
+   "2017": [
+    11
+   ],
+   "2018": [
+    11
+   ],
+   "2019": [
+    11
+   ],
+   "2020": [
+    11
+   ],
+   "2021": [
+    11
+   ],
+   "2022": [
+    1,
+    11
+   ],
+   "2023": [
+    11,
+    44
+   ],
+   "2024": [
+    11
+   ],
+   "2025": [
+    11,
+    33
+   ],
+   "2026": [
+    11
+   ]
+  }
+ },
+ "areca_header_variants": [
+  {
+   "areca_header": "Dried-(Karunka)-(Rs./k.g.) (Highest Price) | Dried-(Karunka)-(Rs./k.g.) (Average Price) | Fresh-(100 nuts) (Highest Price) | Fresh-(100 nuts) (Average Price)",
+   "min": 2016,
+   "max": 2026,
+   "size": 541
+  }
+ ],
+ "exagri_long_rows_all_products": 707157,
+ "exagri_products_count": 50,
+ "exagri_district_labels": [
+  "Average Price",
+  "Badulla",
+  "Colombo",
+  "Galle",
+  "Gampaha",
+  "Hambantota",
+  "Kalutara",
+  "Kandy",
+  "Kegalle",
+  "Kurunegala",
+  "Matale",
+  "Matara",
+  "Monaragala",
+  "National",
+  "Nuwara Eliya",
+  "Ratnapura"
+ ],
+ "areca_district_rows": {
+  "wide_rows_incl_derived_and_dups": 7980,
+  "clean_district_rows": 7413,
+  "distinct_dates": 539,
+  "districts": 14,
+  "first": "2016-01-05",
+  "last": "2026-11-25",
+  "distinct_iso_weeks": 539,
+  "valid_dried_avg": 7408,
+  "valid_dried_max": 7409,
+  "valid_fresh_avg": 5363,
+  "valid_fresh_max": 5363,
+  "both_dried_and_fresh": 5358,
+  "dried_only": 2050,
+  "fresh_only": 5,
+  "neither": 0
+ },
+ "areca_duplicates": {
+  "duplicate_rows": 52,
+  "duplicate_keys": 26,
+  "conflicting_keys": 0,
+  "example_conflicts": [],
+  "resolution": "kept first row after sorting by (date, district); conflicts are where two report files for the same date differ"
+ },
+ "fresh_coverage_by_district": {
+  "Badulla": 0.91,
+  "Colombo": 0.973,
+  "Galle": 0.006,
+  "Gampaha": 0.996,
+  "Hambantota": 0.007,
+  "Kalutara": 0.996,
+  "Kandy": 0.998,
+  "Kegalle": 0.929,
+  "Kurunegala": 0.998,
+  "Matale": 0.964,
+  "Matara": 0.844,
+  "Monaragala": 0.523,
+  "Nuwara Eliya": 0.015,
+  "Ratnapura": 0.991
+ },
+ "india_mandi": {
+  "rows": 383616,
+  "first": "2001-03-20",
+  "last": "2026-04-20",
+  "states": 21,
+  "markets": 267,
+  "varieties": 27,
+  "rows_by_state": {
+   "Karnataka": 240812,
+   "Goa": 72996,
+   "Kerala": 42411,
+   "Assam": 13507,
+   "Meghalaya": 7427,
+   "Maharashtra": 3969,
+   "Nagaland": 1235,
+   "Odisha": 464
+  },
+  "exact_duplicates": 0,
+  "duplicate_keys": 0,
+  "arrival_quantity_column": "NOT present in this distribution",
+  "units": "INR per quintal (100 kg) -> /100 = INR/kg (AGMARKNET convention; not stated in the HF files, taken from AGMARKNET definition)",
+  "modal_le0": 0,
+  "modal_lt_500_per_qtl": 179,
+  "modal_gt_100000_per_qtl": 26,
+  "min_gt_max": 0,
+  "modal_outside_minmax": 0,
+  "rows_after_plausibility_filter": 382737
+ },
+ "overlaps": {
+  "sl_weeks_with_target": 539,
+  "sl_weeks_with_india_karnataka_prev_week": 508,
+  "sl_weeks_with_weather": 539
+ },
+ "rows_stages": {
+  "district_week_rows_extracted": 7980,
+  "distinct_report_dates": 539,
+  "districts": 16,
+  "first_date": "2016-01-05",
+  "last_date": "2026-11-25",
+  "duplicate_district_date_rows": 56,
+  "conflicting_duplicate_keys": 0,
+  "derived_rows_national_or_average_price": 539,
+  "districts_after_removing_derived_rows": 14,
+  "district_names": [
+   "Badulla",
+   "Colombo",
+   "Galle",
+   "Gampaha",
+   "Hambantota",
+   "Kalutara",
+   "Kandy",
+   "Kegalle",
+   "Kurunegala",
+   "Matale",
+   "Matara",
+   "Monaragala",
+   "Nuwara Eliya",
+   "Ratnapura"
+  ],
+  "dried_avg_gt_highest": 3,
+  "fresh_avg_gt_highest": 1,
+  "dried_outside_50_1500": 0,
+  "fresh_outside_10_3000": 0,
+  "valid_dried_obs": 7408,
+  "valid_fresh_obs": 5363,
+  "obs_with_both": 5358,
+  "missing_dried_by_year": {
+   "2016": 0.0,
+   "2017": 0.001,
+   "2018": 0.001,
+   "2019": 0.0,
+   "2020": 0.0,
+   "2021": 0.002,
+   "2022": 0.001,
+   "2023": 0.0,
+   "2024": 0.001,
+   "2025": 0.0,
+   "2026": 0.0
+  },
+  "missing_fresh_by_year": {
+   "2016": 0.35,
+   "2017": 0.293,
+   "2018": 0.295,
+   "2019": 0.329,
+   "2020": 0.319,
+   "2021": 0.288,
+   "2022": 0.244,
+   "2023": 0.236,
+   "2024": 0.233,
+   "2025": 0.24,
+   "2026": 0.215
+  },
+  "valid_dried_by_district": {
+   "Badulla": 533,
+   "Colombo": 481,
+   "Galle": 535,
+   "Gampaha": 523,
+   "Hambantota": 539,
+   "Kalutara": 535,
+   "Kandy": 538,
+   "Kegalle": 538,
+   "Kurunegala": 529,
+   "Matale": 535,
+   "Matara": 538,
+   "Monaragala": 532,
+   "Nuwara Eliya": 524,
+   "Ratnapura": 528
+  },
+  "valid_fresh_by_district": {
+   "Badulla": 488,
+   "Colombo": 469,
+   "Galle": 3,
+   "Gampaha": 521,
+   "Hambantota": 4,
+   "Kalutara": 533,
+   "Kandy": 537,
+   "Kegalle": 500,
+   "Kurunegala": 529,
+   "Matale": 516,
+   "Matara": 454,
+   "Monaragala": 278,
+   "Nuwara Eliya": 8,
+   "Ratnapura": 523
+  },
+  "weeks_with_dated_report_dup": 0,
+  "national_weeks_total": 539,
+  "national_weeks_with_dried_target(>=3 districts)": 539,
+  "median_gap_days": 7.0,
+  "gaps_gt_10_days": 18,
+  "feature_table_rows": 539,
+  "feature_columns": 265,
+  "rows_complete_local": 527,
+  "rows_complete_local_plus_india_karnataka": 496,
+  "rows_complete_local_plus_weather": 527,
+  "overlap_SL_India_weeks_karnataka": 508
+ },
+ "trade_india_monthly": {
+  "months": 140,
+  "first": "2015-01-01",
+  "last": "2026-08-01",
+  "missing_months": 0
+ },
+ "cinnamon": {
+  "products": {
+   "Alba": {
+    "valid_district_obs": 2173,
+    "rows": 5460,
+    "first": "2016-01-05",
+    "last": "2026-11-25",
+    "districts_with_data": 7
+   },
+   "C-4": {
+    "valid_district_obs": 4036,
+    "rows": 5460,
+    "first": "2016-01-05",
+    "last": "2026-11-25",
+    "districts_with_data": 9
+   },
+   "C-5": {
+    "valid_district_obs": 3914,
+    "rows": 5460,
+    "first": "2016-01-05",
+    "last": "2026-11-25",
+    "districts_with_data": 9
+   },
+   "C-5 Sp": {
+    "valid_district_obs": 2635,
+    "rows": 5460,
+    "first": "2016-01-05",
+    "last": "2026-11-25",
+    "districts_with_data": 8
+   },
+   "Cinnamon Bark Oil-40%": {
+    "valid_district_obs": 0,
+    "rows": 2184,
+    "first": "2016-01-05",
+    "last": "2026-11-25",
+    "districts_with_data": 0
+   },
+   "Cinnamon Bark Oil-60%": {
+    "valid_district_obs": 0,
+    "rows": 2184,
+    "first": "2016-01-05",
+    "last": "2026-11-25",
+    "districts_with_data": 0
+   },
+   "Cinnamon Leaf Oil": {
+    "valid_district_obs": 1069,
+    "rows": 2184,
+    "first": "2016-01-05",
+    "last": "2026-11-25",
+    "districts_with_data": 2
+   },
+   "Gorosu": {
+    "valid_district_obs": 2236,
+    "rows": 5460,
+    "first": "2016-01-05",
+    "last": "2026-11-25",
+    "districts_with_data": 8
+   },
+   "H-1": {
+    "valid_district_obs": 3523,
+    "rows": 5460,
+    "first": "2016-01-05",
+    "last": "2026-11-25",
+    "districts_with_data": 10
+   },
+   "H-2": {
+    "valid_district_obs": 3428,
+    "rows": 5460,
+    "first": "2016-01-05",
+    "last": "2026-11-25",
+    "districts_with_data": 9
+   },
+   "H-Faq": {
+    "valid_district_obs": 551,
+    "rows": 5460,
+    "first": "2016-01-05",
+    "last": "2026-11-25",
+    "districts_with_data": 5
+   },
+   "Heen": {
+    "valid_district_obs": 1367,
+    "rows": 5460,
+    "first": "2016-01-05",
+    "last": "2026-11-25",
+    "districts_with_data": 6
+   },
+   "M-4": {
+    "valid_district_obs": 1450,
+    "rows": 5460,
+    "first": "2016-01-05",
+    "last": "2026-11-25",
+    "districts_with_data": 8
+   },
+   "M-5": {
+    "valid_district_obs": 1452,
+    "rows": 5460,
+    "first": "2016-01-05",
+    "last": "2026-11-25",
+    "districts_with_data": 8
+   }
+  },
+  "districts": [
+   "Badulla",
+   "Colombo",
+   "Galle",
+   "Gampaha",
+   "Hambantota",
+   "Kalutara",
+   "Kurunegala",
+   "Matara",
+   "Monaragala",
+   "Ratnapura"
+  ],
+  "bark_oil_all_missing": true
+ }
+}

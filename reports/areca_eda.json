@@ -1,0 +1,41 @@
+{
+ "yearly_mean_dried_lkr_kg": {
+  "2016": 294.5,
+  "2017": 294.5,
+  "2018": 296.4,
+  "2019": 254.6,
+  "2020": 503.1,
+  "2021": 725.3,
+  "2022": 1079.7,
+  "2023": 907.3,
+  "2024": 754.5,
+  "2025": 727.8,
+  "2026": 852.8
+ },
+ "min_max_dried": [
+  195.57142857142856,
+  1384.428571428571
+ ],
+ "max_weekly_move_pct": 47.7,
+ "median_abs_weekly_move_pct": 1.68,
+ "weeks_unchanged_within_1pct": 0.317,
+ "xcorr_sl_change_vs_india_change_at_lag_weeks": {
+  "0": 0.076,
+  "1": 0.093,
+  "2": 0.033,
+  "3": 0.014,
+  "4": 0.036,
+  "5": -0.013,
+  "6": 0.054,
+  "7": 0.017,
+  "8": 0.035
+ },
+ "level_corr_sl_vs_karnataka_lkr": 0.945,
+ "ratio_karnataka_lkr_over_sl_quantiles": {
+  "0.1": 1.31,
+  "0.5": 1.59,
+  "0.9": 1.94
+ },
+ "corr_sl_change_vs_fx_inr_lkr_change_lag1": 0.14,
+ "corr_log_fresh_lag1_vs_dried": 0.729
+}
