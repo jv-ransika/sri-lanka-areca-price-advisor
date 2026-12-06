@@ -130,25 +130,19 @@
 
 % ---------------------------------------------------------------- 4 preprocessing
 \begin{frame}{Pre-processing}
-\vspace{4mm}
-\begin{columns}[T]
-\begin{column}{0.24\linewidth}\centering
-\bignum{10}{wrong dates fixed}\\[5mm]\bignum{56}{duplicates removed}\\[5mm]\bignum{0}{values invented}
-\end{column}
-\begin{column}{0.72\linewidth}
-\begin{itemize}\setlength\itemsep{5mm}
+\vspace{6mm}
+\begin{itemize}\setlength\itemsep{6mm}
+\item \textbf{Cleaning:} 10 wrong dates fixed · 56 duplicates removed · no values invented
 \item \textbf{Target:} 4-week \% price change $\rightarrow$ converted back to price
 \item \textbf{45 features:} price history \& volatility · Indian prices \& FX · weather · season · policy
 \item \textbf{No leakage:} every input known \emph{before} the forecast week
 \end{itemize}
-\end{column}
-\end{columns}
 \end{frame}
 
 % ---------------------------------------------------------------- 5 model
 \begin{frame}{Model}
 \begin{columns}[T]
-\begin{column}{0.40\linewidth}
+\begin{column}{0.36\linewidth}
 \begin{itemize}\setlength\itemsep{2.5mm}
 \item \textbf{24} models tested
 \item Best horizon: \textbf{4 weeks}\\{\small = drying time}
@@ -157,18 +151,26 @@
 \item Tuned: time-series CV\\{\small 2016--2021 only}
 \end{itemize}
 \end{column}
-\begin{column}{0.58\linewidth}\centering\footnotesize
-\begin{tikzpicture}[node distance=4mm and 3mm, box/.style={draw=mid,rounded corners=3pt,align=center,fill=white!70!sagebg,minimum height=6.5mm,text=dark}, arr/.style={-{Stealth},thick,mid}]
-\node[box,fill=light] (in) {45 inputs (known before forecast week)};
-\node[box,below=8mm of in,xshift=-3.3cm] (et) {Extra\\Trees};
-\node[box,right=of et] (rf) {Random\\Forest};
-\node[box,right=of rf] (cb) {Cat-\\Boost};
-\node[box,right=of cb] (lg) {Light-\\GBM};
-\node[box,below=22mm of in] (avg) {average 4-week change};
-\node[box,below=of avg] (bl) {× 0.5 (tuned blend)};
-\node[box,below=of bl,fill=light] (out) {forecast + 80\% range};
-\foreach \m in {et,rf,cb,lg}{\draw[arr] (in) -- (\m); \draw[arr] (\m) -- (avg);}
+\begin{column}{0.62\linewidth}\centering\footnotesize
+\begin{tikzpicture}[
+  model/.style={rounded corners=4pt,fill=white,draw=mid,line width=0.6pt,minimum width=2.3cm,minimum height=7.5mm,align=center,text=dark,font=\footnotesize\bfseries},
+  stage/.style={rounded corners=4pt,fill=light,minimum width=2.6cm,minimum height=9mm,align=center,text=dark,font=\footnotesize},
+  arr/.style={-{Stealth[length=2mm]},line width=0.7pt,mid}]
+% inputs
+\node[rounded corners=4pt,fill=dark,text=white,align=center,minimum width=2.1cm,minimum height=3.6cm,font=\footnotesize] (in) at (0,0)
+  {\textbf{45 inputs}\\[2mm]price history\\volatility\\Indian prices\\FX · weather\\season · policy};
+% four models
+\node[model] (et) at (3.3, 1.35) {Extra Trees};
+\node[model] (rf) at (3.3, 0.45) {Random Forest};
+\node[model] (cb) at (3.3,-0.45) {CatBoost};
+\node[model] (lg) at (3.3,-1.35) {LightGBM};
+% steps
+\node[stage] (avg) at (6.5, 1.2) {\textbf{Average}\\4-week change};
+\node[stage] (bl)  at (6.5, 0.0) {\textbf{× 0.5 blend}\\with last price};
+\node[stage,fill=mid,text=white] (out) at (6.5,-1.2) {\textbf{Forecast}\\+ 80\% range};
+\foreach \m in {et,rf,cb,lg}{\draw[arr] (in.east) -- (\m.west); \draw[arr] (\m.east) -- (avg.west);}
 \draw[arr] (avg) -- (bl); \draw[arr] (bl) -- (out);
+\node[font=\scriptsize,text=mid] at (3.3,-2.05) {voting ensemble (tuned)};
 \end{tikzpicture}
 \end{column}
 \end{columns}
