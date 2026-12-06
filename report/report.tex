@@ -44,6 +44,10 @@ Deployed application: & {\footnotesize\url{https://areca-price-advisor.streamlit
 
 \section{Problem statement}
 Areca nut is an important smallholder cash crop in Sri Lanka, and 96--99.9\% of exports go to India. The dried (Karunka) farm-gate price swung between about \rs~200 and \rs~1,384/kg in 2016--2026, driven by Indian demand, Indian import rules and the exchange rate. After harvest, a grower must choose: \emph{sell fresh nuts now} or \emph{dry them for 3--4 weeks and sell Karunka later}. This project predicts the national dried price \textbf{4 weeks ahead} with a calibrated range, and delivers it as a web app with a fresh-vs-dry comparison and an offer check.
+\begin{figure}[H]\centering
+\includegraphics[width=0.78\linewidth]{areca_01_national_price.png}
+\caption{National weekly dried areca price, 2016--2026 (from the dataset built in this project).}
+\end{figure}
 \evidence{export shares: UN Comtrade table \href{https://huggingface.co/datasets/jv-ransika/sri-lanka-areca-prices/blob/main/data/trade_srilanka_areca_exports_annual.csv}{\texttt{trade\_srilanka\_areca\_exports\_annual.csv}} in the published dataset; price range: \f{data/app/national_history.csv}.}
 
 \section{Dataset description}
@@ -90,6 +94,10 @@ India DGFT (via press) & minimum import price events & 4 events\\
   \item Training rows are used only once their 4-week outcome is known.
   \end{itemize}
 \end{itemize}
+\begin{figure}[H]\centering
+\includegraphics[width=0.78\linewidth]{areca_03_sl_vs_india.png}
+\caption{Sri Lankan dried price vs.\ Karnataka mandi price converted to \rs/kg: similar long-run levels, which motivates the Indian features (different grades).}
+\end{figure}
 \evidence{\f{scripts/20_parse_exagri.py}, \f{scripts/22_build_india_fx.py}, \f{scripts/23_build_weather_features.py}, \f{scripts/30_build_areca_dataset.py}; column definitions \f{reports/data_dictionary.csv}; feature table \f{data/merged/areca_weekly_features.csv}.}
 
 \section{Model selection and tuning}
@@ -102,6 +110,10 @@ India DGFT (via press) & minimum import price events & 4 events\\
 \item \textbf{Linear regression:} it overfitted badly with 45 correlated features.
 \end{itemize}
 
+\begin{figure}[H]\centering
+\includegraphics[width=0.62\linewidth]{horizon_sweep.png}
+\caption{Forecast error by horizon (walk-forward 2018--2026). Beyond 7 weeks no model beats ``same price''; linear regression degrades fast.}
+\end{figure}
 \begin{table}[H]\centering\small
 \caption{4-week model comparison (untuned, walk-forward 2018--2026, 431 weeks; MAE in \rs/kg).}\label{tab:zoo}
 \begin{tabular}{lr@{\hspace{1.2cm}}lr}
@@ -124,6 +136,21 @@ Stacking & 62.0 & Linear regression (all 45 features) & 120.4\\
 \item The 80\% range is $\hat P e^{\pm q}$, with $q$ taken from past forecast errors (split-conformal).
 \end{itemize}
 
+\begin{figure}[H]\centering\small
+\begin{tikzpicture}[node distance=4mm and 5mm, box/.style={draw,rounded corners,align=center,fill=blue!6,minimum height=7mm}, arr/.style={-{Stealth},thick}]
+\node[box,fill=gray!10] (in) {45 inputs known before the forecast week (price history, Indian prices \& FX, weather, season, policy)};
+\node[box,below=7mm of in,xshift=-4.6cm] (et) {Extra Trees};
+\node[box,right=of et] (rf) {Random Forest};
+\node[box,right=of rf] (cb) {CatBoost};
+\node[box,right=of cb] (lg) {LightGBM};
+\node[box,below=7mm of in,yshift=-15mm] (avg) {mean predicted 4-week log change $\bar c$};
+\node[box,below=of avg] (bl) {shrink: $c=w\,\bar c$, \ $w=0.5$ (tuned)};
+\node[box,below=of bl,fill=green!8] (out) {forecast $\hat P=P_{t-1}e^{c}$, \ 80\% range $\hat P e^{\pm q}$ ($q=0.137$)};
+\foreach \m in {et,rf,cb,lg}{\draw[arr] (in) -- (\m); \draw[arr] (\m) -- (avg);}
+\draw[arr] (avg) -- (bl); \draw[arr] (bl) -- (out);
+\end{tikzpicture}
+\caption{Architecture of the final voting ensemble.}
+\end{figure}
 \textbf{Tuning.} Data from 2016--2021 only:
 \begin{itemize}
 \item Randomized search over 20 settings per model, plus the default.
@@ -179,6 +206,10 @@ Linear regression & 89.6 & 15,115 & 122.9 & 10.8\% & 0.547 & 0.533 & 0.558 & 0.4
   \end{itemize}
 \end{itemize}
 \begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{final_evaluation.png}
+\caption{Test period 2022--2026. Left: confusion matrix for ``price rises in 4 weeks''. Centre: ROC curves (ensemble AUC 0.684 vs.\ linear regression 0.601). Right: MAE and RMSE vs.\ baselines.}
+\end{figure}
+\begin{figure}[H]\centering
 \includegraphics[width=0.82\linewidth]{final_forecast_vs_actual.png}
 \caption{4-week forecasts with the 80\% range against the actual price, on the unseen test period. The forecast reacts after turning points: big moves come from shocks with no prior signal.}
 \end{figure}
@@ -187,24 +218,18 @@ Linear regression & 89.6 & 15,115 & 122.9 & 10.8\% & 0.547 & 0.533 & 0.558 & 0.4
 \section{Application and deployment}
 \textbf{Platform.} A public \textbf{Streamlit} app at \url{https://areca-price-advisor.streamlit.app/}, deployed on Streamlit Community Cloud from the GitHub repository. It redeploys automatically on every push. It loads the saved ensemble and metadata, and forecasts from the latest official weekly report.
 
-\textbf{User inputs:}
-\begin{itemize}
-\item district;
-\item local dried price;
-\item fresh price offered and number of nuts;
-\item drying yield and cost;
-\item optionally, a buyer's offer.
-\end{itemize}
+\textbf{User inputs:} district; local dried price; fresh price offered and number of nuts; drying yield and cost; optionally, a buyer's offer.
 
-\textbf{Outputs:}
-\begin{itemize}
-\item expected price in about 4 weeks with its 80\% range, and a chart;
-\item sell-fresh vs.\ dry-and-sell income, under the low, expected and high price;
-\item whether a buyer's offer is fair;
-\item the seasonal pattern (detrended): lowest around Feb--Apr, highest around Aug--Nov.
-\end{itemize}
+\textbf{Outputs:} expected price in about 4 weeks with its 80\% range and a chart; sell-fresh vs.\ dry-and-sell income under the low, expected and high price; whether a buyer's offer is fair; the detrended seasonal pattern (lowest around Feb--Apr, highest around Aug--Nov).
 
-\textbf{Backtest mode.} Shows any 2022--2026 week's forecast against the actual price.
+\textbf{Backtest mode.} Shows any 2022--2026 week's forecast against the actual price (Figure 7b).
+\begin{figure}[tbp]\centering
+\includegraphics[width=0.80\linewidth]{figures/appmain.png}\\[1pt]
+{\footnotesize (a) Price outlook for a grower in Kurunegala: 4-week forecast with 80\% range, price chart, and fresh-vs-dry income comparison}\\[6pt]
+\includegraphics[width=0.80\linewidth]{figures/appbacktest.png}\\[1pt]
+{\footnotesize (b) Backtest mode: what the model forecast vs.\ what actually happened on the unseen 2022--2026 period}
+\caption{The deployed Streamlit application (\url{https://areca-price-advisor.streamlit.app/}). Inputs (district, local price, fresh offer, quantity, drying assumptions) are in the sidebar, not shown.}
+\end{figure}
 \evidence{\f{app.py}; app data \f{scripts/51_build_app_data.py}; pinned environment \f{requirements.txt}; setup and run instructions \f{README.md}.}
 
 \section{Limitations and future improvements}
